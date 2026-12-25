@@ -2556,4 +2556,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    // Custom abilities
+    [ABILITY_LIGHT_EATER] =
+    {
+        .name = _("Light Eater"),
+        .description = COMPOUND_STRING("Fire and Electric heal it."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
 };

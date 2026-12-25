@@ -5760,6 +5760,7 @@ bool32 ShouldTriggerAbility(enum BattlerId battlerAtk, enum BattlerId battlerDef
             return TRUE;
 
         case ABILITY_DRY_SKIN:
+        case ABILITY_LIGHT_EATER:
         case ABILITY_VOLT_ABSORB:
         case ABILITY_WATER_ABSORB:
             return (gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_HP_AWARE);

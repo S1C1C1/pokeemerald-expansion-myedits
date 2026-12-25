@@ -16,7 +16,7 @@ LumaraShrine_OnTransition:
 	setvar VAR_TEMP_2, 1
 	checktrainerflag TRAINER_LUMARA_VESPER_2
 	call_if TRUE, LumaraShrine_EventScript_HideGloam
-	call_if_set FLAG_LUMARA_NECROZMA_CALMED, LumaraShrine_EventScript_HideMaren
+	call_if_set FLAG_LUMBRAL_CALMED, LumaraShrine_EventScript_HideMaren
 	end
 
 LumaraShrine_EventScript_Maren::
@@ -74,9 +74,10 @@ LumaraShrine_Text_Maren:
 	.string "TEAM GLOAM went down there. The\n"
 	.string "whole island went dark a moment\l"
 	.string "later!\p"
-	.string "The old stories say NECROZMA isn't\n"
-	.string "evil. It's starving. It needs\l"
-	.string "light to live.\p"
+	.string "The old stories say LUMBRAL isn't\n"
+	.string "evil. It's starving. It swallowed\l"
+	.string "a star once, and nothing has\l"
+	.string "filled it since.\p"
 	.string "Someone has to calm it down. Here,\n"
 	.string "let me look after your POKéMON\l"
 	.string "first.$"
@@ -112,8 +113,8 @@ LumaraShrine_Text_Gloam_grunt_6PostBattle:
 LumaraShrine_Text_VesperIntro:
 	.string "VESPER: Little light. You followed\n"
 	.string "us all the way here.\p"
-	.string "SELWYN is with NECROZMA now. Do\n"
-	.string "you feel it? The air is getting\l"
+	.string "SELWYN is with LUMBRAL now. Do you\n"
+	.string "feel it? The air is getting\l"
 	.string "colder.\p"
 	.string "I will not let you spoil this!$"
 

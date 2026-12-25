@@ -27681,6 +27681,22 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_PECHARUNT
 
+    const u32 gMonFrontPic_Lumbral[] = INCGFX_U32("graphics/pokemon/lumbral/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Lumbral[] = INCGFX_U16("graphics/pokemon/lumbral/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Lumbral[] = INCGFX_U32("graphics/pokemon/lumbral/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Lumbral[] = INCGFX_U16("graphics/pokemon/lumbral/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Lumbral[] = INCGFX_U8("graphics/pokemon/lumbral/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Lumbral[] = INCGFX_U8("graphics/pokemon/lumbral/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Lumbral[] = INCGFX_COMP("graphics/pokemon/lumbral/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Lumbral[] = INCGFX_U16("graphics/pokemon/lumbral/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Lumbral[] = INCGFX_U16("graphics/pokemon/lumbral/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

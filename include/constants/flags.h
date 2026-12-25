@@ -710,12 +710,12 @@
 #define FLAG_ITEM_ROUTE_209_MAX_ELIXIR    0x28F // Lumara Isles
 #define FLAG_ITEM_ROUTE_210_FULL_RESTORE    0x290 // Lumara Isles
 #define FLAG_ITEM_ROUTE_210_MAX_REVIVE    0x291 // Lumara Isles
-#define FLAG_LUMARA_NECROZMA_CALMED    0x292 // Lumara Isles
-#define FLAG_RECEIVED_NECROZMA_GIFT    0x293 // Lumara Isles
+#define FLAG_LUMBRAL_CALMED    0x292 // Lumara Isles
+#define FLAG_RECEIVED_LUMBRAL_GIFT    0x293 // Lumara Isles
 #define FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY    0x294 // Lumara Isles
 #define FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE    0x295 // Lumara Isles
 #define FLAG_CAUGHT_LUMARA_NECROZMA    0x296 // Lumara Isles
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
+#define FLAG_CAUGHT_LUMBRAL    0x297 // Lumara Isles
 #define FLAG_UNUSED_0x298  0x298 // Unused Flag
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag
 #define FLAG_UNUSED_0x29A  0x29A // Unused Flag

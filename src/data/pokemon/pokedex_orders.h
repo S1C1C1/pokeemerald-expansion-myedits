@@ -516,6 +516,7 @@ const u16 gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_LUCARIO,
     NATIONAL_DEX_LUDICOLO,
     NATIONAL_DEX_LUGIA,
+    NATIONAL_DEX_LUMBRAL,
     NATIONAL_DEX_LUMINEON,
     NATIONAL_DEX_LUNALA,
     NATIONAL_DEX_LUNATONE,
@@ -2734,6 +2735,8 @@ const u16 gPokedexOrder_Weight[] =
     NATIONAL_DEX_DHELMISE,
     NATIONAL_DEX_ZAMAZENTA,//_HERO,
     NATIONAL_DEX_BAXCALIBUR,
+    // 463.0 lbs / 210.0 kg
+    NATIONAL_DEX_LUMBRAL,
     // 467.4 lbs / 212.0 kg
     NATIONAL_DEX_TURTONATOR,
     // 474.0 lbs / 215.0 kg
@@ -4262,6 +4265,8 @@ const u16 gPokedexOrder_Height[] =
     // 17'01" / 5.2m
     NATIONAL_DEX_LUGIA,
     NATIONAL_DEX_RAGING_BOLT,
+    // 17'01" / 5.2m
+    NATIONAL_DEX_LUMBRAL,
     // 17'09" / 5.4m
     NATIONAL_DEX_DIALGA,
     // 18'01" / 5.5m

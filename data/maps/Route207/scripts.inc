@@ -115,10 +115,11 @@ Route207_Text_VesperIntro:
 	.string "VESPER: Tsk. Must I do everything\n"
 	.string "myself?\p"
 	.string "I'm VESPER, ADMIN of TEAM GLOAM.\p"
-	.string "Long ago, a creature of pure\n"
-	.string "hunger fell on these islands. It\l"
-	.string "drank the light from the sky.\p"
-	.string "NECROZMA. We're going to wake it\n"
+	.string "Long ago, a great eel rose from\n"
+	.string "the sea around these islands. It\l"
+	.string "swallowed a falling star, and then\l"
+	.string "it wanted more.\p"
+	.string "LUMBRAL. We're going to wake it\n"
 	.string "up. Now step aside!$"
 
 Route207_Text_VesperDefeat:
@@ -129,6 +130,6 @@ Route207_Text_GloamAfter:
 	.string "VESPER: No matter. We already know\n"
 	.string "who can find it for us.\p"
 	.string "A certain mind reader in LUMEN\n"
-	.string "CITY. He'll see where NECROZMA\l"
+	.string "CITY. He'll see where LUMBRAL\l"
 	.string "sleeps.\p"
 	.string "Good night, little light.$"

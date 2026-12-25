@@ -95,8 +95,8 @@ Route210_OnTransition:
 	setflag FLAG_VISITED_LUMARA_LEAGUE
 	setflag FLAG_HIDE_KAI_ROUTE_210
 	call_if_eq VAR_LUMARA_STATE, 5, Route210_EventScript_ShowKai
-	call_if_set FLAG_LUMARA_NECROZMA_CALMED, Route210_EventScript_HideGloam
-	call_if_unset FLAG_LUMARA_NECROZMA_CALMED, Route210_EventScript_Dark
+	call_if_set FLAG_LUMBRAL_CALMED, Route210_EventScript_HideGloam
+	call_if_unset FLAG_LUMBRAL_CALMED, Route210_EventScript_Dark
 	end
 
 Route210_Text_OrsonIntro:

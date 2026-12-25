@@ -8,7 +8,7 @@
 // Dex number, base forms, Feebas and Magikarp left out) and drop every evolution
 // line that can reach a final form with a BST of 350 or more without items or
 // trading. Only 47 Pokémon in the whole game pass, so all of them are listed.
-// Necrozma, at the end, is a deliberate exception.
+// The two legendaries at the end are deliberate exceptions.
 // Most of these can't evolve, because their evolutions need stones (replaced
 // with Full Restores in this hack), held items or trading.
 // Any form of a listed Pokémon is also allowed.
@@ -61,7 +61,8 @@ static const u16 sObtainableNationalDexNums[] =
     NATIONAL_DEX_CAPSAKID,            // BST 304
     NATIONAL_DEX_CETODDLE,            // BST 334
     NATIONAL_DEX_POLTCHAGEIST,        // BST 308
-    NATIONAL_DEX_NECROZMA,            // BST 600. The one exception: Lumara's story legendary
+    NATIONAL_DEX_LUMBRAL,             // BST 580. Lumara's story legendary
+    NATIONAL_DEX_NECROZMA,            // BST 600. Lumara, after the League
 };
 
 bool32 IsSpeciesObtainable(enum Species species)

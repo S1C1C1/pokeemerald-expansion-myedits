@@ -3115,6 +3115,7 @@ static bool32 ShouldTriggerPartnerAbility(enum BattlerId battlerAtk, enum Move m
     {
     case ABILITY_DRY_SKIN:
     case ABILITY_EARTH_EATER:
+    case ABILITY_LIGHT_EATER:
     case ABILITY_VOLT_ABSORB:
     case ABILITY_WATER_ABSORB:
         if (IsBattlerAlive(leftFoe) && ShouldRecover(partner, leftFoe, move, 25))

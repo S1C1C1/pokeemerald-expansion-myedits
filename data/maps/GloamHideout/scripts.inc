@@ -119,7 +119,7 @@ GloamHideout_Text_OrinFree:
 	.string "ORIN: Thank you. I saw this\n"
 	.string "rescue. I didn't see you being so\l"
 	.string "quick.\p"
-	.string "They want to wake NECROZMA, the\n"
+	.string "They want to wake LUMBRAL, the\n"
 	.string "light-eater. In the old days our\l"
 	.string "people shared their light with it,\l"
 	.string "and it slept.\p"
