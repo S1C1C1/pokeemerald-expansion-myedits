@@ -342,6 +342,13 @@ static void FindMapsWithMon(enum Species species)
 
         if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
         {
+            // Lumara's maps are all in one group, and all its wild Pokémon are on routes.
+            if (currentRegionMapType == REGION_MAP_LUMARA)
+            {
+                SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+                continue;
+            }
+
             switch (gWildMonHeaders[i].mapGroup)
             {
             case MAP_GROUP_TOWNS_AND_ROUTES:

@@ -76,6 +76,7 @@ struct TrainerCardData
     s8 flipBlendY;
     bool8 timeColonNeedDraw;
     u8 cardType;
+    u8 badgeSet; // which region's badges the card shows
     bool8 isHoenn;
     u16 blendColor;
     MainCallback callback2;
@@ -187,8 +188,28 @@ static const u16 sTrainerCardSticker1_Pal[]      = INCGFX_U16("graphics/trainer_
 static const u16 sTrainerCardSticker2_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers2.pal", ".gbapal");
 static const u16 sTrainerCardSticker3_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers3.pal", ".gbapal");
 static const u16 sTrainerCardSticker4_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers4.pal", ".gbapal");
+static const u16 sLumaraTrainerCardBadges_Pal[]  = INCGFX_U16("graphics/trainer_card/lumara/badges.png", ".gbapal");
 static const u32 sHoennTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/badges.png", ".4bpp.smol");
 static const u32 sKantoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/frlg/badges.png", ".4bpp.smol");
+static const u32 sLumaraTrainerCardBadges_Gfx[]  = INCGFX_U32("graphics/trainer_card/lumara/badges.png", ".4bpp.smol");
+
+enum
+{
+    BADGE_SET_HOENN,
+    BADGE_SET_KANTO,
+    BADGE_SET_LUMARA,
+};
+
+static const struct
+{
+    const u32 *gfx;
+    const u16 *pal;
+} sBadgeSets[] =
+{
+    [BADGE_SET_HOENN]  = {sHoennTrainerCardBadges_Gfx, sHoennTrainerCardBadges_Pal},
+    [BADGE_SET_KANTO]  = {sKantoTrainerCardBadges_Gfx, sKantoTrainerCardBadges_Pal},
+    [BADGE_SET_LUMARA] = {sLumaraTrainerCardBadges_Gfx, sLumaraTrainerCardBadges_Pal},
+};
 
 static const struct BgTemplate sTrainerCardBgTemplates[4] =
 {
@@ -562,10 +583,7 @@ static bool8 LoadCardGfx(void)
         }
         break;
     case 3:
-        if (sData->cardType != CARD_TYPE_FRLG)
-            DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
-        else
-            DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
+        DecompressDataWithHeaderWram(sBadgeSets[sData->badgeSet].gfx, sData->badgeTiles);
         break;
     case 4:
         if (sData->cardType != CARD_TYPE_FRLG)
@@ -826,8 +844,7 @@ void CopyTrainerCardData(struct TrainerCard *dst, struct TrainerCard *src, u8 ga
 
 static void SetDataFromTrainerCard(void)
 {
-    u8 i;
-    u32 badgeFlag;
+    u32 i;
 
     sData->hasPokedex = FALSE;
     sData->hasHofResult = FALSE;
@@ -852,9 +869,10 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.battleTowerWins || sData->trainerCard.battleTowerStraightWins)
         sData->hasBattleTowerWins++;
 
-    for (i = 0, badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
+    // The badges shown are those of the region the player is in.
+    for (i = 0; i < NUM_BADGES; i++)
     {
-        if (FlagGet(badgeFlag))
+        if (FlagGet(GetRegionBadgeFlag(i)))
             sData->badgeCount[i]++;
     }
 }
@@ -1445,17 +1463,16 @@ static u8 SetCardBgsAndPals(void)
         if (sData->cardType != CARD_TYPE_FRLG)
         {
             LoadPalette(sHoennTrainerCardPals[sData->trainerCard.stars], BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-            LoadPalette(sHoennTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
             if (sData->trainerCard.gender != MALE)
                 LoadPalette(sHoennTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         }
         else
         {
             LoadPalette(sKantoTrainerCardPals[sData->trainerCard.stars], BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-            LoadPalette(sKantoTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
             if (sData->trainerCard.gender != MALE)
                 LoadPalette(sKantoTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         }
+        LoadPalette(sBadgeSets[sData->badgeSet].pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
         break;
     case 3:
@@ -1848,6 +1865,12 @@ static void InitTrainerCardData(void)
     sData->onBack = FALSE;
     sData->flipBlendY = 0;
     sData->cardType = GetSetCardType();
+    if (IN_LUMARA())
+        sData->badgeSet = BADGE_SET_LUMARA;
+    else if (IN_KANTO() || sData->cardType == CARD_TYPE_FRLG)
+        sData->badgeSet = BADGE_SET_KANTO;
+    else
+        sData->badgeSet = BADGE_SET_HOENN;
     for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
         CopyEasyChatWord(sData->easyChatProfile[i], sData->trainerCard.easyChatProfile[i]);
 }

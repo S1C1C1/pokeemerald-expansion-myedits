@@ -110,4 +110,49 @@ static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
         .index = 1,
         .tilemap = gPokenavCityMap_EverGrande_1,
     },
+    {
+        .mapSecId = MAPSEC_SEABRIGHT_TOWN,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Seabright_0,
+    },
+    {
+        .mapSecId = MAPSEC_CORALPORT_CITY,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Coralport_0,
+    },
+    {
+        .mapSecId = MAPSEC_MOSSGROVE_TOWN,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Mossgrove_0,
+    },
+    {
+        .mapSecId = MAPSEC_EMBERFALL_TOWN,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Emberfall_0,
+    },
+    {
+        .mapSecId = MAPSEC_DRIFTWOOD_CITY,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Driftwood_0,
+    },
+    {
+        .mapSecId = MAPSEC_STONEHAVEN_TOWN,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Stonehaven_0,
+    },
+    {
+        .mapSecId = MAPSEC_DUSKMOOR_TOWN,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Duskmoor_0,
+    },
+    {
+        .mapSecId = MAPSEC_LUMEN_CITY,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Lumen_0,
+    },
+    {
+        .mapSecId = MAPSEC_SKYREACH_TOWN,
+        .index = 0,
+        .tilemap = gPokenavCityMap_Skyreach_0,
+    },
 };

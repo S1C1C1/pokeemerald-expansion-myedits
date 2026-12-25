@@ -346,7 +346,7 @@ def build(preview_dir=None):
         write_map(name, data)
 
     import lumara_gen
-    lumara_gen.generate(tiler, preview_dir)
+    lumara_gen.generate(tiler, built, preview_dir)
 
 
 if __name__ == "__main__":

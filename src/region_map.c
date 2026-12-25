@@ -137,6 +137,7 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii123.h"
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
+#include "data/region_map/region_map_layout_lumara.h"
 #include "data/region_map/region_map_entries.h"
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -325,6 +326,13 @@ static const u16 ALIGNED(4) sRegionMapSevii67_Pal[] = INCGFX_U16("graphics/poken
 static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.png", ".8bpp.smol");
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
+static const u16 ALIGNED(4) sPokedexAreaMapLumara_Pal[] = INCGFX_U16("graphics/pokedex/region_map_lumara.pal", ".gbapal");
+static const u32 sPokedexAreaMapLumara_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_lumara.png", ".8bpp.smol");
+static const u32 sPokedexAreaMapLumara_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_lumara.bin", ".smolTM");
+static const u16 ALIGNED(4) sRegionMapLumara_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_lumara.pal", ".gbapal");
+static const u32 sRegionMapLumara_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_lumara.png", ".8bpp.smol");
+static const u32 sRegionMapLumara_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_lumara.bin", ".smolTM");
+
 const struct RegionMapInfo gRegionMapInfos[] =
 {
     [REGION_MAP_HOENN]    =
@@ -376,6 +384,16 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapPalette = sRegionMapSevii67_Pal,
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
+    },
+    [REGION_MAP_LUMARA]   =
+    {
+        .dexMapPalette = sPokedexAreaMapLumara_Pal,
+        .dexMapGfx = sPokedexAreaMapLumara_Gfx,
+        .dexMapTilemap = sPokedexAreaMapLumara_Tilemap,
+        .dexMapPaletteSize = sizeof(sPokedexAreaMapLumara_Pal),
+        .regionMapPalette = sRegionMapLumara_Pal,
+        .regionMapGfx = sRegionMapLumara_Gfx,
+        .regionMapTilemap = sRegionMapLumara_Tilemap,
     },
 };
 
@@ -478,6 +496,18 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_KANTO_VICTORY_ROAD] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_ROCKET_HIDEOUT] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_SILPH_CO] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
+#if MERGED_REGIONS
+    [MAPSEC_SEABRIGHT_TOWN] = {MAP_GROUP(MAP_SEABRIGHT_TOWN), MAP_NUM(MAP_SEABRIGHT_TOWN), HEAL_LOCATION_SEABRIGHT_TOWN},
+    [MAPSEC_CORALPORT_CITY] = {MAP_GROUP(MAP_CORALPORT_CITY), MAP_NUM(MAP_CORALPORT_CITY), HEAL_LOCATION_CORALPORT_CITY},
+    [MAPSEC_MOSSGROVE_TOWN] = {MAP_GROUP(MAP_MOSSGROVE_TOWN), MAP_NUM(MAP_MOSSGROVE_TOWN), HEAL_LOCATION_MOSSGROVE_TOWN},
+    [MAPSEC_EMBERFALL_TOWN] = {MAP_GROUP(MAP_EMBERFALL_TOWN), MAP_NUM(MAP_EMBERFALL_TOWN), HEAL_LOCATION_EMBERFALL_TOWN},
+    [MAPSEC_DRIFTWOOD_CITY] = {MAP_GROUP(MAP_DRIFTWOOD_CITY), MAP_NUM(MAP_DRIFTWOOD_CITY), HEAL_LOCATION_DRIFTWOOD_CITY},
+    [MAPSEC_STONEHAVEN_TOWN] = {MAP_GROUP(MAP_STONEHAVEN_TOWN), MAP_NUM(MAP_STONEHAVEN_TOWN), HEAL_LOCATION_STONEHAVEN_TOWN},
+    [MAPSEC_DUSKMOOR_TOWN] = {MAP_GROUP(MAP_DUSKMOOR_TOWN), MAP_NUM(MAP_DUSKMOOR_TOWN), HEAL_LOCATION_DUSKMOOR_TOWN},
+    [MAPSEC_LUMEN_CITY] = {MAP_GROUP(MAP_LUMEN_CITY), MAP_NUM(MAP_LUMEN_CITY), HEAL_LOCATION_LUMEN_CITY},
+    [MAPSEC_SKYREACH_TOWN] = {MAP_GROUP(MAP_SKYREACH_TOWN), MAP_NUM(MAP_SKYREACH_TOWN), HEAL_LOCATION_SKYREACH_TOWN},
+    [MAPSEC_LUMARA_LEAGUE] = {MAP_GROUP(MAP_ROUTE210), MAP_NUM(MAP_ROUTE210), HEAL_LOCATION_LUMARA_LEAGUE},
+#endif
     [MAPSEC_POKEMON_MANSION] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_KANTO_SAFARI_ZONE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_POKEMON_LEAGUE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
@@ -1162,6 +1192,9 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
 
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
+    if (mapSecId >= LUMARA_MAPSEC_START && mapSecId <= LUMARA_MAPSEC_END)
+        return REGION_MAP_LUMARA;
+
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1191,6 +1224,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_LUMARA)
+        return sRegionMapSections_Lumara[y][x];
 
     switch (GetCurrentRegion())
     {
@@ -1502,6 +1538,28 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_ROUTE_10_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+#if MERGED_REGIONS
+    case MAPSEC_SEABRIGHT_TOWN:
+        return FlagGet(FLAG_VISITED_SEABRIGHT_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_CORALPORT_CITY:
+        return FlagGet(FLAG_VISITED_CORALPORT_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_MOSSGROVE_TOWN:
+        return FlagGet(FLAG_VISITED_MOSSGROVE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_EMBERFALL_TOWN:
+        return FlagGet(FLAG_VISITED_EMBERFALL_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_DRIFTWOOD_CITY:
+        return FlagGet(FLAG_VISITED_DRIFTWOOD_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_STONEHAVEN_TOWN:
+        return FlagGet(FLAG_VISITED_STONEHAVEN_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_DUSKMOOR_TOWN:
+        return FlagGet(FLAG_VISITED_DUSKMOOR_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_LUMEN_CITY:
+        return FlagGet(FLAG_VISITED_LUMEN_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_SKYREACH_TOWN:
+        return FlagGet(FLAG_VISITED_SKYREACH_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_LUMARA_LEAGUE:
+        return FlagGet(FLAG_VISITED_LUMARA_LEAGUE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+#endif
     default:
         return MAPSECTYPE_ROUTE;
     }
@@ -2319,6 +2377,58 @@ static const struct FlyLocation sFlyLocations[] =
         .mapsec = MAPSEC_ROUTE_10_POKECENTER,
         .flag = FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
     },
+#if MERGED_REGIONS
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_SEABRIGHT_TOWN,
+        .flag = FLAG_VISITED_SEABRIGHT_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_CORALPORT_CITY,
+        .flag = FLAG_VISITED_CORALPORT_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_MOSSGROVE_TOWN,
+        .flag = FLAG_VISITED_MOSSGROVE_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_EMBERFALL_TOWN,
+        .flag = FLAG_VISITED_EMBERFALL_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_DRIFTWOOD_CITY,
+        .flag = FLAG_VISITED_DRIFTWOOD_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_STONEHAVEN_TOWN,
+        .flag = FLAG_VISITED_STONEHAVEN_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_DUSKMOOR_TOWN,
+        .flag = FLAG_VISITED_DUSKMOOR_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_LUMEN_CITY,
+        .flag = FLAG_VISITED_LUMEN_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_SKYREACH_TOWN,
+        .flag = FLAG_VISITED_SKYREACH_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_LUMARA,
+        .mapsec = MAPSEC_LUMARA_LEAGUE,
+        .flag = FLAG_VISITED_LUMARA_LEAGUE,
+    },
+#endif
 };
 
 

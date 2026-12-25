@@ -2208,9 +2208,20 @@ static void MainMenu_FormatSavegameBadges(void)
 {
     u8 str[0x20];
     u8 badgeCount = 0;
+    u32 firstBadge = FLAG_BADGE01_GET;
     u32 i;
 
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+#if MERGED_REGIONS
+    // Count the badges of the region the player saved in. gMapHeader isn't loaded yet at this point.
+    const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+
+    if (header->regionMapSectionId >= LUMARA_MAPSEC_START && header->regionMapSectionId <= LUMARA_MAPSEC_END)
+        firstBadge = FLAG_LUMARA_BADGE01_GET;
+    else if (header->mapLayout->isFrlg)
+        firstBadge = FLAG_KANTO_BADGE01_GET;
+#endif
+
+    for (i = firstBadge; i < firstBadge + NUM_BADGES; i++)
     {
         if (FlagGet(i))
             badgeCount++;

@@ -520,7 +520,9 @@ static const u8 *ExpandPlaceholder_Groudon(void)
 
 static const u8 *ExpandPlaceholder_Region(void)
 {
-    if (IS_FRLG || (MERGED_REGIONS && GetCurrentRegion() == REGION_KANTO))
+    if (IN_LUMARA())
+        return gText_LumaraIsles;
+    else if (IS_FRLG || (MERGED_REGIONS && GetCurrentRegion() == REGION_KANTO))
         return gText_Kanto;
     else
         return gText_Hoenn;

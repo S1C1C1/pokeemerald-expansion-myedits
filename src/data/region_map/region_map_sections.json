@@ -1634,48 +1634,48 @@
     {
       "id": "MAPSEC_SEABRIGHT_TOWN",
       "name": "SEABRIGHT TOWN",
-      "x": 1,
-      "y": 1,
+      "x": 3,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_201",
       "name": "ROUTE 201",
-      "x": 1,
-      "y": 2,
+      "x": 3,
+      "y": 11,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_202",
       "name": "ROUTE 202",
-      "x": 2,
-      "y": 1,
+      "x": 3,
+      "y": 10,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_CORALPORT_CITY",
       "name": "CORALPORT CITY",
-      "x": 3,
-      "y": 1,
+      "x": 4,
+      "y": 10,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_203",
       "name": "ROUTE 203",
-      "x": 1,
-      "y": 3,
+      "x": 8,
+      "y": 7,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_MOSSGROVE_TOWN",
       "name": "MOSSGROVE TOWN",
-      "x": 2,
-      "y": 3,
+      "x": 8,
+      "y": 6,
       "width": 1,
       "height": 1
     },
@@ -1690,39 +1690,39 @@
     {
       "id": "MAPSEC_EMBERFALL_TOWN",
       "name": "EMBERFALL TOWN",
-      "x": 4,
-      "y": 3,
+      "x": 3,
+      "y": 2,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_205",
       "name": "ROUTE 205",
-      "x": 5,
-      "y": 3,
+      "x": 11,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_DRIFTWOOD_CITY",
       "name": "DRIFTWOOD CITY",
-      "x": 6,
-      "y": 3,
+      "x": 11,
+      "y": 11,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_206",
       "name": "ROUTE 206",
-      "x": 7,
-      "y": 3,
+      "x": 13,
+      "y": 4,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_STONEHAVEN_TOWN",
       "name": "STONEHAVEN TOWN",
-      "x": 8,
+      "x": 13,
       "y": 3,
       "width": 1,
       "height": 1
@@ -1730,64 +1730,64 @@
     {
       "id": "MAPSEC_ROUTE_207",
       "name": "ROUTE 207",
-      "x": 1,
-      "y": 4,
+      "x": 16,
+      "y": 9,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_DUSKMOOR_TOWN",
       "name": "DUSKMOOR TOWN",
-      "x": 2,
-      "y": 4,
+      "x": 16,
+      "y": 8,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_208",
       "name": "ROUTE 208",
-      "x": 3,
-      "y": 4,
+      "x": 21,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_LUMEN_CITY",
       "name": "LUMEN CITY",
-      "x": 4,
-      "y": 4,
+      "x": 21,
+      "y": 11,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_209",
       "name": "ROUTE 209",
-      "x": 5,
-      "y": 4,
+      "x": 20,
+      "y": 3,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_SKYREACH_TOWN",
       "name": "SKYREACH TOWN",
-      "x": 6,
-      "y": 4,
+      "x": 20,
+      "y": 2,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_210",
       "name": "SUMMIT ISLE",
-      "x": 7,
-      "y": 4,
+      "x": 25,
+      "y": 7,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_LUMARA_LEAGUE",
       "name": "LUMARA LEAGUE",
-      "x": 8,
-      "y": 4,
+      "x": 25,
+      "y": 6,
       "width": 1,
       "height": 1
     }

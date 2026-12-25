@@ -151,6 +151,9 @@ static const LoopedTask sMenuHandlerLoopTaskFuncs[] =
     [POKENAV_MENU_FUNC_OPEN_FEATURE]          = LoopedTask_OpenPokenavFeature
 };
 
+// Replaces the "HOENN MAP" label, which is the first in gPokenavOptions_Gfx
+static const u32 sLumaraMapOption_Gfx[] = INCGFX_U32("graphics/pokenav/options/lumara_map.png", ".4bpp");
+
 static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
 {
     {
@@ -794,6 +797,8 @@ static void LoadPokenavOptionPalettes(void)
 
     for (i = 0; i < ARRAY_COUNT(sPokenavOptionsSpriteSheets); i++)
         LoadCompressedSpriteSheet(&sPokenavOptionsSpriteSheets[i]);
+    if (IN_LUMARA())
+        CpuCopy32(sLumaraMapOption_Gfx, (void *)OBJ_VRAM0 + GetSpriteTileStartByTag(GFXTAG_OPTIONS) * TILE_SIZE_4BPP, sizeof(sLumaraMapOption_Gfx));
     Pokenav_AllocAndLoadPalettes(sPokenavOptionsSpritePalettes);
 }
 
@@ -1221,7 +1226,7 @@ static void PrintCurrentOptionDescription(void)
 {
     struct Pokenav_MenuGfx *gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MENU_GFX);
     int menuItem = GetCurrentMenuItemId();
-    const u8 *desc = sPageDescriptions[menuItem];
+    const u8 *desc = (menuItem == POKENAV_MENUITEM_MAP && IN_LUMARA()) ? COMPOUND_STRING("Check the map of the LUMARA ISLES") : sPageDescriptions[menuItem];
     u32 width = GetStringWidth(FONT_NORMAL, desc, -1);
     FillWindowPixelBuffer(gfx->optionDescWindowId, PIXEL_FILL(6));
     AddTextPrinterParameterized3(gfx->optionDescWindowId, FONT_NORMAL, (192 - width) / 2, 1, sOptionDescTextColors, 0, desc);

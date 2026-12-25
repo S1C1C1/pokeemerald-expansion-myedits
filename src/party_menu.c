@@ -57,7 +57,6 @@
 #include "region_map.h"
 #include "reshow_battle_screen.h"
 #include "scanline_effect.h"
-#include "event_scripts.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -4132,8 +4131,7 @@ static void CursorCb_FieldMove(u8 taskId)
             sPartyMenuInternal->data[0] = fieldMove;
             break;
         case FIELD_MOVE_FLY:
-            // Lumara has no region map, so Fly opens a list of visited towns instead.
-            gPartyMenu.exitCallback = IN_LUMARA() ? CB2_ReturnToField : CB2_OpenFlyMap;
+            gPartyMenu.exitCallback = CB2_OpenFlyMap;
             Task_ClosePartyMenu(taskId);
             break;
         default:
@@ -4306,33 +4304,15 @@ static void DisplayCantUseSurfMessage(void)
         DisplayPartyMenuStdMessage(PARTY_MSG_CANT_SURF_HERE);
 }
 
-#if MERGED_REGIONS
-static void FieldCallback_LumaraFly(void)
-{
-    ScriptContext_SetupScript(Lumara_EventScript_Fly);
-}
-#endif
-
 bool32 SetUpFieldMove_Fly(void)
 {
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 
     if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
-    {
-    #if MERGED_REGIONS
-        if (IN_LUMARA())
-        {
-            gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-            gPostMenuFieldCallback = FieldCallback_LumaraFly;
-        }
-    #endif
         return TRUE;
-    }
     else
-    {
         return FALSE;
-    }
 }
 
 void CB2_ReturnToPartyMenuFromFlyMap(void)
