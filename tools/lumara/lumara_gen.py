@@ -10,6 +10,7 @@ import re
 
 import champions
 import gloam
+import quests
 import gyms
 from build_maps import (OutdoorMap, conn, map_json, obj, sign, trigger, warp, write_layout, write_map)
 from autotile import WATER, SAND, GRASS, TALL, TREE
@@ -133,6 +134,7 @@ def route_map(r):
         m.fill(7, 8, 15, 2, SAND)
         m.spots["league"] = m.stamp("league", 9, 2)
     gloam.stamp(n, m)
+    quests.stamp(n, m)
     sx, sy = m.spots["sign"][:2]
     m.stamp("sign", sx, sy)
     return m
@@ -289,7 +291,7 @@ def flag_names():
     names += ["FLAG_HIDE_KAI_ROUTE_%d" % n for n in KAI_STATE]
     for r in ISLANDS + [LEAGUE_ROUTE]:
         names += ["FLAG_ITEM_ROUTE_%d_%s" % (r["route"], i) for i, _ in r["items"]]
-    return names + gloam.FLAGS    # new flags go at the end so that old saves keep working
+    return names + gloam.FLAGS + quests.FLAGS    # new flags go at the end so that old saves keep working
 
 
 def write_flags():
@@ -310,7 +312,7 @@ def all_trainers():
         for s in STARTERS:
             ace = (KAI_COUNTER_EVOLVED if evolved else KAI_COUNTER)[s]
             out.append(("KAI_%s_%s" % (where, s), "KAI", "Rival", "Camper", "Male", "Male", team + [(ace, level)], evolved))
-    return [t + ({},) for t in out] + champions.trainers() + gloam.trainers()
+    return [t + ({},) for t in out] + champions.trainers() + gloam.trainers() + quests.trainers()
 
 
 def write_trainers():
@@ -465,6 +467,7 @@ def route_events(r, m, town):
                "setvar VAR_LUMARA_STATE, %d" % (state + 1), "fadedefaultbgm", "releaseall", "end")
         s.parts.append("%s_Movement_KaiLeave:\n%s\tstep_end\n" % (name, "\twalk_up\n" * 4))
     extra = gloam.route(n, name, s, sp, objects, coords, transition)
+    quests.route(n, name, s, objects, transition)
     if transition:
         s.on("ON_TRANSITION", "OnTransition", *(transition + ["end"]))
     s.write()
@@ -488,10 +491,12 @@ def island_events(d, built):
     # town
     s = Script(town)
     objects = [obj("OBJ_EVENT_GFX_SAILOR", *sp["sailor"], "Lumara_EventScript_Ferry", DOWN)]
-    s.on("ON_TRANSITION", "OnTransition", "setflag FLAG_VISITED_" + const, *gloam.town(n, town, s, doors, objects), "end")
+    story = gloam.town(n, town, s, doors, objects)
     for i, (gfx, lines) in enumerate(d["npcs"], 1):
         x, y, facing, _ = sp["npc%d" % i]
         objects.append(obj(gfx, x, y, s.npc("Local%d" % i, lines), WANDER if i == 1 else facing, rx=1, ry=1))
+    story += quests.town(n, town, s, objects)
+    s.on("ON_TRANSITION", "OnTransition", "setflag FLAG_VISITED_" + const, *story, "end")
     g = d["gym"]
     pcx, pcy = doors["pc"]
     bgs = [sign(*sp["sign"], s.sign("TownSign", d["display"] + "\\n", d["slogan"] + "$")),
@@ -534,13 +539,14 @@ def island_events(d, built):
            "msgbox %s, MSGBOX_DEFAULT" % tb, "giveitem ITEM_" + item,
            "goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull", "setflag " + flag,
            "goto %s_EventScript_After" % name)
-    s.code("EventScript_After", "msgbox %s, MSGBOX_DEFAULT" % ta, "release", "end")
-    s.write()
     big = d["house_layout"] == "LAYOUT_HOUSE1"
     hx, hy, exit_y = (6, 4, 8) if big else (7, 3, 7)
+    objects = [obj(gfx, hx, hy, name + "_EventScript_Host", DOWN)]
+    s.code("EventScript_After", *quests.house(n, name, s, objects), "msgbox %s, MSGBOX_DEFAULT" % ta, "release", "end")
+    s.write()
     out.append((name, map_json(
         "MAP_%s_HOUSE" % const, name, d["house_layout"], sec, d["town_music"], "MAP_TYPE_INDOOR",
-        objects=[obj(gfx, hx, hy, name + "_EventScript_Host", DOWN)],
+        objects=objects,
         warps=[warp(3, exit_y, "MAP_" + const, 2), warp(4, exit_y, "MAP_" + const, 2)], show_name=False, cycling=False)))
     out.append(gym_events(d, sec))
     return out
@@ -727,9 +733,11 @@ def write_travel(built):
     menu = ["call %sPushDestinations" % E, "dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE",
             "copyvar VAR_0x8006, VAR_RESULT"]
     code("Ferry", "lock", "faceplayer", "goto_if_unset FLAG_LUMARA_BADGE01_GET, %sNoFerry" % E,
-         "message Lumara_Text_WhereTo", "waitmessage", *menu,
+         "call_if_set FLAG_LUMARA_CHAMPION, %sLampNews" % E, "message Lumara_Text_WhereTo", "waitmessage", *menu,
          "goto_if_eq VAR_0x8006, MULTI_B_PRESSED, %sCancelFerry" % E, "msgbox Lumara_Text_AllAboard, MSGBOX_DEFAULT",
          "closemessage", "goto %sTravel" % E)
+    code("LampNews", "goto_if_set FLAG_DUSKMOOR_LAMP_LIT, %sNoLampNews" % E, "msgbox Lumara_Text_LampNews, MSGBOX_DEFAULT", "return")
+    code("NoLampNews", "return")
     code("NoFerry", "msgbox Lumara_Text_NoFerry, MSGBOX_DEFAULT", "release", "end")
     code("CancelFerry", "msgbox Lumara_Text_CancelFerry, MSGBOX_DEFAULT", "release", "end")
     code("PushDestinations", *["call %sPush_%s" % (E, d[0]) for d in dests],
@@ -757,6 +765,8 @@ def write_travel(built):
         if lines:
             code("Dock_" + c, "warp %s, %d, %d" % dock, "waitstate", "releaseall", "end")
     o.append(text("Lumara_Text_WhereTo", ["Ahoy! Where would you like to sail?"]))
+    o.append(text("Lumara_Text_LampNews", ["CHAMPION! Have you heard? SELWYN is back at the old lighthouse, down by DUSKMOOR's dock.",
+                                           "Word is he won't light the lamp until you're there."]))
     o.append(text("Lumara_Text_AllAboard", ["All aboard! Hold on to your hat!"]))
     o.append(text("Lumara_Text_CancelFerry", ["No rush. The sea isn't going anywhere."]))
     o.append(text("Lumara_Text_NoFerry", ["The sea between the islands is rough.",

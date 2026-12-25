@@ -64,10 +64,183 @@ Route207_Movement_GloamLeave:
 	walk_up
 	step_end
 
+Route207_EventScript_PhantumpLost::
+	msgbox Route207_Text_PhantumpLost, MSGBOX_DEFAULT
+	release
+	end
+
+Route207_EventScript_Phantump1::
+	lock
+	faceplayer
+	playmoncry SPECIES_PHANTUMP, CRY_MODE_NORMAL
+	waitmoncry
+	goto_if_unset FLAG_PHANTUMP_ASKED, Route207_EventScript_PhantumpLost
+	msgbox Route207_Text_PhantumpHome, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PHANTUMP_HOME_1
+	playse SE_M_MOONLIGHT
+	removeobject VAR_LAST_TALKED
+	goto Route207_EventScript_PhantumpCount
+
+Route207_EventScript_Phantump2::
+	lock
+	faceplayer
+	playmoncry SPECIES_PHANTUMP, CRY_MODE_NORMAL
+	waitmoncry
+	goto_if_unset FLAG_PHANTUMP_ASKED, Route207_EventScript_PhantumpLost
+	msgbox Route207_Text_PhantumpHome, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PHANTUMP_HOME_2
+	playse SE_M_MOONLIGHT
+	removeobject VAR_LAST_TALKED
+	goto Route207_EventScript_PhantumpCount
+
+Route207_EventScript_Phantump3::
+	lock
+	faceplayer
+	playmoncry SPECIES_PHANTUMP, CRY_MODE_NORMAL
+	waitmoncry
+	goto_if_unset FLAG_PHANTUMP_ASKED, Route207_EventScript_PhantumpLost
+	msgbox Route207_Text_PhantumpHome, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PHANTUMP_HOME_3
+	playse SE_M_MOONLIGHT
+	removeobject VAR_LAST_TALKED
+	goto Route207_EventScript_PhantumpCount
+
+Route207_EventScript_PhantumpCount::
+	goto_if_unset FLAG_PHANTUMP_HOME_1, Route207_EventScript_PhantumpMore
+	goto_if_unset FLAG_PHANTUMP_HOME_2, Route207_EventScript_PhantumpMore
+	goto_if_unset FLAG_PHANTUMP_HOME_3, Route207_EventScript_PhantumpMore
+	msgbox Route207_Text_PhantumpAll, MSGBOX_DEFAULT
+	release
+	end
+
+Route207_EventScript_PhantumpMore::
+	release
+	end
+
+Route207_EventScript_ShowKeepers::
+	clearflag FLAG_TEMP_5
+	return
+
+Route207_EventScript_ShowLitLamp::
+	clearflag FLAG_TEMP_7
+	return
+
+Route207_EventScript_HideDarkLamp::
+	setflag FLAG_TEMP_6
+	return
+
+Route207_EventScript_LighthouseDark::
+	msgbox Route207_Text_LighthouseDark, MSGBOX_NPC
+	end
+
+Route207_EventScript_LighthouseLit::
+	msgbox Route207_Text_LighthouseLit, MSGBOX_NPC
+	end
+
+Route207_EventScript_Selwyn::
+	lock
+	faceplayer
+	goto_if_set FLAG_DUSKMOOR_LAMP_LIT, Route207_EventScript_SelwynLit
+	msgbox Route207_Text_SelwynIntro, MSGBOX_DEFAULT
+	msgbox Route207_Text_VesperCounts, MSGBOX_DEFAULT
+	msgbox Route207_Text_CorvinCounts, MSGBOX_DEFAULT
+	msgbox Route207_Text_SelwynReady, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE207_SELWYN, Common_Movement_FaceUp
+	waitmovement 0
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_DUSKMOOR_LAMP_LIT
+	delay 30
+	playse SE_SWITCH
+	removeobject LOCALID_ROUTE207_LAMP_DARK
+	clearflag FLAG_TEMP_7
+	addobject LOCALID_ROUTE207_LAMP_LIT
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	delay 60
+	playse SE_SHIP
+	delay 40
+	msgbox Route207_Text_Horn, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	faceplayer
+	msgbox Route207_Text_SelwynSeen, MSGBOX_DEFAULT
+	goto Route207_EventScript_LampGift
+
+Route207_EventScript_LampGift::
+	msgbox Route207_Text_SelwynGift, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_BRIGHT_POWDER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_LAMP_GIFT
+	goto Route207_EventScript_SelwynAfter
+
+Route207_EventScript_SelwynLit::
+	goto_if_unset FLAG_RECEIVED_LAMP_GIFT, Route207_EventScript_LampGift
+	goto Route207_EventScript_SelwynAfter
+
+Route207_EventScript_SelwynAfter::
+	msgbox Route207_Text_SelwynAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route207_EventScript_Vesper::
+	lock
+	faceplayer
+	goto_if_unset FLAG_DUSKMOOR_LAMP_LIT, Route207_EventScript_VesperBefore
+	msgbox Route207_Text_VesperAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route207_EventScript_VesperPost
+	closemessage
+	playbgm MUS_ENCOUNTER_MAGMA, FALSE
+	trainerbattle_no_intro TRAINER_LUMARA_VESPER_3, Route207_Text_VesperRematchDefeat
+	fadedefaultbgm
+	goto Route207_EventScript_VesperPost
+
+Route207_EventScript_VesperBefore::
+	msgbox Route207_Text_VesperBefore, MSGBOX_DEFAULT
+	release
+	end
+
+Route207_EventScript_VesperPost::
+	msgbox Route207_Text_VesperPost, MSGBOX_DEFAULT
+	release
+	end
+
+Route207_EventScript_Corvin::
+	lock
+	faceplayer
+	goto_if_unset FLAG_DUSKMOOR_LAMP_LIT, Route207_EventScript_CorvinBefore
+	msgbox Route207_Text_CorvinAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route207_EventScript_CorvinPost
+	closemessage
+	playbgm MUS_ENCOUNTER_MAGMA, FALSE
+	trainerbattle_no_intro TRAINER_LUMARA_CORVIN_2, Route207_Text_CorvinRematchDefeat
+	fadedefaultbgm
+	goto Route207_EventScript_CorvinPost
+
+Route207_EventScript_CorvinBefore::
+	msgbox Route207_Text_CorvinBefore, MSGBOX_DEFAULT
+	release
+	end
+
+Route207_EventScript_CorvinPost::
+	msgbox Route207_Text_CorvinPost, MSGBOX_DEFAULT
+	release
+	end
+
 Route207_OnTransition:
 	setvar VAR_TEMP_2, 1
 	checktrainerflag TRAINER_LUMARA_VESPER_1
 	call_if TRUE, Route207_EventScript_HideGloam
+	setflag FLAG_TEMP_5
+	call_if_set FLAG_LUMARA_CHAMPION, Route207_EventScript_ShowKeepers
+	clearflag FLAG_TEMP_6
+	setflag FLAG_TEMP_7
+	call_if_set FLAG_DUSKMOOR_LAMP_LIT, Route207_EventScript_ShowLitLamp
+	call_if_set FLAG_DUSKMOOR_LAMP_LIT, Route207_EventScript_HideDarkLamp
 	end
 
 Route207_Text_WispIntro:
@@ -133,3 +306,116 @@ Route207_Text_GloamAfter:
 	.string "CITY. He'll see where LUMBRAL\l"
 	.string "sleeps.\p"
 	.string "Good night, little light.$"
+
+Route207_Text_PhantumpLost:
+	.string "PHANTUMP is sniffling. It looks\n"
+	.string "lost.$"
+
+Route207_Text_PhantumpHome:
+	.string "You point PHANTUMP toward the\n"
+	.string "lanterns of DUSKMOOR TOWN.\p"
+	.string "It wiped its eyes and floated\n"
+	.string "away!$"
+
+Route207_Text_PhantumpAll:
+	.string "That was the last one. All three\n"
+	.string "are on their way home!$"
+
+Route207_Text_LighthouseDark:
+	.string "DUSKMOOR LIGHTHOUSE.\p"
+	.string "The lamp is dark. A note on the\n"
+	.string "door says “Gone. Nobody needed\l"
+	.string "it.”$"
+
+Route207_Text_LighthouseLit:
+	.string "DUSKMOOR LIGHTHOUSE.\p"
+	.string "The lamp turns slowly. You can\n"
+	.string "hear someone humming upstairs.$"
+
+Route207_Text_SelwynIntro:
+	.string "SELWYN: {PLAYER}! The new CHAMPION.\n"
+	.string "Even out here we heard the\l"
+	.string "cheering.\p"
+	.string "I've cleaned the glass, trimmed\n"
+	.string "the wick and oiled the hinges. The\l"
+	.string "lamp has been ready for days.\p"
+	.string "I kept finding reasons to wait. I\n"
+	.string "think I wanted you to be here.$"
+
+Route207_Text_VesperCounts:
+	.string "VESPER: He polished the lens nine\n"
+	.string "times. I counted.$"
+
+Route207_Text_CorvinCounts:
+	.string "CORVIN: Eleven. You slept through\n"
+	.string "two.$"
+
+Route207_Text_SelwynReady:
+	.string "SELWYN: Hmph. All right, then. One\n"
+	.string "small light.$"
+
+Route207_Text_Horn:
+	.string "Far out on the dark water, a\n"
+	.string "ship's horn answered.$"
+
+Route207_Text_SelwynSeen:
+	.string "SELWYN: …Somebody saw it.\p"
+	.string "Forty years I thought a light was\n"
+	.string "only worth something while it was\l"
+	.string "needed.\p"
+	.string "But nobody needed yours either,\n"
+	.string "{PLAYER}, and you shared it with\l"
+	.string "LUMBRAL anyway.$"
+
+Route207_Text_SelwynGift:
+	.string "SELWYN: Take this. It's the dust I\n"
+	.string "swept off the old lens. It still\l"
+	.string "catches the light.$"
+
+Route207_Text_SelwynAfter:
+	.string "SELWYN: Ships go by every night\n"
+	.string "now. Some of them don't even need\l"
+	.string "to. They just like to say hello.$"
+
+Route207_Text_VesperBefore:
+	.string "VESPER: When TEAM GLOAM ended, I\n"
+	.string "had nowhere to go. He said the\l"
+	.string "lighthouse had a spare room.\p"
+	.string "It has a very big window. I\n"
+	.string "pretended to hate that.$"
+
+Route207_Text_VesperAsk:
+	.string "VESPER: I sleep with the curtains\n"
+	.string "open now. Don't tell anyone.\p"
+	.string "I still dream about beating you,\n"
+	.string "though, little light.\p"
+	.string "Battle VESPER?$"
+
+Route207_Text_VesperRematchDefeat:
+	.string "VESPER: Still so bright. I don't\n"
+	.string "mind it anymore.$"
+
+Route207_Text_VesperPost:
+	.string "VESPER: Come back any night. I'll\n"
+	.string "leave the lamp on.$"
+
+Route207_Text_CorvinBefore:
+	.string "CORVIN: I built a new machine. It\n"
+	.string "listens to ships instead of minds.\p"
+	.string "ORIN came to see it. He said he\n"
+	.string "knew he would.$"
+
+Route207_Text_CorvinAsk:
+	.string "CORVIN: Shh. I'm listening to the\n"
+	.string "sea. It's louder than any mind,\l"
+	.string "and much calmer.\p"
+	.string "You, on the other hand, sound like\n"
+	.string "a battle.\p"
+	.string "Battle CORVIN?$"
+
+Route207_Text_CorvinRematchDefeat:
+	.string "CORVIN: Loud and clear.$"
+
+Route207_Text_CorvinPost:
+	.string "CORVIN: The signal is always open.\n"
+	.string "Come back whenever you like.$"

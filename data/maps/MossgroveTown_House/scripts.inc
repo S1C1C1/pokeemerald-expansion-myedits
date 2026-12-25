@@ -12,7 +12,22 @@ MossgroveTown_House_EventScript_Host::
 	setflag FLAG_RECEIVED_MOSSGROVE_TOWN_HOUSE_GIFT
 	goto MossgroveTown_House_EventScript_After
 
+MossgroveTown_House_EventScript_CheckCrate::
+	goto_if_set FLAG_GOT_BERRY_CRATE, MossgroveTown_House_EventScript_NoCrate
+	msgbox MossgroveTown_House_Text_Crate, MSGBOX_DEFAULT
+	setflag FLAG_GOT_BERRY_CRATE
+	playfanfare MUS_OBTAIN_ITEM
+	message MossgroveTown_House_Text_GotCrate
+	waitmessage
+	waitfanfare
+	release
+	end
+
+MossgroveTown_House_EventScript_NoCrate::
+	return
+
 MossgroveTown_House_EventScript_After::
+	call_if_set FLAG_TADBULB_ASKED, MossgroveTown_House_EventScript_CheckCrate
 	msgbox MossgroveTown_House_Text_After, MSGBOX_DEFAULT
 	release
 	end
@@ -26,3 +41,13 @@ MossgroveTown_House_Text_Gift:
 MossgroveTown_House_Text_After:
 	.string "Seeds, soil and patience. That's\n"
 	.string "all a garden needs.$"
+
+MossgroveTown_House_Text_Crate:
+	.string "Berries for LUMEN CITY? Oh no! The\n"
+	.string "crate is still by the door!\p"
+	.string "Would you take it to that poor\n"
+	.string "TADBULB for me?$"
+
+MossgroveTown_House_Text_GotCrate:
+	.string "{PLAYER} received a crate of\n"
+	.string "berries!$"

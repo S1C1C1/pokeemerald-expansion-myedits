@@ -2754,6 +2754,10 @@ extern const u32 gBattleAnimSpriteGfx_TatsugiriDroopy[];
 extern const u16 gBattleAnimSpritePal_TatsugiriDroopy[];
 extern const u32 gBattleAnimSpriteGfx_TatsugiriStretchy[];
 extern const u16 gBattleAnimSpritePal_TatsugiriStretchy[];
+extern const u32 gBattleAnimSpriteGfx_Eclipse[];
+extern const u32 gBattleAnimSpriteGfx_Sunburst[];
+extern const u32 gBattleAnimSpriteGfx_LightMote[];
+extern const u16 gBattleAnimSpritePal_Eclipse[];
 
 // New Battle Anim Particles
 extern const u32 gBattleAnimSpriteGfx_AlphaStone[];

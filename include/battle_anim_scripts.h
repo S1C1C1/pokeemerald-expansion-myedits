@@ -616,6 +616,8 @@ extern const u8 gBattleAnimMove_HoldBack[];
 extern const u8 gBattleAnimMove_Infestation[];
 extern const u8 gBattleAnimMove_PowerUpPunch[];
 extern const u8 gBattleAnimMove_OblivionWing[];
+extern const u8 gBattleAnimMove_DuskDrain[];
+extern const u8 gBattleAnimMove_Dawnbreak[];
 extern const u8 gBattleAnimMove_ThousandArrows[];
 extern const u8 gBattleAnimMove_ThousandWaves[];
 extern const u8 gBattleAnimMove_LandsWrath[];

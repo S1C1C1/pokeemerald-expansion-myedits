@@ -28,6 +28,20 @@ Route205_EventScript_RouteSign::
 	msgbox Route205_Text_RouteSign, MSGBOX_SIGN
 	end
 
+Route205_EventScript_Bottle::
+	lock
+	msgbox Route205_Text_Bottle, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_FOUND_LETTER_BOTTLE
+	removeobject VAR_LAST_TALKED
+	playfanfare MUS_OBTAIN_ITEM
+	message Route205_Text_GotBottle
+	waitmessage
+	waitfanfare
+	closemessage
+	release
+	end
+
 Route205_Text_MarinaIntro:
 	.string "Race you to the next island! No? A\n"
 	.string "battle, then!$"
@@ -59,3 +73,14 @@ Route205_Text_Local:
 Route205_Text_RouteSign:
 	.string "ROUTE 205\n"
 	.string "{UP_ARROW} DRIFTWOOD CITY$"
+
+Route205_Text_Bottle:
+	.string "A glass bottle has washed ashore.\n"
+	.string "There's a letter inside!\p"
+	.string "“To the girl in DRIFTWOOD who\n"
+	.string "collects bottles.”\p"
+	.string "The ink is very old.$"
+
+Route205_Text_GotBottle:
+	.string "{PLAYER} picked up the bottle with\n"
+	.string "the letter.$"

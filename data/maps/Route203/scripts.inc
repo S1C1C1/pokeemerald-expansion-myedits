@@ -78,9 +78,40 @@ Route203_Movement_KaiLeave:
 	walk_up
 	step_end
 
+Route203_EventScript_ShowSkitty::
+	goto_if_set FLAG_SKITTY_FOUND, Route203_EventScript_NoSkitty
+	clearflag FLAG_TEMP_5
+	return
+
+Route203_EventScript_NoSkitty::
+	return
+
+Route203_EventScript_Skitty::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox Route203_Text_SkittyFound, MSGBOX_DEFAULT
+	closemessage
+	waitmoncry
+	applymovement LOCALID_ROUTE203_SKITTY, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	msgbox Route203_Text_SkittyLeaves, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_SKITTY_FOUND
+	removeobject LOCALID_ROUTE203_SKITTY
+	playse SE_EXIT
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
 Route203_OnTransition:
 	setflag FLAG_HIDE_KAI_ROUTE_203
 	call_if_eq VAR_LUMARA_STATE, 3, Route203_EventScript_ShowKai
+	setflag FLAG_TEMP_5
+	call_if_set FLAG_SKITTY_ASKED, Route203_EventScript_ShowSkitty
 	end
 
 Route203_Text_BreeIntro:
@@ -130,3 +161,14 @@ Route203_Text_KaiPostBattle:
 	.string "KAI: I'm going to beat every GYM\n"
 	.string "in LUMARA. See you on the next\l"
 	.string "island!$"
+
+Route203_Text_SkittyFound:
+	.string "SKITTY is chasing its own tail. It\n"
+	.string "hasn't noticed how far from home\l"
+	.string "it is.\p"
+	.string "You tell it that someone in\n"
+	.string "MOSSGROVE TOWN is waiting.$"
+
+Route203_Text_SkittyLeaves:
+	.string "SKITTY's ears went up. It ran off\n"
+	.string "toward the town!$"

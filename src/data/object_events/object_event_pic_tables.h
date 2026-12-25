@@ -501,6 +501,18 @@ static const struct SpriteFrameImage sPicTable_GloamAdminF[] = {
     overworld_ascending_frames(gObjectEventPic_GloamAdminF, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_LighthouseDark[] = {
+    overworld_frame(gObjectEventPic_LighthouseDark, 8, 8, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_LighthouseLit[] = {
+    overworld_frame(gObjectEventPic_LighthouseLit, 8, 8, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_LetterBottle[] = {
+    overworld_frame(gObjectEventPic_LetterBottle, 2, 2, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_MagmaMemberM[] = {
     overworld_ascending_frames(gObjectEventPic_MagmaMemberM, 2, 4),
 };

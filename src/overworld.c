@@ -2122,6 +2122,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 #if MERGED_REGIONS
 static void StartHoennJourney(void);
 static void StartLumaraJourney(void);
+static void UpgradePokedexForLumara(void);
 #endif
 
 void CB2_ContinueSavedGame(void)
@@ -2170,12 +2171,16 @@ void CB2_ContinueSavedGame(void)
             StartHoennJourney();
         else if (FlagGet(FLAG_LUMARA_TRIP_PENDING))
             StartLumaraJourney();
+        UpgradePokedexForLumara();
 #endif
         SetMainCallback2(CB2_LoadMap);
     }
     else
     {
         TryPutTodaysRivalTrainerOnAir();
+#if MERGED_REGIONS
+        UpgradePokedexForLumara();
+#endif
         gFieldCallback = FieldCB_FadeTryShowMapPopup;
         SetMainCallback1(CB1_Overworld);
         CB2_ReturnToField();
@@ -4085,5 +4090,13 @@ static void StartLumaraJourney(void)
     FlagSet(FLAG_LUMARA_STARTED);
     VarSet(VAR_LUMARA_STATE, 0);
     MoveAllPokemonToKantoVault();
+}
+
+// Lumbral and most of Lumara's other Pokemon only have a National Dex number, so the National Dex
+// comes with the region. Runs on every Continue, which also covers saves made before this existed.
+static void UpgradePokedexForLumara(void)
+{
+    if (FlagGet(FLAG_LUMARA_STARTED) && FlagGet(FLAG_SYS_POKEDEX_GET) && !IsNationalPokedexEnabled())
+        EnableNationalPokedex();
 }
 #endif

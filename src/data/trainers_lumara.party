@@ -2657,3 +2657,55 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Chandelure
 Level: 52
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_LUMARA_VESPER_3 ===
+Name: VESPER
+Class: Cooltrainer
+Pic: Gloam Admin F
+Gender: Female
+Music: Magma
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+
+Crobat
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Liepard
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Mightyena
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Mismagius
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_LUMARA_CORVIN_2 ===
+Name: CORVIN
+Class: Cooltrainer
+Pic: Gloam Admin M
+Gender: Male
+Music: Magma
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+
+Muk
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Sableye
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Houndoom
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Malamar
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe

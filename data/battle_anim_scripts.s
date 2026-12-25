@@ -8484,6 +8484,73 @@ gBattleAnimMove_PowerUpPunch::
 	blendoff
 	end
 
+@ A black sun opens behind the attacker and the target's light streams into it.
+gBattleAnimMove_DuskDrain::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 13, RGB(1, 0, 5)
+	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_ATTACKER
+	createsprite gEclipseHaloSpriteTemplate, ANIM_ATTACKER, 70, 0, 0, 0, 0
+	delay 28
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 2, 44, 1
+	blend_color_cycle selector=F_PAL_TARGET, delay=3, num_blends=4, initial_blend_y=0, target_blend_y=9, color=RGB(2, 1, 8)
+	call DuskDrainLight
+	call DuskDrainLight
+	call DuskDrainLight
+	delay 12
+	call HealingEffect
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 13, 0, RGB(1, 0, 5)
+	waitforvisualfinish
+	end
+DuskDrainLight:
+	playsewithpan SE_M_ABSORB, SOUND_PAN_TARGET
+	createsprite gLightMoteDrainSpriteTemplate, ANIM_ATTACKER, 3, 0, 5, 12, 28
+	delay 3
+	createsprite gLightMoteDrainSpriteTemplate, ANIM_ATTACKER, 3, 12, -14, -20, 34
+	delay 3
+	createsprite gLightMoteDrainSpriteTemplate, ANIM_ATTACKER, 3, -14, 8, 26, 30
+	delay 3
+	createsprite gLightMoteDrainSpriteTemplate, ANIM_ATTACKER, 3, 18, 14, -8, 26
+	delay 3
+	createsprite gLightMoteDrainSpriteTemplate, ANIM_ATTACKER, 3, -8, -18, -30, 36
+	delay 3
+	return
+
+@ The swallowed sun rises behind the attacker, is thrown at the target and bursts free.
+gBattleAnimMove_Dawnbreak::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 13, RGB(1, 0, 5)
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER
+	createsprite gEclipseHaloSpriteTemplate, ANIM_ATTACKER, 70, 0, 0, 0, 0
+	delay 24
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=3, initial_blend_y=0, target_blend_y=9, color=RGB(31, 24, 8)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 50, 1
+	waitforvisualfinish
+	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
+	createsprite gEclipseThrownSpriteTemplate, ANIM_TARGET, 3, 0, -8, 0, 0, 24, -34
+	waitforvisualfinish
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 13, 15, RGB(31, 28, 17)
+	createsprite gSunburstSpriteTemplate, ANIM_TARGET, 4, 0, 0, 1, 0
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 5, 0, 36, 1
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_TARGET, 4, 26
+	call DawnbreakLight
+	delay 10
+	call DawnbreakLight
+	delay 6
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 15, 0, RGB(31, 28, 17)
+	blend_color_cycle selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(31, 24, 8)
+	waitforvisualfinish
+	end
+DawnbreakLight:
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, 0x300, 0, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, 0x210, 0x210, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, 0, 0x280, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, -0x210, 0x210, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, -0x300, 0, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, -0x210, -0x210, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, 0, -0x280, 22
+	createsprite gLightMoteScatterSpriteTemplate, ANIM_TARGET, 5, 0, 0, 0x210, -0x210, 22
+	return
+
 gBattleAnimMove_OblivionWing::
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_HYDRO_PUMP, 0, 12, 12, RGB(31, 4, 10)    @Pinkish Red
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_ROUND_SHADOW, 0, 13, 13, RGB(31, 4, 10)  @Pinkish Red

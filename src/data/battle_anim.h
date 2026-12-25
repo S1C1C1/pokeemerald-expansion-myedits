@@ -1432,6 +1432,9 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_CURLY, gBattleAnimSpriteGfx_TatsugiriCurly, 0x200, gBattleAnimSpritePal_TatsugiriCurly),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_DROOPY, gBattleAnimSpriteGfx_TatsugiriDroopy, 0x200, gBattleAnimSpritePal_TatsugiriDroopy),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_STRETCHY, gBattleAnimSpriteGfx_TatsugiriStretchy, 0x200, gBattleAnimSpritePal_TatsugiriStretchy),
+    BATTLE_ANIMATION(ANIM_TAG_ECLIPSE, gBattleAnimSpriteGfx_Eclipse, 0x800, gBattleAnimSpritePal_Eclipse),
+    BATTLE_ANIMATION(ANIM_TAG_SUNBURST, gBattleAnimSpriteGfx_Sunburst, 0x800, gBattleAnimSpritePal_Eclipse),
+    BATTLE_ANIMATION(ANIM_TAG_LIGHT_MOTE, gBattleAnimSpriteGfx_LightMote, 0x100, gBattleAnimSpritePal_Eclipse),
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

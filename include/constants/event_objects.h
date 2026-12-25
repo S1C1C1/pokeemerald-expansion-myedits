@@ -418,6 +418,9 @@ enum
     OBJ_EVENT_GFX_GLOAM_LEADER,
     OBJ_EVENT_GFX_GLOAM_ADMIN_M,
     OBJ_EVENT_GFX_GLOAM_ADMIN_F,
+    OBJ_EVENT_GFX_LIGHTHOUSE_DARK,
+    OBJ_EVENT_GFX_LIGHTHOUSE_LIT,
+    OBJ_EVENT_GFX_LETTER_BOTTLE,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -612,6 +615,7 @@ enum
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_GLOAM                   0x7612
+#define OBJ_EVENT_PAL_TAG_LUMARA_LIGHT            0x7613
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002
 #define OBJ_EVENT_PAL_TAG_EMOTES                  0x8003

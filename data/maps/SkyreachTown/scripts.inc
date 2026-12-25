@@ -3,16 +3,16 @@ SkyreachTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SkyreachTown_OnTransition
 	.byte 0
 
-SkyreachTown_OnTransition:
-	setflag FLAG_VISITED_SKYREACH_TOWN
-	end
-
 SkyreachTown_EventScript_Local1::
 	msgbox SkyreachTown_Text_Local1, MSGBOX_NPC
 	end
 
 SkyreachTown_EventScript_Local2::
 	msgbox SkyreachTown_Text_Local2, MSGBOX_NPC
+	end
+
+SkyreachTown_OnTransition:
+	setflag FLAG_VISITED_SKYREACH_TOWN
 	end
 
 SkyreachTown_EventScript_TownSign::

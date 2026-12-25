@@ -22141,7 +22141,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_SMART,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_OblivionWing,
+        .battleAnimScript = gBattleAnimMove_DuskDrain,
     },
 
     [MOVE_DAWNBREAK] =
@@ -22166,7 +22166,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_FusionFlare,
+        .battleAnimScript = gBattleAnimMove_Dawnbreak,
     },
 
     // Z-Moves

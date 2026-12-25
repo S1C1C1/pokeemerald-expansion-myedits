@@ -3,16 +3,68 @@ DuskmoorTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DuskmoorTown_OnTransition
 	.byte 0
 
-DuskmoorTown_OnTransition:
-	setflag FLAG_VISITED_DUSKMOOR_TOWN
-	end
-
 DuskmoorTown_EventScript_Local1::
 	msgbox DuskmoorTown_Text_Local1, MSGBOX_NPC
 	end
 
 DuskmoorTown_EventScript_Local2::
 	msgbox DuskmoorTown_Text_Local2, MSGBOX_NPC
+	end
+
+DuskmoorTown_EventScript_GhostSitter::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_PHANTUMP_THANKS, DuskmoorTown_EventScript_GhostSitterAfter
+	goto_if_unset FLAG_PHANTUMP_HOME_1, DuskmoorTown_EventScript_GhostSitterWaiting
+	goto_if_unset FLAG_PHANTUMP_HOME_2, DuskmoorTown_EventScript_GhostSitterWaiting
+	goto_if_unset FLAG_PHANTUMP_HOME_3, DuskmoorTown_EventScript_GhostSitterWaiting
+	msgbox DuskmoorTown_Text_GhostSitterBack, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_LEFTOVERS
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_PHANTUMP_THANKS
+	goto DuskmoorTown_EventScript_GhostSitterAfter
+
+DuskmoorTown_EventScript_GhostSitterWaiting::
+	goto_if_set FLAG_PHANTUMP_ASKED, DuskmoorTown_EventScript_GhostSitterStill
+	msgbox DuskmoorTown_Text_GhostSitterAsk, MSGBOX_DEFAULT
+	setflag FLAG_PHANTUMP_ASKED
+	release
+	end
+
+DuskmoorTown_EventScript_GhostSitterStill::
+	msgbox DuskmoorTown_Text_GhostSitterWait, MSGBOX_DEFAULT
+	release
+	end
+
+DuskmoorTown_EventScript_GhostSitterAfter::
+	msgbox DuskmoorTown_Text_GhostSitterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+DuskmoorTown_EventScript_Phantump::
+	lock
+	faceplayer
+	playmoncry SPECIES_PHANTUMP, CRY_MODE_NORMAL
+	msgbox DuskmoorTown_Text_Phantump, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+DuskmoorTown_EventScript_ShowPhantump::
+	goto_if_unset FLAG_PHANTUMP_HOME_1, DuskmoorTown_EventScript_NoPhantump
+	goto_if_unset FLAG_PHANTUMP_HOME_2, DuskmoorTown_EventScript_NoPhantump
+	goto_if_unset FLAG_PHANTUMP_HOME_3, DuskmoorTown_EventScript_NoPhantump
+	clearflag FLAG_TEMP_5
+	return
+
+DuskmoorTown_EventScript_NoPhantump::
+	return
+
+DuskmoorTown_OnTransition:
+	setflag FLAG_VISITED_DUSKMOOR_TOWN
+	setflag FLAG_TEMP_5
+	call DuskmoorTown_EventScript_ShowPhantump
 	end
 
 DuskmoorTown_EventScript_TownSign::
@@ -30,6 +82,35 @@ DuskmoorTown_Text_Local1:
 DuskmoorTown_Text_Local2:
 	.string "LEADER MORWEN reads tea leaves.\n"
 	.string "SINISTEA leaves, mind you.$"
+
+DuskmoorTown_Text_GhostSitterAsk:
+	.string "Every evening I count the little\n"
+	.string "PHANTUMP that sleep in our trees.\l"
+	.string "Tonight, three are missing!\p"
+	.string "They used to find their way by the\n"
+	.string "lighthouse. Without it they wander\l"
+	.string "off along ROUTE 207.\p"
+	.string "If you see them, point them toward\n"
+	.string "our lanterns, will you?$"
+
+DuskmoorTown_Text_GhostSitterWait:
+	.string "The lost PHANTUMP are still out on\n"
+	.string "ROUTE 207. Look away from the\l"
+	.string "road. They hide when they're\l"
+	.string "scared.$"
+
+DuskmoorTown_Text_GhostSitterBack:
+	.string "Three little lights in the trees.\n"
+	.string "All home!\p"
+	.string "They left this on my doorstep. I\n"
+	.string "believe it's meant for you.$"
+
+DuskmoorTown_Text_GhostSitterAfter:
+	.string "Listen… They're humming. They only\n"
+	.string "do that when they're happy.$"
+
+DuskmoorTown_Text_Phantump:
+	.string "PHANTUMP hums a little tune.$"
 
 DuskmoorTown_Text_TownSign:
 	.string "DUSKMOOR TOWN\n"

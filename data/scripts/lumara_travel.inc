@@ -5,6 +5,7 @@ Lumara_EventScript_Ferry::
 	lock
 	faceplayer
 	goto_if_unset FLAG_LUMARA_BADGE01_GET, Lumara_EventScript_NoFerry
+	call_if_set FLAG_LUMARA_CHAMPION, Lumara_EventScript_LampNews
 	message Lumara_Text_WhereTo
 	waitmessage
 	call Lumara_EventScript_PushDestinations
@@ -14,6 +15,14 @@ Lumara_EventScript_Ferry::
 	msgbox Lumara_Text_AllAboard, MSGBOX_DEFAULT
 	closemessage
 	goto Lumara_EventScript_Travel
+
+Lumara_EventScript_LampNews::
+	goto_if_set FLAG_DUSKMOOR_LAMP_LIT, Lumara_EventScript_NoLampNews
+	msgbox Lumara_Text_LampNews, MSGBOX_DEFAULT
+	return
+
+Lumara_EventScript_NoLampNews::
+	return
 
 Lumara_EventScript_NoFerry::
 	msgbox Lumara_Text_NoFerry, MSGBOX_DEFAULT
@@ -259,6 +268,13 @@ Lumara_EventScript_Go_SUMMIT::
 Lumara_Text_WhereTo:
 	.string "Ahoy! Where would you like to\n"
 	.string "sail?$"
+
+Lumara_Text_LampNews:
+	.string "CHAMPION! Have you heard? SELWYN\n"
+	.string "is back at the old lighthouse,\l"
+	.string "down by DUSKMOOR's dock.\p"
+	.string "Word is he won't light the lamp\n"
+	.string "until you're there.$"
 
 Lumara_Text_AllAboard:
 	.string "All aboard! Hold on to your hat!$"

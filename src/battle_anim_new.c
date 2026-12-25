@@ -1018,6 +1018,106 @@ const struct SpriteTemplate gVCreateRedOrbTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+// Dusk Drain and Dawnbreak: a swallowed sun, its light, and the sun set free
+static const union AnimCmd sAnim_LightMoteTwinkle[] =
+{
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(4, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_LightMote[] =
+{
+    sAnim_LightMoteTwinkle,
+};
+
+static const union AffineAnimCmd sAffineAnim_EclipseHalo[] =
+{
+    AFFINEANIMCMD_FRAME(16, 16, 0, 0),
+    AFFINEANIMCMD_FRAME(19, 19, 1, 16),
+    AFFINEANIMCMD_FRAME(0, 0, 1, 72),
+    AFFINEANIMCMD_FRAME(-19, -19, 1, 16),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_EclipseHalo[] =
+{
+    sAffineAnim_EclipseHalo,
+};
+
+static const union AffineAnimCmd sAffineAnim_EclipseThrown[] =
+{
+    AFFINEANIMCMD_FRAME(0x140, 0x140, 0, 0),
+    AFFINEANIMCMD_FRAME(-6, -6, 6, 1),
+    AFFINEANIMCMD_JUMP(1),
+};
+
+static const union AffineAnimCmd *const sAffineAnims_EclipseThrown[] =
+{
+    sAffineAnim_EclipseThrown,
+};
+
+static const union AffineAnimCmd sAffineAnim_Sunburst[] =
+{
+    AFFINEANIMCMD_FRAME(48, 48, 0, 0),
+    AFFINEANIMCMD_FRAME(24, 24, 3, 18),
+    AFFINEANIMCMD_FRAME(2, 2, 3, 24),
+    AFFINEANIMCMD_FRAME(-32, -32, 3, 14),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_Sunburst[] =
+{
+    sAffineAnim_Sunburst,
+};
+
+const struct SpriteTemplate gEclipseHaloSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_ECLIPSE,
+    .paletteTag = ANIM_TAG_ECLIPSE,
+    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .affineAnims = sAffineAnims_EclipseHalo,
+    .callback = AnimSpriteOnMonPos,
+};
+
+const struct SpriteTemplate gEclipseThrownSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_ECLIPSE,
+    .paletteTag = ANIM_TAG_ECLIPSE,
+    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .affineAnims = sAffineAnims_EclipseThrown,
+    .callback = AnimThrowProjectile,
+};
+
+const struct SpriteTemplate gSunburstSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SUNBURST,
+    .paletteTag = ANIM_TAG_ECLIPSE,
+    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .affineAnims = sAffineAnims_Sunburst,
+    .callback = AnimSpriteOnMonPos,
+};
+
+// Light drawn out of the target and into the attacker
+const struct SpriteTemplate gLightMoteDrainSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_LIGHT_MOTE,
+    .paletteTag = ANIM_TAG_ECLIPSE,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = sAnims_LightMote,
+    .callback = AnimAbsorptionOrb,
+};
+
+// Light flying out of the target
+const struct SpriteTemplate gLightMoteScatterSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_LIGHT_MOTE,
+    .paletteTag = ANIM_TAG_ECLIPSE,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = sAnims_LightMote,
+    .callback = AnimFireSpread,
+};
+
 // Fusion Flare
 const struct SpriteTemplate gFusionFlareRedBallUpTemplate =
 {

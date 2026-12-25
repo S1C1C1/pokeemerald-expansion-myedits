@@ -3,16 +3,60 @@ MossgroveTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MossgroveTown_OnTransition
 	.byte 0
 
-MossgroveTown_OnTransition:
-	setflag FLAG_VISITED_MOSSGROVE_TOWN
-	end
-
 MossgroveTown_EventScript_Local1::
 	msgbox MossgroveTown_Text_Local1, MSGBOX_NPC
 	end
 
 MossgroveTown_EventScript_Local2::
 	msgbox MossgroveTown_Text_Local2, MSGBOX_NPC
+	end
+
+MossgroveTown_EventScript_SkittyGirl::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_SKITTY_THANKS, MossgroveTown_EventScript_SkittyGirlAfter
+	goto_if_unset FLAG_SKITTY_FOUND, MossgroveTown_EventScript_SkittyGirlWaiting
+	msgbox MossgroveTown_Text_SkittyGirlBack, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SKITTY_THANKS
+	goto MossgroveTown_EventScript_SkittyGirlAfter
+
+MossgroveTown_EventScript_SkittyGirlWaiting::
+	goto_if_set FLAG_SKITTY_ASKED, MossgroveTown_EventScript_SkittyGirlStill
+	msgbox MossgroveTown_Text_SkittyGirlAsk, MSGBOX_DEFAULT
+	setflag FLAG_SKITTY_ASKED
+	release
+	end
+
+MossgroveTown_EventScript_SkittyGirlStill::
+	msgbox MossgroveTown_Text_SkittyGirlWait, MSGBOX_DEFAULT
+	release
+	end
+
+MossgroveTown_EventScript_SkittyGirlAfter::
+	msgbox MossgroveTown_Text_SkittyGirlAfter, MSGBOX_DEFAULT
+	release
+	end
+
+MossgroveTown_EventScript_Skitty::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox MossgroveTown_Text_Skitty, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+MossgroveTown_EventScript_ShowSkitty::
+	clearflag FLAG_TEMP_5
+	return
+
+MossgroveTown_OnTransition:
+	setflag FLAG_VISITED_MOSSGROVE_TOWN
+	setflag FLAG_TEMP_5
+	call_if_set FLAG_SKITTY_FOUND, MossgroveTown_EventScript_ShowSkitty
 	end
 
 MossgroveTown_EventScript_TownSign::
@@ -32,6 +76,32 @@ MossgroveTown_Text_Local1:
 MossgroveTown_Text_Local2:
 	.string "LEADER FEN climbs trees faster\n"
 	.string "than any AIPOM I ever knew.$"
+
+MossgroveTown_Text_SkittyGirlAsk:
+	.string "My SKITTY followed a leaf out of\n"
+	.string "town, and she never came back!\p"
+	.string "She likes quiet grass, far away\n"
+	.string "from the beach. Could you look for\l"
+	.string "her on ROUTE 203?$"
+
+MossgroveTown_Text_SkittyGirlWait:
+	.string "SKITTY likes quiet grass, far away\n"
+	.string "from the beach. She must be\l"
+	.string "somewhere on ROUTE 203.$"
+
+MossgroveTown_Text_SkittyGirlBack:
+	.string "She came running home all by\n"
+	.string "herself! Well, no. You found her,\l"
+	.string "didn't you?\p"
+	.string "This was her bell. She's too fast\n"
+	.string "for it now.$"
+
+MossgroveTown_Text_SkittyGirlAfter:
+	.string "We only chase leaves inside the\n"
+	.string "town now.$"
+
+MossgroveTown_Text_Skitty:
+	.string "SKITTY pounced on your shoelaces!$"
 
 MossgroveTown_Text_TownSign:
 	.string "MOSSGROVE TOWN\n"

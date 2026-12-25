@@ -3,16 +3,16 @@ EmberfallTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EmberfallTown_OnTransition
 	.byte 0
 
-EmberfallTown_OnTransition:
-	setflag FLAG_VISITED_EMBERFALL_TOWN
-	end
-
 EmberfallTown_EventScript_Local1::
 	msgbox EmberfallTown_Text_Local1, MSGBOX_NPC
 	end
 
 EmberfallTown_EventScript_Local2::
 	msgbox EmberfallTown_Text_Local2, MSGBOX_NPC
+	end
+
+EmberfallTown_OnTransition:
+	setflag FLAG_VISITED_EMBERFALL_TOWN
 	end
 
 EmberfallTown_EventScript_TownSign::

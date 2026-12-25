@@ -121,6 +121,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamMember
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamAdminM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamAdminF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LighthouseDark;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LighthouseLit;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LetterBottle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMemberM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMemberF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sidney;
@@ -748,6 +751,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GLOAM_LEADER]             = &gObjectEventGraphicsInfo_GloamLeader,
     [OBJ_EVENT_GFX_GLOAM_ADMIN_M]            = &gObjectEventGraphicsInfo_GloamAdminM,
     [OBJ_EVENT_GFX_GLOAM_ADMIN_F]            = &gObjectEventGraphicsInfo_GloamAdminF,
+    [OBJ_EVENT_GFX_LIGHTHOUSE_DARK]          = &gObjectEventGraphicsInfo_LighthouseDark,
+    [OBJ_EVENT_GFX_LIGHTHOUSE_LIT]           = &gObjectEventGraphicsInfo_LighthouseLit,
+    [OBJ_EVENT_GFX_LETTER_BOTTLE]            = &gObjectEventGraphicsInfo_LetterBottle,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG]    = &gObjectEventGraphicsInfo_PushableBoulderFrlg,
     [OBJ_EVENT_GFX_FOSSIL_FRLG]              = &gObjectEventGraphicsInfo_FossilFrlg,
     [OBJ_EVENT_GFX_RUBY]                     = &gObjectEventGraphicsInfo_Ruby,

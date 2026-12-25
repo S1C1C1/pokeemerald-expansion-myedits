@@ -3,16 +3,16 @@ DriftwoodCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DriftwoodCity_OnTransition
 	.byte 0
 
-DriftwoodCity_OnTransition:
-	setflag FLAG_VISITED_DRIFTWOOD_CITY
-	end
-
 DriftwoodCity_EventScript_Local1::
 	msgbox DriftwoodCity_Text_Local1, MSGBOX_NPC
 	end
 
 DriftwoodCity_EventScript_Local2::
 	msgbox DriftwoodCity_Text_Local2, MSGBOX_NPC
+	end
+
+DriftwoodCity_OnTransition:
+	setflag FLAG_VISITED_DRIFTWOOD_CITY
 	end
 
 DriftwoodCity_EventScript_TownSign::

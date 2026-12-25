@@ -11,19 +11,70 @@ LumenCity_EventScript_GymShut::
 	msgbox LumenCity_Text_GymShut, MSGBOX_NPC
 	end
 
-LumenCity_OnTransition:
-	setflag FLAG_VISITED_LUMEN_CITY
-	checktrainerflag TRAINER_LUMARA_CORVIN
-	call_if TRUE, LumenCity_EventScript_HideGloam
-	call_if_set FLAG_LUMARA_BADGE07_GET, LumenCity_EventScript_HideGloam
-	end
-
 LumenCity_EventScript_Local1::
 	msgbox LumenCity_Text_Local1, MSGBOX_NPC
 	end
 
 LumenCity_EventScript_Local2::
 	msgbox LumenCity_Text_Local2, MSGBOX_NPC
+	end
+
+LumenCity_EventScript_Engineer::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_TADBULB_THANKS, LumenCity_EventScript_EngineerAfter
+	goto_if_unset FLAG_GOT_BERRY_CRATE, LumenCity_EventScript_EngineerWaiting
+	msgbox LumenCity_Text_TadbulbEats, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_TADBULB, CRY_MODE_NORMAL
+	fadescreen FADE_TO_WHITE
+	waitmoncry
+	fadescreen FADE_FROM_WHITE
+	msgbox LumenCity_Text_EngineerBack, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_LIGHT_BALL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TADBULB_THANKS
+	goto LumenCity_EventScript_EngineerAfter
+
+LumenCity_EventScript_EngineerWaiting::
+	goto_if_set FLAG_TADBULB_ASKED, LumenCity_EventScript_EngineerStill
+	msgbox LumenCity_Text_EngineerAsk, MSGBOX_DEFAULT
+	setflag FLAG_TADBULB_ASKED
+	release
+	end
+
+LumenCity_EventScript_EngineerStill::
+	msgbox LumenCity_Text_EngineerWait, MSGBOX_DEFAULT
+	release
+	end
+
+LumenCity_EventScript_EngineerAfter::
+	msgbox LumenCity_Text_EngineerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+LumenCity_EventScript_TadbulbShines::
+	msgbox LumenCity_Text_TadbulbShines, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+LumenCity_EventScript_Tadbulb::
+	lock
+	faceplayer
+	playmoncry SPECIES_TADBULB, CRY_MODE_NORMAL
+	goto_if_set FLAG_RECEIVED_TADBULB_THANKS, LumenCity_EventScript_TadbulbShines
+	msgbox LumenCity_Text_Tadbulb, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+LumenCity_OnTransition:
+	setflag FLAG_VISITED_LUMEN_CITY
+	checktrainerflag TRAINER_LUMARA_CORVIN
+	call_if TRUE, LumenCity_EventScript_HideGloam
+	call_if_set FLAG_LUMARA_BADGE07_GET, LumenCity_EventScript_HideGloam
 	end
 
 LumenCity_EventScript_TownSign::
@@ -53,6 +104,44 @@ LumenCity_Text_Local2:
 	.string "The city's lights run on TADBULB\n"
 	.string "power.\p"
 	.string "They're paid in berries.$"
+
+LumenCity_Text_TadbulbEats:
+	.string "You open the crate. TADBULB dives\n"
+	.string "in headfirst!$"
+
+LumenCity_Text_EngineerAsk:
+	.string "Half the lights on this street are\n"
+	.string "out, and it's all because of\l"
+	.string "lunch!\p"
+	.string "TADBULB won't shine on an empty\n"
+	.string "stomach, and the berries from\l"
+	.string "MOSSGROVE TOWN never came.\p"
+	.string "There's a woman with a garden\n"
+	.string "there. Could you ask her what\l"
+	.string "happened?$"
+
+LumenCity_Text_EngineerWait:
+	.string "Any news from the garden in\n"
+	.string "MOSSGROVE TOWN? TADBULB is chewing\l"
+	.string "on my toolbox.$"
+
+LumenCity_Text_EngineerBack:
+	.string "Look at that! Bright as noon! The\n"
+	.string "street is saved.\p"
+	.string "One of my best bulbs. You've\n"
+	.string "earned it.$"
+
+LumenCity_Text_EngineerAfter:
+	.string "LUMEN CITY: a thousand lights, and\n"
+	.string "every one of them wants a snack.$"
+
+LumenCity_Text_TadbulbShines:
+	.string "TADBULB is glowing from cheek to\n"
+	.string "cheek!$"
+
+LumenCity_Text_Tadbulb:
+	.string "TADBULB's belly rumbled. Its light\n"
+	.string "flickered and went out.$"
 
 LumenCity_Text_TownSign:
 	.string "LUMEN CITY\n"

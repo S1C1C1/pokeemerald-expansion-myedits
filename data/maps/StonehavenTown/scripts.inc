@@ -3,16 +3,40 @@ StonehavenTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, StonehavenTown_OnTransition
 	.byte 0
 
-StonehavenTown_OnTransition:
-	setflag FLAG_VISITED_STONEHAVEN_TOWN
-	end
-
 StonehavenTown_EventScript_Local1::
 	msgbox StonehavenTown_Text_Local1, MSGBOX_NPC
 	end
 
 StonehavenTown_EventScript_Local2::
 	msgbox StonehavenTown_Text_Local2, MSGBOX_NPC
+	end
+
+StonehavenTown_EventScript_Ansel::
+	lock
+	faceplayer
+	goto_if_set FLAG_LETTER_READ, StonehavenTown_EventScript_AnselReply
+	msgbox StonehavenTown_Text_AnselBefore, MSGBOX_DEFAULT
+	release
+	end
+
+StonehavenTown_EventScript_AnselReply::
+	msgbox StonehavenTown_Text_AnselReply, MSGBOX_DEFAULT
+	msgbox StonehavenTown_Text_AnselGift, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_SHELL_BELL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_LETTER_THANKS
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_STONEHAVEN_ANSEL
+	playse SE_EXIT
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+StonehavenTown_OnTransition:
+	setflag FLAG_VISITED_STONEHAVEN_TOWN
 	end
 
 StonehavenTown_EventScript_TownSign::
@@ -34,6 +58,26 @@ StonehavenTown_Text_Local2:
 	.string "all eight LUMARA badges.\p"
 	.string "My cousin still talks about her\n"
 	.string "old team.$"
+
+StonehavenTown_Text_AnselBefore:
+	.string "I'm ANSEL. I threw a letter into\n"
+	.string "the sea once. I was ten years old.\p"
+	.string "Sixty years ago! I suppose the\n"
+	.string "fish read it.$"
+
+StonehavenTown_Text_AnselReply:
+	.string "For me? From DRIFTWOOD?\p"
+	.string "“The letter came. It took the long\n"
+	.string "way around. I still collect\l"
+	.string "bottles, and I have room on the\l"
+	.string "shelf for a friend.”\p"
+	.string "She kept looking for bottles… all\n"
+	.string "this time?$"
+
+StonehavenTown_Text_AnselGift:
+	.string "Take this. I carried it sixty\n"
+	.string "years in case she ever wrote back.\p"
+	.string "Now, when's the next ferry?$"
 
 StonehavenTown_Text_TownSign:
 	.string "STONEHAVEN TOWN\n"
