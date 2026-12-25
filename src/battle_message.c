@@ -2962,7 +2962,12 @@ static const u8 *BattleStringGetOpponentNameByTrainerId(u16 trainerId, u8 *text,
         enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
 
         if (trainerClass == TRAINER_CLASS_RIVAL_EARLY_FRLG || trainerClass == TRAINER_CLASS_RIVAL_LATE_FRLG || trainerClass == TRAINER_CLASS_CHAMPION_FRLG)
+#if MERGED_REGIONS
+            // The Kanto rival keeps their name outside Kanto too (Champions Cup).
+            toCpy = gSaveBlock1Ptr->rivalName[0] != EOS ? gSaveBlock1Ptr->rivalName : gText_DefaultRivalNameKanto;
+#else
             toCpy = GetExpandedPlaceholder(PLACEHOLDER_ID_RIVAL);
+#endif
         else
             toCpy = GetTrainerNameFromId(trainerId);
     }

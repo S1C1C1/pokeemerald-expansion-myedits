@@ -10,9 +10,13 @@ BattleFrontier_OutsideWest_OnTransition:
 BattleFrontier_OutsideWest_EventScript_FerryAttendant::
 	lock
 	faceplayer
+.if MERGED_REGIONS
+	goto_if_set FLAG_LUMARA_CHAMPION, BattleFrontier_OutsideWest_EventScript_ChampionNeedsNoTicket  @ may have come by the ferry between regions
+.endif
 	msgbox BattleFrontier_OutsideWest_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_OutsideWest_EventScript_NoSSTicket
+BattleFrontier_OutsideWest_EventScript_ChampionNeedsNoTicket::
 	message BattleFrontier_OutsideWest_Text_WhereWouldYouLikeToGo
 	waitmessage
 	goto BattleFrontier_OutsideWest_EventScript_ChooseFerryDestination

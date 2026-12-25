@@ -66,7 +66,7 @@
 #define FLAG_VISITED_CORALPORT_CITY    0x2C
 #define FLAG_ITEM_ROUTE_201_POTION    0x2D
 #define FLAG_ITEM_ROUTE_202_POKE_BALL    0x2E
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
+#define FLAG_CHAMPIONS_NO_WHITEOUT    0x2F // Set during Champions Hall battles: losing returns to the script
 #define FLAG_LUMARA_BADGE01_GET    0x30 // Lumara Isles gym badges
 #define FLAG_LUMARA_BADGE02_GET    0x31
 #define FLAG_LUMARA_BADGE03_GET    0x32
@@ -75,8 +75,8 @@
 #define FLAG_LUMARA_BADGE06_GET    0x35
 #define FLAG_LUMARA_BADGE07_GET    0x36
 #define FLAG_LUMARA_BADGE08_GET    0x37
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
+#define FLAG_CHAMPIONS_CUP_PRIZE    0x38 // Received the prize for the first Champions Cup win
+#define FLAG_CHAMPIONS_ALL_LEADERS    0x39 // Received the bonus for beating all 24 leaders again
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag

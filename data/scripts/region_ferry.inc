@@ -4,6 +4,7 @@
 .set REGION_FERRY_KANTO, 0
 .set REGION_FERRY_HOENN, 1
 .set REGION_FERRY_LUMARA, 2
+.set REGION_FERRY_FRONTIER, 3
 
 RegionFerry_EventScript_VermilionSailor::
 	lock
@@ -12,6 +13,7 @@ RegionFerry_EventScript_VermilionSailor::
 	waitmessage
 	dynmultipush RegionFerry_Text_Hoenn, REGION_FERRY_HOENN
 	dynmultipush RegionFerry_Text_Lumara, REGION_FERRY_LUMARA
+	dynmultipush RegionFerry_Text_Frontier, REGION_FERRY_FRONTIER
 	goto RegionFerry_EventScript_Choose
 
 RegionFerry_EventScript_LilycoveSailor::
@@ -21,6 +23,7 @@ RegionFerry_EventScript_LilycoveSailor::
 	waitmessage
 	dynmultipush RegionFerry_Text_Kanto, REGION_FERRY_KANTO
 	dynmultipush RegionFerry_Text_Lumara, REGION_FERRY_LUMARA
+	dynmultipush RegionFerry_Text_Frontier, REGION_FERRY_FRONTIER
 	goto RegionFerry_EventScript_Choose
 
 RegionFerry_EventScript_Choose::
@@ -33,6 +36,7 @@ RegionFerry_EventScript_Choose::
 	case REGION_FERRY_KANTO, RegionFerry_EventScript_GoKanto
 	case REGION_FERRY_HOENN, RegionFerry_EventScript_GoHoenn
 	case REGION_FERRY_LUMARA, RegionFerry_EventScript_GoLumara
+	case REGION_FERRY_FRONTIER, RegionFerry_EventScript_GoFrontier
 	release
 	end
 
@@ -63,6 +67,13 @@ RegionFerry_EventScript_GoLumara::
 	releaseall
 	end
 
+RegionFerry_EventScript_GoFrontier::
+	setrespawn HEAL_LOCATION_LILYCOVE_CITY
+	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 19, 67
+	waitstate
+	releaseall
+	end
+
 RegionFerry_Text_WhereTo:
 	.string "Well, if it isn't the CHAMPION of\n"
 	.string "three regions!\p"
@@ -85,3 +96,6 @@ RegionFerry_Text_Hoenn:
 
 RegionFerry_Text_Lumara:
 	.string "LUMARA ISLES$"
+
+RegionFerry_Text_Frontier:
+	.string "BATTLE FRONTIER$"

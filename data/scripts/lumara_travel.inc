@@ -42,6 +42,7 @@ Lumara_EventScript_PushDestinations::
 Lumara_EventScript_Push_Regions::
 	dynmultipush RegionFerry_Text_Kanto, 10
 	dynmultipush RegionFerry_Text_Hoenn, 11
+	dynmultipush RegionFerry_Text_Frontier, 12
 	return
 
 Lumara_EventScript_Push_SEABRIGHT::
@@ -142,6 +143,7 @@ Lumara_EventScript_Travel::
 	case 9, Lumara_EventScript_Go_SUMMIT
 	case 10, RegionFerry_EventScript_GoKanto
 	case 11, RegionFerry_EventScript_GoHoenn
+	case 12, RegionFerry_EventScript_GoFrontier
 	releaseall
 	end
 

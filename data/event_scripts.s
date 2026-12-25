@@ -571,6 +571,9 @@ gStdScripts_End::
 	.include "data/maps/BattleFrontier_BattleDomeCorridor/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc"
+.if MERGED_REGIONS
+	.include "data/maps/BattleFrontier_ChampionsArena/scripts.inc"
+.endif
 	.include "data/maps/BattleFrontier_BattlePalaceLobby/scripts.inc"
 	.include "data/maps/BattleFrontier_BattlePalaceCorridor/scripts.inc"
 	.include "data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc"
