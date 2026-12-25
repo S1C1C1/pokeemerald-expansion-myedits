@@ -1467,6 +1467,8 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
             {
                 if (IN_KANTO())
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. OAK"));
+                else if (IN_LUMARA())
+                    StringCopy(gStringVar1, COMPOUND_STRING("PROF. MAREN"));
                 else
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. BIRCH"));
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);

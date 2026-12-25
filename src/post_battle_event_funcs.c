@@ -22,7 +22,9 @@ int GameClear(void)
 
     HealPlayerParty();
 
-    if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
+    bool32 firstClear = !FlagGet(FLAG_SYS_GAME_CLEAR);
+
+    if (!firstClear)
     {
         gHasHallOfFameRecords = TRUE;
     }
@@ -37,6 +39,16 @@ int GameClear(void)
 
     SetContinueGameWarpStatus();
 
+#if MERGED_REGIONS
+    // The first Hoenn League win sends the player on to the Lumara Isles: the next Continue
+    // starts on the Seabright Town ferry dock.
+    if (firstClear && !FlagGet(FLAG_LUMARA_STARTED))
+    {
+        FlagSet(FLAG_LUMARA_TRIP_PENDING);
+        SetContinueGameWarp(MAP_GROUP(MAP_SEABRIGHT_TOWN), MAP_NUM(MAP_SEABRIGHT_TOWN), WARP_ID_NONE, 12, 16);
+    }
+    else
+#endif
     if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
     else

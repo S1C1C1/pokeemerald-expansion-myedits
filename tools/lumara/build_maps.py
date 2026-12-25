@@ -1,0 +1,346 @@
+"""Builds the Lumara region's maps.
+
+Outdoor maps are painted as a grid of terrain classes (see autotile.py) plus building
+"stamps" cut from existing Hoenn maps that use the same tilesets. The autotiler picks the
+edge tiles. Running this script (re)writes, for every Lumara map:
+
+  data/layouts/<Name>/map.bin, border.bin and its entry in data/layouts/layouts.json
+  data/maps/<Name>/map.json  (scripts.inc is created once and never overwritten)
+  the gMapGroup_Lumara entry in data/maps/map_groups.json
+  the scripts include in data/event_scripts.s
+
+and saves PNG previews to the directory given with --preview.
+
+Usage: python3 tools/lumara/build_maps.py [--preview DIR]
+"""
+import json
+import os
+import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from autotile import AutoTiler, WATER, SAND, GRASS, TALL, TREE  # noqa: E402
+from mapdata import ROOT, LayoutRenderer, load_layout  # noqa: E402
+
+PRIMARY = "gTileset_General"
+SECONDARY = "gTileset_Petalburg"
+GROUP = "gMapGroup_Lumara"
+REGION = "REGION_HOENN"  # map.json region field (only used by mapjson's version filter)
+
+# name: (source layout, x, y, w, h, [door offsets])
+STAMPS = {
+    "big_house": ("LAYOUT_LITTLEROOT_TOWN", 2, 4, 5, 5, [(3, 4)]),
+    "lab": ("LAYOUT_LITTLEROOT_TOWN", 3, 12, 7, 5, [(4, 4)]),
+    "red_house": ("LAYOUT_PETALBURG_CITY", 9, 16, 4, 4, [(1, 3)]),
+    "small_house": ("LAYOUT_OLDALE_TOWN", 4, 4, 4, 4, [(1, 3)]),
+    "pokemon_center": ("LAYOUT_OLDALE_TOWN", 5, 13, 4, 4, [(1, 3)]),
+    "mart": ("LAYOUT_OLDALE_TOWN", 13, 3, 4, 4, [(1, 3)]),
+    "gym": ("LAYOUT_PETALBURG_CITY", 12, 4, 6, 5, [(3, 4)]),
+    "sign": ("LAYOUT_OLDALE_TOWN", 11, 9, 1, 1, []),
+    "flowers": ("LAYOUT_LITTLEROOT_TOWN", 1, 9, 1, 1, []),
+}
+
+_layout_cache = {}
+
+
+def stamp_words(name):
+    src, sx, sy, w, h, _ = STAMPS[name]
+    if src not in _layout_cache:
+        _layout_cache[src] = load_layout(src)
+    l, blocks = _layout_cache[src]
+    return [[blocks[(sy + y) * l["width"] + sx + x] for x in range(w)] for y in range(h)]
+
+
+class OutdoorMap:
+    def __init__(self, name, width, height, base=GRASS):
+        self.name = name
+        self.width = width
+        self.height = height
+        self.grid = [[base] * width for _ in range(height)]
+        self.fixed = {}  # (x, y) -> block word
+        self.doors = []  # (x, y) per door, in stamp order
+
+    def fill(self, x, y, w, h, cls):
+        for yy in range(max(y, 0), min(y + h, self.height)):
+            for xx in range(max(x, 0), min(x + w, self.width)):
+                self.grid[yy][xx] = cls
+        return self
+
+    def stamp(self, name, x, y):
+        words = stamp_words(name)
+        for dy, row in enumerate(words):
+            for dx, word in enumerate(row):
+                self.fixed[(x + dx, y + dy)] = word
+                if self.grid[y + dy][x + dx] not in (GRASS, SAND):
+                    self.grid[y + dy][x + dx] = GRASS
+        doors = [(x + ox, y + oy) for ox, oy in STAMPS[name][5]]
+        self.doors.extend(doors)
+        return doors[0] if doors else None
+
+    def blocks(self, tiler):
+        ids = tiler.tile(self.grid)
+        out = []
+        for y in range(self.height):
+            for x in range(self.width):
+                if (x, y) in self.fixed:
+                    out.append(self.fixed[(x, y)])
+                else:
+                    mid = ids[y * self.width + x]
+                    if mid is None:
+                        raise ValueError("%s: no tile for %s at %d,%d" % (self.name, self.grid[y][x], x, y))
+                    out.append(tiler.block_word(mid))
+        return out
+
+
+# ---------------------------------------------------------------------------
+# Map designs
+# ---------------------------------------------------------------------------
+
+def seabright_town():
+    m = OutdoorMap("SeabrightTown", 24, 22)
+    m.fill(0, 0, 24, 2, TREE).fill(0, 0, 2, 15, TREE).fill(22, 0, 2, 15, TREE)
+    m.fill(11, 0, 2, 15, SAND)                  # main path north to Route 201
+    m.fill(5, 8, 15, 1, SAND)                   # path joining the front doors
+    m.fill(4, 14, 9, 1, SAND)
+    m.fill(0, 15, 24, 3, SAND)                  # beach
+    m.fill(0, 18, 24, 4, WATER)                 # sea, where the ferry lands
+    m.events = {}
+    aunt = m.stamp("big_house", 3, 3)
+    lab = m.stamp("lab", 14, 3)
+    house = m.stamp("red_house", 4, 10)
+    m.stamp("sign", 9, 9)
+    m.stamp("sign", 13, 14)
+    for fx, fy in ((2, 9), (3, 9), (8, 12), (9, 12), (20, 10), (21, 10), (16, 12), (17, 12)):
+        m.stamp("flowers", fx, fy)
+    m.door_ids = {"aunt": aunt, "lab": lab, "house": house}
+    return m
+
+
+def route_201():
+    m = OutdoorMap("Route201", 24, 40)
+    m.fill(0, 0, 2, 40, TREE).fill(22, 0, 2, 40, TREE)
+    m.fill(0, 0, 24, 2, TREE).fill(0, 37, 24, 3, TREE)
+    m.fill(11, 37, 2, 3, SAND)                  # gap to Seabright Town
+    m.fill(11, 0, 2, 2, SAND)                   # gap to Route 202
+    # winding path
+    m.fill(11, 0, 2, 9, SAND).fill(11, 8, 8, 2, SAND).fill(17, 8, 2, 14, SAND)
+    m.fill(11, 20, 8, 2, SAND).fill(11, 20, 2, 19, SAND)
+    # tall grass, trees and a pond
+    m.fill(3, 3, 6, 4, TALL).fill(15, 2, 6, 4, TREE)
+    m.fill(3, 9, 6, 6, WATER)
+    m.fill(13, 11, 4, 6, TALL)
+    m.fill(3, 18, 7, 6, TALL)
+    m.fill(14, 24, 7, 7, TALL)
+    m.fill(3, 27, 6, 6, TREE)
+    m.fill(19, 12, 3, 6, TREE)
+    m.stamp("sign", 13, 35)
+    return m
+
+
+def route_202():
+    m = OutdoorMap("Route202", 50, 20)
+    m.fill(0, 0, 50, 3, TREE).fill(0, 0, 2, 20, TREE)
+    m.fill(2, 14, 9, 6, TREE).fill(13, 14, 3, 6, TREE)
+    m.fill(11, 8, 2, 12, SAND)                  # up from Route 201
+    m.fill(11, 8, 39, 2, SAND)                  # east to Coralport City
+    m.fill(16, 12, 34, 2, SAND)                 # beach
+    m.fill(16, 14, 34, 6, WATER)
+    m.fill(48, 0, 2, 8, TREE)
+    m.fill(18, 3, 9, 4, TALL).fill(34, 3, 10, 4, TALL).fill(20, 10, 9, 2, TALL)
+    m.fill(28, 2, 4, 5, TREE).fill(3, 4, 6, 4, TALL)
+    m.stamp("sign", 13, 10)
+    return m
+
+
+def coralport_city():
+    m = OutdoorMap("CoralportCity", 32, 30)
+    m.fill(0, 0, 32, 2, TREE).fill(0, 0, 2, 8, TREE).fill(30, 0, 2, 18, TREE)
+    m.fill(0, 8, 28, 2, SAND)                   # main street from Route 202
+    m.fill(0, 12, 4, 2, SAND).fill(0, 14, 4, 16, WATER)   # matches the shore of Route 202
+    m.fill(10, 9, 2, 9, SAND)                   # down to the beach
+    m.fill(5, 16, 13, 2, SAND)
+    m.fill(4, 18, 26, 2, SAND)                  # beach
+    m.fill(4, 20, 28, 10, WATER)
+    m.fill(24, 12, 8, 8, WATER).fill(22, 12, 2, 6, SAND)
+    m.fill(7, 6, 1, 2, SAND).fill(13, 6, 1, 2, SAND).fill(21, 6, 2, 2, SAND)
+    pc = m.stamp("pokemon_center", 6, 3)
+    mart = m.stamp("mart", 12, 3)
+    gym = m.stamp("gym", 18, 2)
+    house1 = m.stamp("red_house", 5, 12)
+    house2 = m.stamp("small_house", 13, 12)
+    m.stamp("sign", 25, 7)
+    m.stamp("sign", 3, 10)
+    for fx, fy in ((3, 3), (4, 3), (3, 4), (16, 13), (17, 13), (20, 13)):
+        m.stamp("flowers", fx, fy)
+    m.door_ids = {"pc": pc, "mart": mart, "gym": gym, "house1": house1, "house2": house2}
+    return m
+
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+def write_layout(layout_id, name, width, height, blocks, border, primary=PRIMARY, secondary=SECONDARY):
+    d = os.path.join(ROOT, "data/layouts", name)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "map.bin"), "wb") as f:
+        f.write(struct.pack("<%dH" % len(blocks), *blocks))
+    with open(os.path.join(d, "border.bin"), "wb") as f:
+        f.write(struct.pack("<4H", *border))
+    path = os.path.join(ROOT, "data/layouts/layouts.json")
+    data = json.load(open(path))
+    entry = {
+        "id": layout_id,
+        "name": name + "_Layout",
+        "width": width,
+        "height": height,
+        "primary_tileset": primary,
+        "secondary_tileset": secondary,
+        "border_filepath": "data/layouts/%s/border.bin" % name,
+        "blockdata_filepath": "data/layouts/%s/map.bin" % name,
+        "layout_version": "emerald",
+    }
+    layouts = [l for l in data["layouts"] if l.get("id") != layout_id]
+    layouts.append(entry)
+    data["layouts"] = layouts
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def write_map(name, map_json, script_stub=""):
+    d = os.path.join(ROOT, "data/maps", name)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "map.json"), "w") as f:
+        json.dump(map_json, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    scripts = os.path.join(d, "scripts.inc")
+    if not os.path.exists(scripts):
+        with open(scripts, "w") as f:
+            f.write("%s_MapScripts::\n\t.byte 0\n%s" % (name, script_stub))
+    # map group
+    path = os.path.join(ROOT, "data/maps/map_groups.json")
+    groups = json.load(open(path))
+    if GROUP not in groups["group_order"]:
+        groups["group_order"].append(GROUP)
+        groups[GROUP] = []
+    if name not in groups[GROUP]:
+        groups[GROUP].append(name)
+    with open(path, "w") as f:
+        json.dump(groups, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    # scripts include
+    es = os.path.join(ROOT, "data/event_scripts.s")
+    text = open(es).read()
+    inc = '\t.include "data/maps/%s/scripts.inc"\n' % name
+    if inc not in text:
+        # Lumara only exists in the merged build, so its scripts sit in their own guarded block.
+        marker = "\t@ Lumara maps (generated by tools/lumara/build_maps.py)\n.if MERGED_REGIONS\n"
+        if marker not in text:
+            anchor = '\t.include "data/maps/OldaleTown/scripts.inc"\n'
+            text = text.replace(anchor, anchor + marker + ".endif\n", 1)
+        text = text.replace(marker, marker + inc, 1)
+        with open(es, "w") as f:
+            f.write(text)
+
+
+def obj(gfx, x, y, script, movement="MOVEMENT_TYPE_FACE_DOWN", local_id=None, flag="0",
+        trainer_type="TRAINER_TYPE_NONE", sight="0", rx=0, ry=0):
+    o = {}
+    if local_id:
+        o["local_id"] = local_id
+    o.update({
+        "graphics_id": gfx, "x": x, "y": y, "elevation": 3, "movement_type": movement,
+        "movement_range_x": rx, "movement_range_y": ry, "trainer_type": trainer_type,
+        "trainer_sight_or_berry_tree_id": sight, "script": script, "flag": flag,
+    })
+    return o
+
+
+def warp(x, y, dest, dest_id):
+    return {"x": x, "y": y, "elevation": 0, "dest_map": dest, "dest_warp_id": str(dest_id)}
+
+
+def sign(x, y, script, facing="BG_EVENT_PLAYER_FACING_ANY"):
+    return {"type": "sign", "x": x, "y": y, "elevation": 0, "player_facing_dir": facing, "script": script}
+
+
+def trigger(x, y, var, value, script):
+    return {"type": "trigger", "x": x, "y": y, "elevation": 3, "var": var, "var_value": str(value), "script": script}
+
+
+def map_json(map_id, name, layout, mapsec, music, map_type, connections=(), objects=(), warps=(),
+             coords=(), bgs=(), weather="WEATHER_SUNNY", show_name=True, cycling=True, escaping=False,
+             battle_scene="MAP_BATTLE_SCENE_NORMAL"):
+    return {
+        "id": map_id, "name": name, "layout": layout, "music": music, "region": REGION,
+        "region_map_section": mapsec, "requires_flash": False, "weather": weather,
+        "map_type": map_type, "allow_cycling": cycling, "allow_escaping": escaping,
+        "allow_running": True, "show_map_name": show_name, "battle_scene": battle_scene,
+        "connections": list(connections), "object_events": list(objects),
+        "warp_events": list(warps), "coord_events": list(coords), "bg_events": list(bgs),
+    }
+
+
+def conn(map_id, direction, offset=0):
+    return {"map": map_id, "offset": offset, "direction": direction}
+
+
+def coralport_gym_blocks():
+    """An original gym room built from the electric gym's tiles: the leader's dais and
+    the entrance hall come from the source layout, the hall in between is new."""
+    src, blocks = load_layout("LAYOUT_MAUVILLE_CITY_GYM")
+    w = src["width"]
+    rows = [blocks[y * w:(y + 1) * w] for y in range(src["height"])]
+    floor = rows[16][4]
+    pole_top, pole_bottom = rows[10][0], rows[11][0]
+    top = [list(r) for r in rows[0:9]]
+    for x in (4, 5):          # remove the electric barrier in front of the dais
+        top[6][x] = floor
+        top[7][x] = floor
+    middle = [[floor] * w for _ in range(6)]
+    for x, y in ((1, 0), (8, 0), (3, 3), (6, 3), (0, 3), (9, 3)):
+        middle[y][x] = pole_top
+        middle[y + 1][x] = pole_bottom
+    bottom = [list(r) for r in rows[15:21]]
+    bottom[0][0] = floor      # drop the source's floor switch and wall stub
+    bottom[0][7] = bottom[0][8] = bottom[0][9] = floor
+    out = []
+    for r in top + middle + bottom:
+        out.extend(r)
+    return src, out
+
+
+def build(preview_dir=None):
+    import lumara_maps
+    tiler = AutoTiler()
+    water = tiler.block_word(tiler.fill[(WATER, None)].most_common(1)[0][0])
+    tree = tiler.block_word(tiler.fill[(TREE, (0, 0))].most_common(1)[0][0])
+    renderer = LayoutRenderer(PRIMARY, SECONDARY)
+    built = {}
+    for m in (seabright_town(), route_201(), route_202(), coralport_city()):
+        blocks = m.blocks(tiler)
+        built[m.name] = m
+        border = [water] * 4 if m.name in ("SeabrightTown", "CoralportCity") else [tree] * 4
+        write_layout(lumara_maps.LAYOUTS[m.name], m.name, m.width, m.height, blocks, border)
+        if preview_dir:
+            renderer.render(blocks, m.width, m.height).save(os.path.join(preview_dir, m.name + ".png"))
+
+    src, gym = coralport_gym_blocks()
+    border = [gym[0]] * 4
+    write_layout("LAYOUT_CORALPORT_CITY_GYM", "CoralportCity_Gym", src["width"], len(gym) // src["width"],
+                 gym, border, src["primary_tileset"], src["secondary_tileset"])
+    if preview_dir:
+        LayoutRenderer(src["primary_tileset"], src["secondary_tileset"]).render(
+            gym, src["width"], len(gym) // src["width"]).save(os.path.join(preview_dir, "CoralportCity_Gym.png"))
+
+    for name, data in lumara_maps.maps(built):
+        write_map(name, data)
+
+
+if __name__ == "__main__":
+    preview = None
+    if "--preview" in sys.argv:
+        preview = sys.argv[sys.argv.index("--preview") + 1]
+    build(preview)

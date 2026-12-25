@@ -74,7 +74,8 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_Lumara"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1160,5 +1161,20 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_Lumara": [
+    "SeabrightTown",
+    "SeabrightTown_PlayersHouse",
+    "SeabrightTown_Lab",
+    "SeabrightTown_House",
+    "Route201",
+    "Route202",
+    "CoralportCity",
+    "CoralportCity_PokemonCenter_1F",
+    "CoralportCity_PokemonCenter_2F",
+    "CoralportCity_Mart",
+    "CoralportCity_Gym",
+    "CoralportCity_House1",
+    "CoralportCity_House2"
   ]
 }

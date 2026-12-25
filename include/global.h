@@ -1220,8 +1220,11 @@ extern struct SaveBlock1 *gSaveBlock1Ptr;
 #if MERGED_REGIONS
 bool32 IsPlayerInKanto(void);
 #define IN_KANTO() IsPlayerInKanto()
+bool32 IsPlayerInLumara(void);
+#define IN_LUMARA() IsPlayerInLumara()
 #else
 #define IN_KANTO() (IS_FRLG)
+#define IN_LUMARA() FALSE
 #endif
 
 struct MapPosition

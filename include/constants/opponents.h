@@ -859,12 +859,22 @@
 #define TRAINER_LEAF                        852
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
+// Lumara Isles (these use the last 9 free trainer slots)
+#define TRAINER_KAI_LAB_PETILIL             855
+#define TRAINER_KAI_LAB_CHARCADET           856
+#define TRAINER_KAI_LAB_WISHIWASHI          857
+#define TRAINER_TOBI                        858
+#define TRAINER_NIA                         859
+#define TRAINER_REO                         860
+#define TRAINER_JIN                         861
+#define TRAINER_SORA                        862
+#define TRAINER_MARLO_1                     863
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     855
+#define TRAINERS_COUNT_EMERALD     864
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

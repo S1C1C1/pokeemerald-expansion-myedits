@@ -2121,6 +2121,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 
 #if MERGED_REGIONS
 static void StartHoennJourney(void);
+static void StartLumaraJourney(void);
 #endif
 
 void CB2_ContinueSavedGame(void)
@@ -2167,6 +2168,8 @@ void CB2_ContinueSavedGame(void)
 #if MERGED_REGIONS
         if (FlagGet(FLAG_HOENN_TRIP_PENDING))
             StartHoennJourney();
+        else if (FlagGet(FLAG_LUMARA_TRIP_PENDING))
+            StartLumaraJourney();
 #endif
         SetMainCallback2(CB2_LoadMap);
     }
@@ -4043,6 +4046,12 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
 }
 
 #if MERGED_REGIONS
+bool32 IsPlayerInLumara(void)
+{
+    return gMapHeader.regionMapSectionId >= LUMARA_MAPSEC_START
+        && gMapHeader.regionMapSectionId <= LUMARA_MAPSEC_END;
+}
+
 bool32 IsPlayerInKanto(void)
 {
     if (gMapHeader.mapLayout != NULL && gMapHeader.mapLayout->isFrlg)
@@ -4065,5 +4074,16 @@ static void StartHoennJourney(void)
     FlagClear(FLAG_HOENN_TRIP_PENDING);
     MoveAllPokemonToKantoVault();
     gFieldCallback = ExecuteTruckSequence;
+}
+
+// Called on the first Continue after the Hoenn League: the player steps off the ferry in
+// Seabright Town with an empty party, and every Pokemon they own is sealed in the PC vault
+// until the 8th Lumara badge.
+static void StartLumaraJourney(void)
+{
+    FlagClear(FLAG_LUMARA_TRIP_PENDING);
+    FlagSet(FLAG_LUMARA_STARTED);
+    VarSet(VAR_LUMARA_STATE, 0);
+    MoveAllPokemonToKantoVault();
 }
 #endif

@@ -265,6 +265,8 @@ u32 GetRegionBadgeFlag(u32 badgeIndex)
 #if MERGED_REGIONS
     if (IN_KANTO())
         return FLAG_KANTO_BADGE01_GET + badgeIndex;
+    if (IN_LUMARA())
+        return FLAG_LUMARA_BADGE01_GET + badgeIndex;
 #endif
     return FLAG_BADGE01_GET + badgeIndex;
 }

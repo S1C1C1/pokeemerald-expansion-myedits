@@ -9535,7 +9535,10 @@ u8 StorageGetCurrentBox(void)
 bool32 IsStorageBoxLocked(u32 boxId)
 {
 #if MERGED_REGIONS
-    return boxId < VarGet(VAR_KANTO_VAULT_BOXES) && !FlagGet(FLAG_BADGE08_GET);
+    // Kanto's vault opens with the 8th Hoenn badge. Once the player reaches the Lumara Isles,
+    // everything from Kanto and Hoenn is sealed again until the 8th Lumara badge.
+    u32 unlockFlag = FlagGet(FLAG_LUMARA_STARTED) ? FLAG_LUMARA_BADGE08_GET : FLAG_BADGE08_GET;
+    return boxId < VarGet(VAR_KANTO_VAULT_BOXES) && !FlagGet(unlockFlag);
 #else
     return FALSE;
 #endif
@@ -9592,14 +9595,14 @@ void MoveAllPokemonToKantoVault(void)
     CompactPartySlots();
     CalculatePlayerPartyCount();
 
-    // Seal the boxes that now hold Kanto Pokemon (always leave at least one box free for Hoenn).
+    // Seal the boxes that now hold the old Pokemon (always leave at least one box free for the new region).
     count = (count + IN_BOX_COUNT - 1) / IN_BOX_COUNT;
     if (count > TOTAL_BOXES_COUNT - 1)
         count = TOTAL_BOXES_COUNT - 1;
     VarSet(VAR_KANTO_VAULT_BOXES, count);
     for (boxId = 0; boxId < count; boxId++)
     {
-        u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_KantoVaultBoxName);
+        u8 *dest = StringCopy(GetBoxNamePtr(boxId), FlagGet(FLAG_LUMARA_STARTED) ? gText_VaultBoxName : gText_KantoVaultBoxName);
         ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
     }
     SetCurrentBox(GetNextUnlockedBox(TOTAL_BOXES_COUNT - 1, 1));

@@ -54,27 +54,27 @@
 #define FLAG_EXP_SHARE_ON    0x20 // Party-wide Exp. Share key item is switched on
 #define FLAG_INFINITE_REPEL_ON    0x21 // Infinite Repel key item is switched on
 #define FLAG_HOENN_TRIP_PENDING    0x22 // Kanto League beaten; next Continue starts the move to Hoenn
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
+#define FLAG_LUMARA_TRIP_PENDING    0x23 // Hoenn League beaten; next Continue starts the trip to the Lumara Isles
+#define FLAG_LUMARA_STARTED    0x24 // Player has arrived in the Lumara Isles
+#define FLAG_HIDE_SEABRIGHT_LAB_PETILIL_BALL    0x25 // Lumara starter balls / rival in Prof. Maren's lab
+#define FLAG_HIDE_SEABRIGHT_LAB_CHARCADET_BALL    0x26
+#define FLAG_HIDE_SEABRIGHT_LAB_WISHIWASHI_BALL    0x27
+#define FLAG_HIDE_SEABRIGHT_LAB_RIVAL    0x28
+#define FLAG_HIDE_SEABRIGHT_TOWN_MAREN    0x29 // Prof. Maren waiting at the Seabright dock
+#define FLAG_RECEIVED_TM_CORALPORT_GYM    0x2A
+#define FLAG_VISITED_SEABRIGHT_TOWN    0x2B
+#define FLAG_VISITED_CORALPORT_CITY    0x2C
+#define FLAG_ITEM_ROUTE_201_POTION    0x2D
+#define FLAG_ITEM_ROUTE_202_POKE_BALL    0x2E
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
+#define FLAG_LUMARA_BADGE01_GET    0x30 // Lumara Isles gym badges
+#define FLAG_LUMARA_BADGE02_GET    0x31
+#define FLAG_LUMARA_BADGE03_GET    0x32
+#define FLAG_LUMARA_BADGE04_GET    0x33
+#define FLAG_LUMARA_BADGE05_GET    0x34
+#define FLAG_LUMARA_BADGE06_GET    0x35
+#define FLAG_LUMARA_BADGE07_GET    0x36
+#define FLAG_LUMARA_BADGE08_GET    0x37
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag

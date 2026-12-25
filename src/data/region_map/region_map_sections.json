@@ -1630,6 +1630,38 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SEABRIGHT_TOWN",
+      "name": "SEABRIGHT TOWN",
+      "x": 1,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_201",
+      "name": "ROUTE 201",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_202",
+      "name": "ROUTE 202",
+      "x": 2,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CORALPORT_CITY",
+      "name": "CORALPORT CITY",
+      "x": 3,
+      "y": 1,
+      "width": 1,
+      "height": 1
     }
   ]
 }
