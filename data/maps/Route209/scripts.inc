@@ -12,6 +12,26 @@ Route209_EventScript_Tove::
 	msgbox Route209_Text_TovePostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route209_EventScript_Frost::
+	trainerbattle_single TRAINER_LUMARA_FROST, Route209_Text_FrostIntro, Route209_Text_FrostDefeat
+	msgbox Route209_Text_FrostPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Alpine::
+	trainerbattle_single TRAINER_LUMARA_ALPINE, Route209_Text_AlpineIntro, Route209_Text_AlpineDefeat
+	msgbox Route209_Text_AlpinePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Gale::
+	trainerbattle_single TRAINER_LUMARA_GALE, Route209_Text_GaleIntro, Route209_Text_GaleDefeat
+	msgbox Route209_Text_GalePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Snowdrop::
+	trainerbattle_single TRAINER_LUMARA_SNOWDROP, Route209_Text_SnowdropIntro, Route209_Text_SnowdropDefeat
+	msgbox Route209_Text_SnowdropPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route209_EventScript_Local::
 	msgbox Route209_Text_Local, MSGBOX_NPC
 	end
@@ -22,6 +42,10 @@ Route209_EventScript_ItemFullRestore::
 
 Route209_EventScript_ItemMaxElixir::
 	finditem ITEM_MAX_ELIXIR
+	end
+
+Route209_EventScript_ItemPpUp::
+	finditem ITEM_PP_UP
 	end
 
 Route209_EventScript_RouteSign::
@@ -48,6 +72,50 @@ Route209_Text_ToveDefeat:
 Route209_Text_TovePostBattle:
 	.string "LEADER TAVIA was the strongest\n"
 	.string "dragon tamer in three regions.$"
+
+Route209_Text_FrostIntro:
+	.string "My tent froze shut! Battling keeps\n"
+	.string "me warm!$"
+
+Route209_Text_FrostDefeat:
+	.string "Brrr…$"
+
+Route209_Text_FrostPostBattle:
+	.string "My sleeping bag is a CETODDLE.\n"
+	.string "Don't tell the others.$"
+
+Route209_Text_AlpineIntro:
+	.string "Snow up top, snow below, and me in\n"
+	.string "the middle!$"
+
+Route209_Text_AlpineDefeat:
+	.string "Avalanche!$"
+
+Route209_Text_AlpinePostBattle:
+	.string "Seven flights of stairs from the\n"
+	.string "beach. I counted. Twice.$"
+
+Route209_Text_GaleIntro:
+	.string "The higher you go, the harder they\n"
+	.string "fly!$"
+
+Route209_Text_GaleDefeat:
+	.string "Crash landing!$"
+
+Route209_Text_GalePostBattle:
+	.string "On a clear day you can see SUMMIT\n"
+	.string "ISLE from up here.$"
+
+Route209_Text_SnowdropIntro:
+	.string "A snowball fight or a POKéMON\n"
+	.string "battle! You pick! I picked battle!$"
+
+Route209_Text_SnowdropDefeat:
+	.string "Should've picked snowballs.$"
+
+Route209_Text_SnowdropPostBattle:
+	.string "SKYREACH TOWN has hot cocoa. Go,\n"
+	.string "go, go!$"
 
 Route209_Text_Local:
 	.string "I came to train against the wind.\n"

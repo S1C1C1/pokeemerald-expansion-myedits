@@ -19,6 +19,18 @@ LumenCity_EventScript_Local2::
 	msgbox LumenCity_Text_Local2, MSGBOX_NPC
 	end
 
+LumenCity_EventScript_Local3::
+	msgbox LumenCity_Text_Local3, MSGBOX_NPC
+	end
+
+LumenCity_EventScript_Local4::
+	msgbox LumenCity_Text_Local4, MSGBOX_NPC
+	end
+
+LumenCity_EventScript_Local5::
+	msgbox LumenCity_Text_Local5, MSGBOX_NPC
+	end
+
 LumenCity_EventScript_Engineer::
 	lock
 	faceplayer
@@ -85,6 +97,46 @@ LumenCity_EventScript_GymSign::
 	msgbox LumenCity_Text_GymSign, MSGBOX_SIGN
 	end
 
+LumenCity_EventScript_Vendor1::
+	lock
+	faceplayer
+	message LumenCity_Text_Vendor1Greeting
+	waitmessage
+	pokemart LumenCity_Vendor1Goods
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+LumenCity_Vendor1Goods:
+	.2byte ITEM_TM_THUNDERBOLT
+	.2byte ITEM_TM_ICE_BEAM
+	.2byte ITEM_TM_FLAMETHROWER
+	.2byte ITEM_TM_PSYCHIC
+	.2byte ITEM_TM_SLUDGE_BOMB
+	.2byte ITEM_TM_SHADOW_BALL
+	pokemartlistend
+
+LumenCity_EventScript_Vendor2::
+	lock
+	faceplayer
+	message LumenCity_Text_Vendor2Greeting
+	waitmessage
+	pokemart LumenCity_Vendor2Goods
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+LumenCity_Vendor2Goods:
+	.2byte ITEM_HP_UP
+	.2byte ITEM_PROTEIN
+	.2byte ITEM_IRON
+	.2byte ITEM_CALCIUM
+	.2byte ITEM_ZINC
+	.2byte ITEM_CARBOS
+	pokemartlistend
+
 LumenCity_Text_GymShut:
 	.string "The GYM is shut. LEADER ORIN is\n"
 	.string "gone!\p"
@@ -104,6 +156,20 @@ LumenCity_Text_Local2:
 	.string "The city's lights run on TADBULB\n"
 	.string "power.\p"
 	.string "They're paid in berries.$"
+
+LumenCity_Text_Local3:
+	.string "Meet me at the fountain, they\n"
+	.string "said. They didn't say when.$"
+
+LumenCity_Text_Local4:
+	.string "The shops are up here, the homes\n"
+	.string "are down there, and the lights are\l"
+	.string "everywhere.$"
+
+LumenCity_Text_Local5:
+	.string "ROUTE 208's garden starts right\n"
+	.string "behind those trees. I go every\l"
+	.string "day.$"
 
 LumenCity_Text_TadbulbEats:
 	.string "You open the crate. TADBULB dives\n"
@@ -151,3 +217,10 @@ LumenCity_Text_GymSign:
 	.string "LUMEN CITY POKéMON GYM\n"
 	.string "LEADER: ORIN\l"
 	.string "The PSYCHIC-type GYM!$"
+
+LumenCity_Text_Vendor1Greeting:
+	.string "TMs! Used once, good as new!$"
+
+LumenCity_Text_Vendor2Greeting:
+	.string "Vitamins! Bright lights need\n"
+	.string "strong POKéMON!$"

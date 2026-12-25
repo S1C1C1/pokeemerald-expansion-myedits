@@ -10,6 +10,8 @@ import struct
 
 from PIL import Image
 
+import palettes
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 NUM_TILES_IN_PRIMARY = 512
@@ -42,7 +44,9 @@ TILESET_DIRS = _tileset_dirs()
 class Tileset:
     def __init__(self, symbol):
         self.symbol = symbol
-        self.dir = TILESET_DIRS[symbol]
+        vanilla, _, look = symbol[len("gTileset_"):].partition("_")
+        recoloured = look in palettes.LOOKS
+        self.dir = TILESET_DIRS["gTileset_" + vanilla if recoloured else symbol]
         img = Image.open(os.path.join(ROOT, self.dir, "tiles.png"))
         self.tiles_img = img
         self.tiles_per_row = img.size[0] // 8
@@ -59,6 +63,8 @@ class Tileset:
                 lines = open(path).read().split("\n")[3:19]
                 colors = [tuple(int(v) for v in line.split()) for line in lines if line.strip()]
             self.palettes.append(colors + [(0, 0, 0)] * (16 - len(colors)))
+        if recoloured:
+            self.palettes = palettes.recolour(self.palettes, look, vanilla == "General")
 
     def tile(self, index):
         x = (index % self.tiles_per_row) * 8

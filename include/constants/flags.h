@@ -1229,34 +1229,34 @@
 #define FLAG_ITEM_ROUTE202_PEARL    0x497 // Lumara Isles
 #define FLAG_ITEM_CORALPORT_CITY_BIG_PEARL    0x498 // Lumara Isles
 #define FLAG_ITEM_ROUTE205_RARE_CANDY    0x499 // Lumara Isles
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
+#define FLAG_RECEIVED_MOSSGROVE_TOWN_HOME_2_GIFT    0x49A // Lumara Isles
+#define FLAG_RECEIVED_EMBERFALL_TOWN_HOME_2_GIFT    0x49B // Lumara Isles
+#define FLAG_RECEIVED_DRIFTWOOD_CITY_HOME_2_GIFT    0x49C // Lumara Isles
+#define FLAG_RECEIVED_DRIFTWOOD_CITY_HOME_3_GIFT    0x49D // Lumara Isles
+#define FLAG_RECEIVED_DRIFTWOOD_CITY_HOME_4_GIFT    0x49E // Lumara Isles
+#define FLAG_RECEIVED_DRIFTWOOD_CITY_HOME_5_GIFT    0x49F // Lumara Isles
+#define FLAG_RECEIVED_STONEHAVEN_TOWN_HOME_2_GIFT    0x4A0 // Lumara Isles
+#define FLAG_RECEIVED_STONEHAVEN_TOWN_HOME_3_GIFT    0x4A1 // Lumara Isles
+#define FLAG_RECEIVED_DUSKMOOR_TOWN_HOME_2_GIFT    0x4A2 // Lumara Isles
+#define FLAG_RECEIVED_DUSKMOOR_TOWN_HOME_3_GIFT    0x4A3 // Lumara Isles
+#define FLAG_RECEIVED_LUMEN_CITY_HOME_2_GIFT    0x4A4 // Lumara Isles
+#define FLAG_RECEIVED_LUMEN_CITY_HOME_3_GIFT    0x4A5 // Lumara Isles
+#define FLAG_RECEIVED_LUMEN_CITY_HOME_4_GIFT    0x4A6 // Lumara Isles
+#define FLAG_RECEIVED_LUMEN_CITY_HOME_5_GIFT    0x4A7 // Lumara Isles
+#define FLAG_RECEIVED_LUMEN_CITY_HOME_6_GIFT    0x4A8 // Lumara Isles
+#define FLAG_RECEIVED_SKYREACH_TOWN_HOME_2_GIFT    0x4A9 // Lumara Isles
+#define FLAG_RECEIVED_SKYREACH_TOWN_HOME_3_GIFT    0x4AA // Lumara Isles
+#define FLAG_RECEIVED_CORALPORT_CITY_HOME_2_GIFT    0x4AB // Lumara Isles
+#define FLAG_RECEIVED_CORALPORT_CITY_HOME_3_GIFT    0x4AC // Lumara Isles
+#define FLAG_RECEIVED_CORALPORT_CITY_HOME_4_GIFT    0x4AD // Lumara Isles
+#define FLAG_ITEM_ROUTE_203_EXP_CANDY_S    0x4AE // Lumara Isles
+#define FLAG_ITEM_ROUTE_204_PP_UP    0x4AF // Lumara Isles
+#define FLAG_ITEM_ROUTE_205_PEARL    0x4B0 // Lumara Isles
+#define FLAG_ITEM_ROUTE_206_HARD_STONE    0x4B1 // Lumara Isles
+#define FLAG_ITEM_ROUTE_207_MAX_ETHER    0x4B2 // Lumara Isles
+#define FLAG_ITEM_ROUTE_208_MAX_REVIVE    0x4B3 // Lumara Isles
+#define FLAG_ITEM_ROUTE_209_PP_UP    0x4B4 // Lumara Isles
+#define FLAG_ITEM_ROUTE_210_PP_MAX    0x4B5 // Lumara Isles
 #define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
 #define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
 #define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
@@ -2448,7 +2448,9 @@
 #if MERGED_REGIONS
 #define GET_TRAINER_FLAG(trainerId) ((trainerId) < MAX_TRAINERS_COUNT_EMERALD \
                                      ? (TRAINER_FLAGS_START + (trainerId)) \
-                                     : (KANTO_TRAINER_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD))
+                                     : (trainerId) < MAX_TRAINERS_COUNT_EMERALD + MAX_TRAINERS_COUNT_FRLG \
+                                     ? (KANTO_TRAINER_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD) \
+                                     : (KANTO_SPARE_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD - MAX_TRAINERS_COUNT_FRLG))
 #else
 #define GET_TRAINER_FLAG(trainerId) (TRAINER_FLAGS_START + (trainerId))
 #endif

@@ -170,97 +170,97 @@ Lumara_EventScript_Go_CORALPORT::
 
 Lumara_EventScript_Go_MOSSGROVE_TOWN::
 	goto_if_unset FLAG_VISITED_MOSSGROVE_TOWN, Lumara_EventScript_Dock_MOSSGROVE_TOWN
-	warp MAP_MOSSGROVE_TOWN, 22, 12
+	warp MAP_MOSSGROVE_TOWN, 22, 13
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_MOSSGROVE_TOWN::
-	warp MAP_ROUTE203, 14, 37
+	warp MAP_ROUTE203, 14, 57
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_EMBERFALL_TOWN::
 	goto_if_unset FLAG_VISITED_EMBERFALL_TOWN, Lumara_EventScript_Dock_EMBERFALL_TOWN
-	warp MAP_EMBERFALL_TOWN, 7, 12
+	warp MAP_EMBERFALL_TOWN, 7, 13
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_EMBERFALL_TOWN::
-	warp MAP_ROUTE204, 14, 37
+	warp MAP_ROUTE204, 14, 53
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_DRIFTWOOD_CITY::
 	goto_if_unset FLAG_VISITED_DRIFTWOOD_CITY, Lumara_EventScript_Dock_DRIFTWOOD_CITY
-	warp MAP_DRIFTWOOD_CITY, 22, 12
+	warp MAP_DRIFTWOOD_CITY, 38, 16
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_DRIFTWOOD_CITY::
-	warp MAP_ROUTE205, 14, 37
+	warp MAP_ROUTE205, 14, 51
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_STONEHAVEN_TOWN::
 	goto_if_unset FLAG_VISITED_STONEHAVEN_TOWN, Lumara_EventScript_Dock_STONEHAVEN_TOWN
-	warp MAP_STONEHAVEN_TOWN, 7, 12
+	warp MAP_STONEHAVEN_TOWN, 7, 32
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_STONEHAVEN_TOWN::
-	warp MAP_ROUTE206, 14, 37
+	warp MAP_ROUTE206, 14, 59
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_DUSKMOOR_TOWN::
 	goto_if_unset FLAG_VISITED_DUSKMOOR_TOWN, Lumara_EventScript_Dock_DUSKMOOR_TOWN
-	warp MAP_DUSKMOOR_TOWN, 22, 12
+	warp MAP_DUSKMOOR_TOWN, 22, 13
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_DUSKMOOR_TOWN::
-	warp MAP_ROUTE207, 14, 37
+	warp MAP_ROUTE207, 14, 57
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_LUMEN_CITY::
 	goto_if_unset FLAG_VISITED_LUMEN_CITY, Lumara_EventScript_Dock_LUMEN_CITY
-	warp MAP_LUMEN_CITY, 7, 12
+	warp MAP_LUMEN_CITY, 7, 17
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_LUMEN_CITY::
-	warp MAP_ROUTE208, 14, 37
+	warp MAP_ROUTE208, 14, 53
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_SKYREACH_TOWN::
 	goto_if_unset FLAG_VISITED_SKYREACH_TOWN, Lumara_EventScript_Dock_SKYREACH_TOWN
-	warp MAP_SKYREACH_TOWN, 22, 12
+	warp MAP_SKYREACH_TOWN, 32, 32
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_SKYREACH_TOWN::
-	warp MAP_ROUTE209, 14, 37
+	warp MAP_ROUTE209, 14, 65
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_SUMMIT::
-	warp MAP_ROUTE210, 14, 47
+	warp MAP_ROUTE210, 14, 55
 	waitstate
 	releaseall
 	end
@@ -318,3 +318,84 @@ Lumara_Text_SKYREACH_TOWN:
 
 Lumara_Text_SUMMIT:
 	.string "SUMMIT ISLE$"
+
+CoralportMarket_EventScript_Vendor1::
+	lock
+	faceplayer
+	message CoralportMarket_Text_Vendor1Greeting
+	waitmessage
+	pokemart CoralportMarket_Vendor1Goods
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+CoralportMarket_Vendor1Goods:
+	.2byte ITEM_ORAN_BERRY
+	.2byte ITEM_PECHA_BERRY
+	.2byte ITEM_CHERI_BERRY
+	.2byte ITEM_CHESTO_BERRY
+	.2byte ITEM_RAWST_BERRY
+	.2byte ITEM_PERSIM_BERRY
+	pokemartlistend
+
+CoralportMarket_EventScript_Vendor2::
+	lock
+	faceplayer
+	message CoralportMarket_Text_Vendor2Greeting
+	waitmessage
+	pokemart CoralportMarket_Vendor2Goods
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+CoralportMarket_Vendor2Goods:
+	.2byte ITEM_REPEL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_X_ATTACK
+	.2byte ITEM_X_DEFENSE
+	.2byte ITEM_X_SPEED
+	.2byte ITEM_GUARD_SPEC
+	pokemartlistend
+
+CoralportMarket_EventScript_Npc1::
+	msgbox CoralportMarket_Text_Npc1, MSGBOX_NPC
+	end
+
+CoralportMarket_EventScript_Npc2::
+	msgbox CoralportMarket_Text_Npc2, MSGBOX_NPC
+	end
+
+CoralportMarket_EventScript_Npc3::
+	msgbox CoralportMarket_Text_Npc3, MSGBOX_NPC
+	end
+
+CoralportMarket_EventScript_Npc4::
+	msgbox CoralportMarket_Text_Npc4, MSGBOX_NPC
+	end
+
+CoralportMarket_Text_Vendor1Greeting:
+	.string "Berries! Picked this morning, sold\n"
+	.string "by noon!$"
+
+CoralportMarket_Text_Vendor2Greeting:
+	.string "Everything a new trainer forgets\n"
+	.string "to pack!$"
+
+CoralportMarket_Text_Npc1:
+	.string "This stall's mine. I sell nothing.\n"
+	.string "I just like the shade.$"
+
+CoralportMarket_Text_Npc2:
+	.string "Fresh lemonade! Sold out! I drank\n"
+	.string "it!$"
+
+CoralportMarket_Text_Npc3:
+	.string "CORALPORT is the first big city\n"
+	.string "most trainers see. DRIFTWOOD CITY\l"
+	.string "and LUMEN CITY are bigger still!$"
+
+CoralportMarket_Text_Npc4:
+	.string "The market used to be one man with\n"
+	.string "one berry. Look at it now.$"

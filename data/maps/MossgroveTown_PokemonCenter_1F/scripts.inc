@@ -21,13 +21,13 @@ MossgroveTown_PokemonCenter_1F_EventScript_Clerk::
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart MossgroveTown_PokemonCenter_1F_Pokemart
+	pokemart MossgroveTown_PokemonCenter_1F_ClerkGoods
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
 	.align 2
-MossgroveTown_PokemonCenter_1F_Pokemart:
+MossgroveTown_PokemonCenter_1F_ClerkGoods:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_SUPER_POTION

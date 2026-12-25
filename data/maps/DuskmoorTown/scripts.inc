@@ -11,6 +11,10 @@ DuskmoorTown_EventScript_Local2::
 	msgbox DuskmoorTown_Text_Local2, MSGBOX_NPC
 	end
 
+DuskmoorTown_EventScript_Local3::
+	msgbox DuskmoorTown_Text_Local3, MSGBOX_NPC
+	end
+
 DuskmoorTown_EventScript_GhostSitter::
 	lock
 	faceplayer
@@ -82,6 +86,11 @@ DuskmoorTown_Text_Local1:
 DuskmoorTown_Text_Local2:
 	.string "LEADER MORWEN reads tea leaves.\n"
 	.string "SINISTEA leaves, mind you.$"
+
+DuskmoorTown_Text_Local3:
+	.string "Our house faces the trees. The\n"
+	.string "trees face our house. Nobody\l"
+	.string "blinks.$"
 
 DuskmoorTown_Text_GhostSitterAsk:
 	.string "Every evening I count the little\n"

@@ -11,6 +11,10 @@ EmberfallTown_EventScript_Local2::
 	msgbox EmberfallTown_Text_Local2, MSGBOX_NPC
 	end
 
+EmberfallTown_EventScript_Local3::
+	msgbox EmberfallTown_Text_Local3, MSGBOX_NPC
+	end
+
 EmberfallTown_OnTransition:
 	setflag FLAG_VISITED_EMBERFALL_TOWN
 	end
@@ -33,6 +37,11 @@ EmberfallTown_Text_Local2:
 	.string "I'm going to be a fire breather\n"
 	.string "like LEADER BRANN!\p"
 	.string "Mom says no.$"
+
+EmberfallTown_Text_Local3:
+	.string "The grass is grey, the trees are\n"
+	.string "orange and the water is hot.\p"
+	.string "Home, sweet home.$"
 
 EmberfallTown_Text_TownSign:
 	.string "EMBERFALL TOWN\n"

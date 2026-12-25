@@ -135,7 +135,8 @@ def maps(built):
                warp(mx, my, "MAP_CORALPORT_CITY_MART", 0),
                warp(*cp["gym"], "MAP_CORALPORT_CITY_GYM", 0),
                warp(*cp["house1"], "MAP_CORALPORT_CITY_HOUSE1", 0),
-               warp(*cp["house2"], "MAP_CORALPORT_CITY_HOUSE2", 0)],
+               warp(*cp["house2"], "MAP_CORALPORT_CITY_HOUSE2", 0),
+               *[warp(*cp["house%d" % i], "MAP_CORALPORT_CITY_HOUSE%d" % i, 0) for i in (3, 4, 5)]],
         bgs=[sign(3, 10, "CoralportCity_EventScript_CitySign"),
              sign(25, 7, "CoralportCity_EventScript_GymSign"),
              sign(pcx + 1, pcy, "Common_EventScript_ShowPokemonCenterSign", "BG_EVENT_PLAYER_FACING_NORTH"),
@@ -195,6 +196,9 @@ def maps(built):
         warps=[warp(3, 7, "MAP_CORALPORT_CITY", 4), warp(4, 7, "MAP_CORALPORT_CITY", 4)],
         show_name=False, cycling=False,
     )))
+    import homes
+    import lumara_gen
+    homes.coralport(lumara_gen.Script, built["CoralportCity"], dict(out)["CoralportCity"]["object_events"])
     for name, data in out:      # sandbanks to surf to
         const = data["id"][4:]
         if const in seas.LANDINGS:

@@ -11,6 +11,18 @@ DriftwoodCity_EventScript_Local2::
 	msgbox DriftwoodCity_Text_Local2, MSGBOX_NPC
 	end
 
+DriftwoodCity_EventScript_Local3::
+	msgbox DriftwoodCity_Text_Local3, MSGBOX_NPC
+	end
+
+DriftwoodCity_EventScript_Local4::
+	msgbox DriftwoodCity_Text_Local4, MSGBOX_NPC
+	end
+
+DriftwoodCity_EventScript_Local5::
+	msgbox DriftwoodCity_Text_Local5, MSGBOX_NPC
+	end
+
 DriftwoodCity_OnTransition:
 	setflag FLAG_VISITED_DRIFTWOOD_CITY
 	end
@@ -23,6 +35,25 @@ DriftwoodCity_EventScript_GymSign::
 	msgbox DriftwoodCity_Text_GymSign, MSGBOX_SIGN
 	end
 
+DriftwoodCity_EventScript_Vendor1::
+	lock
+	faceplayer
+	message DriftwoodCity_Text_Vendor1Greeting
+	waitmessage
+	pokemart DriftwoodCity_Vendor1Goods
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+DriftwoodCity_Vendor1Goods:
+	.2byte ITEM_NET_BALL
+	.2byte ITEM_DIVE_BALL
+	.2byte ITEM_LURE_BALL
+	.2byte ITEM_FRESH_WATER
+	.2byte ITEM_MYSTIC_WATER
+	pokemartlistend
+
 DriftwoodCity_Text_Local1:
 	.string "This city is built from driftwood.\n"
 	.string "Mind the splinters!$"
@@ -33,6 +64,20 @@ DriftwoodCity_Text_Local2:
 	.string "The STARYU blink along to the\n"
 	.string "tune.$"
 
+DriftwoodCity_Text_Local3:
+	.string "This is the exact middle of\n"
+	.string "DRIFTWOOD CITY! I measured with my\l"
+	.string "feet.$"
+
+DriftwoodCity_Text_Local4:
+	.string "East side for the GYM and the\n"
+	.string "harbor. West side for the shops\l"
+	.string "and the gossip.$"
+
+DriftwoodCity_Text_Local5:
+	.string "The canal was here first. We just\n"
+	.string "built around it.$"
+
 DriftwoodCity_Text_TownSign:
 	.string "DRIFTWOOD CITY\n"
 	.string "Everything here washed ashore.$"
@@ -41,3 +86,7 @@ DriftwoodCity_Text_GymSign:
 	.string "DRIFTWOOD CITY POKéMON GYM\n"
 	.string "LEADER: NERISSA\l"
 	.string "The WATER-type GYM!$"
+
+DriftwoodCity_Text_Vendor1Greeting:
+	.string "Fresh off the boat! BALLS for\n"
+	.string "things that swim!$"

@@ -379,7 +379,7 @@
     {
       "id": "HEAL_LOCATION_EMBERFALL_TOWN",
       "map": "MAP_EMBERFALL_TOWN",
-      "x": 22,
+      "x": 12,
       "y": 8,
       "respawn_map": "MAP_EMBERFALL_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_EMBERFALL_TOWN_NURSE"
@@ -387,16 +387,16 @@
     {
       "id": "HEAL_LOCATION_DRIFTWOOD_CITY",
       "map": "MAP_DRIFTWOOD_CITY",
-      "x": 6,
-      "y": 8,
+      "x": 5,
+      "y": 9,
       "respawn_map": "MAP_DRIFTWOOD_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_DRIFTWOOD_CITY_NURSE"
     },
     {
       "id": "HEAL_LOCATION_STONEHAVEN_TOWN",
       "map": "MAP_STONEHAVEN_TOWN",
-      "x": 22,
-      "y": 8,
+      "x": 12,
+      "y": 22,
       "respawn_map": "MAP_STONEHAVEN_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_STONEHAVEN_TOWN_NURSE"
     },
@@ -411,8 +411,8 @@
     {
       "id": "HEAL_LOCATION_LUMEN_CITY",
       "map": "MAP_LUMEN_CITY",
-      "x": 22,
-      "y": 8,
+      "x": 10,
+      "y": 13,
       "respawn_map": "MAP_LUMEN_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_LUMEN_CITY_NURSE"
     },
@@ -420,7 +420,7 @@
       "id": "HEAL_LOCATION_SKYREACH_TOWN",
       "map": "MAP_SKYREACH_TOWN",
       "x": 6,
-      "y": 8,
+      "y": 21,
       "respawn_map": "MAP_SKYREACH_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SKYREACH_TOWN_NURSE"
     },

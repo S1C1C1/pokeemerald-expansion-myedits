@@ -13,6 +13,26 @@ Route203_EventScript_Owen::
 	msgbox Route203_Text_OwenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route203_EventScript_Moss::
+	trainerbattle_single TRAINER_LUMARA_MOSS, Route203_Text_MossIntro, Route203_Text_MossDefeat
+	msgbox Route203_Text_MossPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Hazel::
+	trainerbattle_single TRAINER_LUMARA_HAZEL, Route203_Text_HazelIntro, Route203_Text_HazelDefeat
+	msgbox Route203_Text_HazelPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Alder::
+	trainerbattle_single TRAINER_LUMARA_ALDER, Route203_Text_AlderIntro, Route203_Text_AlderDefeat
+	msgbox Route203_Text_AlderPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Ferna::
+	trainerbattle_single TRAINER_LUMARA_FERNA, Route203_Text_FernaIntro, Route203_Text_FernaDefeat
+	msgbox Route203_Text_FernaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route203_EventScript_Local::
 	msgbox Route203_Text_Local, MSGBOX_NPC
 	end
@@ -23,6 +43,10 @@ Route203_EventScript_ItemGreatBall::
 
 Route203_EventScript_ItemSuperPotion::
 	finditem ITEM_SUPER_POTION
+	end
+
+Route203_EventScript_ItemExpCandyS::
+	finditem ITEM_EXP_CANDY_S
 	end
 
 Route203_EventScript_RouteSign::
@@ -137,6 +161,51 @@ Route203_Text_OwenPostBattle:
 	.string "traded them.\p"
 	.string "Nobody here knows how to trade,\n"
 	.string "though.$"
+
+Route203_Text_MossIntro:
+	.string "This pond is mine! I found it\n"
+	.string "first!$"
+
+Route203_Text_MossDefeat:
+	.string "Fine, we can share it.$"
+
+Route203_Text_MossPostBattle:
+	.string "LOTAD floats. SEEDOT rolls. It's a\n"
+	.string "good pond.$"
+
+Route203_Text_HazelIntro:
+	.string "I'm lost, and I'm not letting you\n"
+	.string "leave first!$"
+
+Route203_Text_HazelDefeat:
+	.string "Now I'm lost AND beaten.$"
+
+Route203_Text_HazelPostBattle:
+	.string "Every tree looks the same. Follow\n"
+	.string "the sand path. That's what I\l"
+	.string "should have done.$"
+
+Route203_Text_AlderIntro:
+	.string "Rule one of camping: always battle\n"
+	.string "whoever walks by!$"
+
+Route203_Text_AlderDefeat:
+	.string "Rule two: know when to pack up.$"
+
+Route203_Text_AlderPostBattle:
+	.string "There's a quiet clearing out west.\n"
+	.string "Nobody goes there.$"
+
+Route203_Text_FernaIntro:
+	.string "Town's just up ahead. You're not\n"
+	.string "getting there for free!$"
+
+Route203_Text_FernaDefeat:
+	.string "Free passage, then!$"
+
+Route203_Text_FernaPostBattle:
+	.string "LEADER FEN says the forest picks\n"
+	.string "who gets through.$"
 
 Route203_Text_Local:
 	.string "The trees on this island never\n"

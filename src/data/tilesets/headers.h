@@ -1543,3 +1543,7 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+#if MERGED_REGIONS
+#include "lumara.h"
+#endif

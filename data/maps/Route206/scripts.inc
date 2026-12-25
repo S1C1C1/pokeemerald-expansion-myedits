@@ -13,6 +13,26 @@ Route206_EventScript_Holly::
 	msgbox Route206_Text_HollyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route206_EventScript_Basil::
+	trainerbattle_single TRAINER_LUMARA_BASIL, Route206_Text_BasilIntro, Route206_Text_BasilDefeat
+	msgbox Route206_Text_BasilPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Sierra::
+	trainerbattle_single TRAINER_LUMARA_SIERRA, Route206_Text_SierraIntro, Route206_Text_SierraDefeat
+	msgbox Route206_Text_SierraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Mason::
+	trainerbattle_single TRAINER_LUMARA_MASON, Route206_Text_MasonIntro, Route206_Text_MasonDefeat
+	msgbox Route206_Text_MasonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Clifford::
+	trainerbattle_single TRAINER_LUMARA_CLIFFORD, Route206_Text_CliffordIntro, Route206_Text_CliffordDefeat
+	msgbox Route206_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route206_EventScript_Local::
 	msgbox Route206_Text_Local, MSGBOX_NPC
 	end
@@ -23,6 +43,10 @@ Route206_EventScript_ItemHyperPotion::
 
 Route206_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
+	end
+
+Route206_EventScript_ItemHardStone::
+	finditem ITEM_HARD_STONE
 	end
 
 Route206_EventScript_RouteSign::
@@ -103,6 +127,50 @@ Route206_Text_HollyDefeat:
 Route206_Text_HollyPostBattle:
 	.string "GARROW's gym is north. You'll need\n"
 	.string "more than luck.$"
+
+Route206_Text_BasilIntro:
+	.string "Up the stairs, across, up the\n"
+	.string "stairs, across! My legs!$"
+
+Route206_Text_BasilDefeat:
+	.string "I need to sit down.$"
+
+Route206_Text_BasilPostBattle:
+	.string "Going back is quicker. Just hop\n"
+	.string "off the ledges.$"
+
+Route206_Text_SierraIntro:
+	.string "I came to paint the cliffs. Hold\n"
+	.string "still, you're in my picture!$"
+
+Route206_Text_SierraDefeat:
+	.string "You smudged it!$"
+
+Route206_Text_SierraPostBattle:
+	.string "I'll call this one “Trainer,\n"
+	.string "Winning”.$"
+
+Route206_Text_MasonIntro:
+	.string "I carried these stairs up here on\n"
+	.string "my back! Some of them! One!$"
+
+Route206_Text_MasonDefeat:
+	.string "My back!$"
+
+Route206_Text_MasonPostBattle:
+	.string "STONEHAVEN's walls have stood for\n"
+	.string "three hundred years.$"
+
+Route206_Text_CliffordIntro:
+	.string "CLIFFORD of the cliffs, they call\n"
+	.string "me! Well, I call me that!$"
+
+Route206_Text_CliffordDefeat:
+	.string "Off the edge!$"
+
+Route206_Text_CliffordPostBattle:
+	.string "NOSEPASS always points north.\n"
+	.string "That's how I found my way up.$"
 
 Route206_Text_Local:
 	.string "Every stone wall here was laid by\n"

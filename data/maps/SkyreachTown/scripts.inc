@@ -11,6 +11,10 @@ SkyreachTown_EventScript_Local2::
 	msgbox SkyreachTown_Text_Local2, MSGBOX_NPC
 	end
 
+SkyreachTown_EventScript_Local3::
+	msgbox SkyreachTown_Text_Local3, MSGBOX_NPC
+	end
+
 SkyreachTown_OnTransition:
 	setflag FLAG_VISITED_SKYREACH_TOWN
 	end
@@ -37,6 +41,10 @@ SkyreachTown_Text_Local2:
 	.string "at night.\p"
 	.string "They've been flickering lately. I\n"
 	.string "don't like it.$"
+
+SkyreachTown_Text_Local3:
+	.string "This is as high as LUMARA gets.\n"
+	.string "After this, it's just weather.$"
 
 SkyreachTown_Text_TownSign:
 	.string "SKYREACH TOWN\n"

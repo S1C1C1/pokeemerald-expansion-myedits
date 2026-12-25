@@ -18,7 +18,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "x": 12,
-      "y": 47,
+      "y": 55,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
-      "x": 21,
-      "y": 31,
+      "x": 12,
+      "y": 50,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -43,10 +43,10 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
-      "x": 12,
-      "y": 30,
+      "x": 15,
+      "y": 37,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -55,9 +55,48 @@
       "flag": "0"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 14,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route210_EventScript_Valor",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 11,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route210_EventScript_Liberty",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 12,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route210_EventScript_Honor",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
       "x": 18,
-      "y": 44,
+      "y": 54,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -69,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 3,
-      "y": 34,
+      "x": 26,
+      "y": 39,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -82,8 +121,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 26,
-      "y": 19,
+      "x": 3,
+      "y": 33,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -94,10 +133,23 @@
       "flag": "FLAG_ITEM_ROUTE_210_MAX_REVIVE"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route210_EventScript_ItemPpMax",
+      "flag": "FLAG_ITEM_ROUTE_210_PP_MAX"
+    },
+    {
       "local_id": "LOCALID_ROUTE210_KAI",
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
       "x": 14,
-      "y": 14,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -130,7 +182,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 20,
+      "x": 21,
       "y": 21,
       "elevation": 0,
       "dest_map": "MAP_LUMARA_SHRINE",
@@ -141,7 +193,7 @@
     {
       "type": "trigger",
       "x": 14,
-      "y": 15,
+      "y": 13,
       "elevation": 3,
       "var": "VAR_LUMARA_STATE",
       "var_value": "5",
@@ -150,7 +202,7 @@
     {
       "type": "trigger",
       "x": 15,
-      "y": 15,
+      "y": 13,
       "elevation": 3,
       "var": "VAR_LUMARA_STATE",
       "var_value": "5",
@@ -161,7 +213,7 @@
     {
       "type": "sign",
       "x": 16,
-      "y": 42,
+      "y": 53,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route210_EventScript_RouteSign"

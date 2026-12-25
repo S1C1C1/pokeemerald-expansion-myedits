@@ -13,6 +13,26 @@ Route207_EventScript_Grey::
 	msgbox Route207_Text_GreyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route207_EventScript_Nettle::
+	trainerbattle_single TRAINER_LUMARA_NETTLE, Route207_Text_NettleIntro, Route207_Text_NettleDefeat
+	msgbox Route207_Text_NettlePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Elder::
+	trainerbattle_single TRAINER_LUMARA_ELDER, Route207_Text_ElderIntro, Route207_Text_ElderDefeat
+	msgbox Route207_Text_ElderPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Crow::
+	trainerbattle_single TRAINER_LUMARA_CROW, Route207_Text_CrowIntro, Route207_Text_CrowDefeat
+	msgbox Route207_Text_CrowPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Twila::
+	trainerbattle_single TRAINER_LUMARA_TWILA, Route207_Text_TwilaIntro, Route207_Text_TwilaDefeat
+	msgbox Route207_Text_TwilaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route207_EventScript_Local::
 	msgbox Route207_Text_Local, MSGBOX_NPC
 	end
@@ -23,6 +43,10 @@ Route207_EventScript_ItemMaxRepel::
 
 Route207_EventScript_ItemMaxPotion::
 	finditem ITEM_MAX_POTION
+	end
+
+Route207_EventScript_ItemMaxEther::
+	finditem ITEM_MAX_ETHER
 	end
 
 Route207_EventScript_RouteSign::
@@ -263,6 +287,51 @@ Route207_Text_GreyDefeat:
 Route207_Text_GreyPostBattle:
 	.string "SINISTEA live in old teacups.\n"
 	.string "Check yours.$"
+
+Route207_Text_NettleIntro:
+	.string "You walked past me twice and never\n"
+	.string "saw me. Hee hee!$"
+
+Route207_Text_NettleDefeat:
+	.string "I should have stayed hidden.$"
+
+Route207_Text_NettlePostBattle:
+	.string "Some paths here go nowhere. That's\n"
+	.string "where the good things are.$"
+
+Route207_Text_ElderIntro:
+	.string "In my day the lighthouse lit this\n"
+	.string "whole wood. Now I need glasses!$"
+
+Route207_Text_ElderDefeat:
+	.string "Didn't see that move coming,\n"
+	.string "either.$"
+
+Route207_Text_ElderPostBattle:
+	.string "The trees grew tall when the light\n"
+	.string "went out. They're looking for it.$"
+
+Route207_Text_CrowIntro:
+	.string "My birds see fine in the dark. Do\n"
+	.string "yours?$"
+
+Route207_Text_CrowDefeat:
+	.string "Feathers everywhere…$"
+
+Route207_Text_CrowPostBattle:
+	.string "If a branch blinks at you, it\n"
+	.string "isn't a branch.$"
+
+Route207_Text_TwilaIntro:
+	.string "Tea time in the haunted woods!\n"
+	.string "You're the guest!$"
+
+Route207_Text_TwilaDefeat:
+	.string "You spilled everything!$"
+
+Route207_Text_TwilaPostBattle:
+	.string "SINISTEA says you have lovely\n"
+	.string "manners. For a winner.$"
 
 Route207_Text_Local:
 	.string "The lights you see at night aren't\n"

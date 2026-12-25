@@ -10,7 +10,11 @@ import re
 
 import champions
 import gloam
+import homes
+import palettes
+import places
 import quests
+import roadside
 import seas
 import gyms
 from build_maps import (OutdoorMap, conn, map_json, obj, sign, trigger, warp, write_layout, write_map)
@@ -66,127 +70,21 @@ def raw_text(label, *lines):
 
 # --------------------------------------------------------------------------- outdoor maps
 class IslandMap(OutdoorMap):
-    def __init__(self, name, height, mirror, base=GRASS):
-        super().__init__(name, W, height, base)
-        self.mirror = mirror
+    def __init__(self, name, height, base=GRASS, width=W):
+        super().__init__(name, width, height, base)
         self.spots = {}
 
-    def mfill(self, x, y, w, h, cls):
-        return self.fill(W - x - w if self.mirror else x, y, w, h, cls)
-
-    def px(self, x):
-        return W - 1 - x if self.mirror else x
-
     def spot(self, name, x, y, facing=DOWN, sight=0):
-        self.spots[name] = (self.px(x), y, FLIP.get(facing, facing) if self.mirror else facing, sight)
-
-
-# path rectangles (x, y, w, h); barriers; tall grass; extra (x, y, w, h, class); spots
-SKELETONS = {
-    "A": dict(
-        path=[(14, 30, 2, 8), (14, 30, 10, 2), (22, 18, 2, 13), (6, 18, 18, 2), (6, 9, 2, 11), (6, 9, 10, 2)],
-        block=[(2, 26, 18, 3), (10, 14, 18, 3)],
-        tall=[(3, 21, 9, 4), (16, 22, 5, 3), (10, 11, 9, 3), (24, 29, 4, 6), (3, 12, 3, 5)],
-        spots=dict(t1=(21, 21, RIGHT, 3), t2=(12, 20, UP, 2), npc=(18, 34, DOWN), item1=(3, 24), item2=(26, 9),
-                   sign=(16, 32))),
-    "B": dict(
-        path=[(14, 31, 2, 7), (4, 31, 22, 2), (4, 10, 2, 22), (24, 10, 2, 22), (4, 10, 22, 2)],
-        block=[(10, 16, 10, 10)],
-        tall=[(6, 14, 4, 14), (20, 14, 4, 14), (11, 12, 8, 3)],
-        spots=dict(t1=(6, 20, LEFT, 2), t2=(23, 24, RIGHT, 2), npc=(18, 34, DOWN), item1=(14, 28), item2=(27, 34),
-                   sign=(16, 34))),
-    "C": dict(
-        path=[(14, 32, 2, 6), (14, 32, 12, 2), (24, 24, 2, 9), (4, 24, 22, 2), (4, 17, 2, 8), (4, 17, 22, 2),
-              (24, 9, 2, 9), (14, 9, 12, 2)],
-        block=[(2, 28, 20, 3), (8, 20, 20, 3), (2, 13, 20, 3)],
-        tall=[(6, 26, 14, 2), (10, 19, 12, 1), (4, 9, 8, 4), (3, 32, 9, 4), (22, 27, 2, 4)],
-        spots=dict(t1=(12, 26, UP, 2), t2=(23, 14, RIGHT, 2), npc=(18, 35, DOWN), item1=(4, 34), item2=(4, 9),
-                   sign=(16, 34))),
-}
-ROUTE_STYLE = {   # skeleton, what the barriers are made of
-    203: ("A", TREE), 204: ("C", TREE), 205: ("B", WATER), 206: ("A", WATER),
-    207: ("C", TREE), 208: ("B", TREE), 209: ("C", WATER), 210: ("A", TREE),
-}
+        self.spots[name] = (x, y, facing, sight)
 
 
 def route_map(r):
     n = r["route"]
-    skeleton, barrier = ROUTE_STYLE[n]
-    sk = SKELETONS[skeleton]
-    o = 10 if n == 210 else 0              # room for the League building
-    h = 44 + o
-    m = IslandMap("Route%d" % n, h, r["mirror"])
-    m.fill(0, 0, W, 2, TREE).fill(0, 0, 2, 39 + o, TREE).fill(28, 0, 2, 39 + o, TREE)
-    m.fill(2, o + 2, 26, 6, TREE)          # funnel in front of the town
-    for x, y, w, hh in sk["tall"]:
-        m.mfill(x, y + o, w, hh, TALL)
-    for x, y, w, hh in sk["block"]:
-        m.mfill(x, y + o, w, hh, barrier)
-    for x, y, w, hh in sk["path"]:
-        m.mfill(x, y + o, w, hh, SAND)
-    m.fill(14, o if o else 0, 2, 11, SAND)
-    m.fill(0, o + 37, W, 2, SAND).fill(0, o + 39, W, 5, WATER)
-    for k, v in sk["spots"].items():
-        m.spot(k, v[0], v[1] + o, *v[2:])
-    m.spots["kai"] = (14, o + 4)
-    m.spots["dock"] = (14, o + 37)
-    m.spots["sailor"] = (12, o + 37)
-    if n == 210:
-        m.fill(2, 2, 26, 8, GRASS)
-        m.fill(7, 8, 15, 2, SAND)
-        m.spots["league"] = m.stamp("league", 9, 2)
+    m = places.ROUTES[n]()
     gloam.stamp(n, m)
     quests.stamp(n, m)
     if "ROUTE%d" % n in seas.LANDINGS:
         seas.landing("ROUTE%d" % n, m)
-    sx, sy = m.spots["sign"][:2]
-    m.stamp("sign", sx, sy)
-    return m
-
-
-DECOR = {   # x, y, w, h, class painted on towns, then single flower tiles
-    "forest": ([(17, 16, 4, 5, TREE), (3, 19, 6, 3, TREE)], [(4, 11), (5, 11), (9, 7), (10, 7), (18, 14), (19, 14), (10, 14)]),
-    "ash": ([(17, 14, 5, 7, SAND), (3, 2, 1, 1, GRASS)], [(10, 7), (11, 13)]),
-    "beach": ([(16, 13, 6, 9, SAND), (9, 20, 5, 2, SAND)], [(10, 6), (10, 7), (3, 11)]),
-    "stone": ([(17, 15, 4, 5, WATER)], [(10, 7), (3, 11), (4, 11)]),
-    "dusk": ([(17, 14, 4, 7, TREE), (2, 2, 2, 6, TREE), (3, 19, 9, 3, TREE)], []),
-    "city": ([(2, 11, 20, 1, SAND), (17, 15, 4, 4, WATER)], [(10, 6), (10, 7), (3, 13), (3, 14), (18, 13), (19, 13)]),
-    "sky": ([(17, 14, 5, 3, TREE), (17, 19, 5, 3, TREE)], [(9, 6), (10, 6), (3, 12), (3, 13), (18, 18), (19, 18)]),
-}
-
-
-def town_map(d):
-    m = IslandMap(d["town"], 24, d["mirror"])
-    m.fill(0, 0, W, 2, TREE).mfill(0, 0, 2, 24, TREE)
-    m.mfill(22, 0, 2, 24, SAND).mfill(24, 0, 6, 24, WATER)
-    m.fill(0, 22, W, 2, TREE)
-    areas, flowers = DECOR[d["theme"]]
-    for a in areas:
-        m.mfill(*a)
-    m.mfill(2, 9, 21, 2, SAND)
-    m.fill(14, 9, 2, 15, SAND)
-
-    def place(stamp, x, y):
-        import build_maps
-        w = build_maps.STAMPS[stamp][3]
-        return m.stamp(stamp, W - x - w if m.mirror else x, y)
-    pc = place("pokemon_center", 5, 4)
-    gym = place("gym", 12, 3)
-    house = place(d["house"], 4, 13)
-    m.fill(pc[0], pc[1] + 1, 1, 2, SAND).fill(gym[0], gym[1] + 1, 1, 2, SAND)
-    x0, x1 = sorted((house[0], 14))
-    m.fill(x0, house[1] + 1, x1 - x0 + 1, 1, SAND)
-    m.doors_by = dict(pc=pc, gym=gym, house=house)
-    for name, x, y in (("sign", 12, 12), ("gymsign", 19, 7)):
-        m.stamp("sign", m.px(x), y)
-        m.spots[name] = (m.px(x), y)
-    for x, y in flowers:
-        if (m.px(x), y) not in m.fixed and m.grid[y][m.px(x)] == GRASS:
-            m.stamp("flowers", m.px(x), y)
-    m.spots["dock"] = (m.px(22), 12)
-    m.spots["sailor"] = (m.px(23), 11)
-    m.spot("npc1", 9, 11)
-    m.spot("npc2", 17, 11, LEFT)
     return m
 
 
@@ -303,7 +201,7 @@ def flag_names():
     names += ["FLAG_HIDE_KAI_ROUTE_%d" % n for n in KAI_STATE]
     for r in ISLANDS + [LEAGUE_ROUTE]:
         names += ["FLAG_ITEM_ROUTE_%d_%s" % (r["route"], i) for i, _ in r["items"]]
-    return names + gloam.FLAGS + quests.FLAGS + seas.FLAGS    # new flags go at the end so that old saves keep working
+    return names + gloam.FLAGS + quests.FLAGS + seas.FLAGS + homes.flags() + roadside.flags()    # new flags go at the end so that old saves keep working
 
 
 def write_flags():
@@ -326,15 +224,15 @@ def all_trainers():
         for s in STARTERS:
             ace = (KAI_COUNTER_EVOLVED if evolved else KAI_COUNTER)[s]
             out.append(("KAI_%s_%s" % (where, s), "KAI", "Rival", "Camper", "Male", "Male", team + [(ace, level)], evolved))
-    return [t + ({},) for t in out] + champions.trainers() + gloam.trainers() + quests.trainers() + seas.trainers()
+    return [t + ({},) for t in out] + champions.trainers() + gloam.trainers() + quests.trainers() + seas.trainers() + roadside.trainers()
 
 
 def write_trainers():
     trainers = all_trainers()
     with open(path("include/constants/opponents_lumara.h"), "w") as f:
         f.write("#ifndef GUARD_CONSTANTS_OPPONENTS_LUMARA_H\n#define GUARD_CONSTANTS_OPPONENTS_LUMARA_H\n\n"
-                "// Generated by tools/lumara/lumara_gen.py. These ids follow Kanto's trainers, so their\n"
-                "// defeat flags use the free end of Kanto's trainer flag block.\n")
+                "// Generated by tools/lumara/lumara_gen.py. These ids follow Kanto's trainers. Their defeat flags\n"
+                "// use the free end of Kanto's trainer flag block, then unused Kanto flags (GET_TRAINER_FLAG).\n")
         for i, t in enumerate(trainers):
             f.write("#define TRAINER_%-28s %d\n" % (t[0], FIRST_TRAINER + i))
         f.write("\n#define TRAINERS_COUNT_LUMARA %d\n\n#endif // GUARD_CONSTANTS_OPPONENTS_LUMARA_H\n" % len(trainers))
@@ -446,14 +344,14 @@ def route_events(r, m, town):
     s = Script(name)
     sp = m.spots
     objects = [obj("OBJ_EVENT_GFX_SAILOR", *sp["sailor"], "Lumara_EventScript_Ferry", RIGHT)]
-    for spot, (gfx, key, intro, defeat, post) in zip(("t1", "t2"), r["route_trainers"]):
-        objects.append(fighter(gfx, sp[spot], s.trainer(key, intro, defeat, post)))
+    for i, (gfx, key, intro, defeat, post) in enumerate(r["route_trainers"] + roadside.on_route(n), 1):
+        objects.append(fighter(gfx, sp["t%d" % i], s.trainer(key, intro, defeat, post)))
     gfx, lines = r["route_npc"]
     objects.append(obj(gfx, *sp["npc"][:2], s.npc("Local", lines), LOOK))
-    for spot, (item, _) in zip(("item1", "item2"), r["items"]):
+    for i, item in enumerate([item for item, _ in r["items"]] + [roadside.ITEMS[n]], 1):
         label = "Item" + "".join(cap(w) for w in item.split("_"))
         s.code("EventScript_" + label, "finditem ITEM_" + item, "end")
-        objects.append(obj("OBJ_EVENT_GFX_ITEM_BALL", *sp[spot][:2], "%s_EventScript_%s" % (name, label),
+        objects.append(obj("OBJ_EVENT_GFX_ITEM_BALL", *sp["item%d" % i][:2], "%s_EventScript_%s" % (name, label),
                            flag="FLAG_ITEM_ROUTE_%d_%s" % (n, item)))
     title = "SUMMIT ISLE" if n == 210 else "ROUTE %d" % n
     dest = "LUMARA LEAGUE" if n == 210 else r["display"]
@@ -485,7 +383,7 @@ def route_events(r, m, town):
                "setvar VAR_LUMARA_STATE, %d" % (state + 1), "fadedefaultbgm", "releaseall", "end")
         s.parts.append("%s_Movement_KaiLeave:\n%s\tstep_end\n" % (name, "\twalk_up\n" * 4))
     extra = gloam.route(n, name, s, sp, objects, coords, transition)
-    quests.route(n, name, s, objects, transition)
+    quests.route(n, name, s, sp, objects, transition)
     if "ROUTE%d" % n in seas.LANDINGS:
         seas.landing_item("ROUTE%d" % n, name, s, objects)
     if transition:
@@ -498,7 +396,7 @@ def route_events(r, m, town):
         conns = [conn("MAP_" + town, "up")] + ([conn("MAP_" + seas.SOUTH_OF[n], "down")] if n in seas.SOUTH_OF else [])
     warps += [warp(x, y, dest_map, 0) for x, y, dest_map in extra]
     return name, map_json("MAP_ROUTE%d" % n, name, "LAYOUT_ROUTE%d" % n, "MAPSEC_ROUTE_%d" % n, r["route_music"],
-                          "MAP_TYPE_ROUTE", conns, objects, warps, coords, bgs)
+                          "MAP_TYPE_ROUTE", conns, objects, warps, coords, bgs, weather=places.WEATHER.get(n - 201, "WEATHER_SUNNY"))
 
 
 def island_events(d, built):
@@ -512,10 +410,10 @@ def island_events(d, built):
     s = Script(town)
     objects = [obj("OBJ_EVENT_GFX_SAILOR", *sp["sailor"], "Lumara_EventScript_Ferry", DOWN)]
     story = gloam.town(n, town, s, doors, objects)
-    for i, (gfx, lines) in enumerate(d["npcs"], 1):
+    for i, (gfx, lines) in enumerate(d["npcs"] + homes.NPCS[n], 1):
         x, y, facing, _ = sp["npc%d" % i]
         objects.append(obj(gfx, x, y, s.npc("Local%d" % i, lines), WANDER if i == 1 else facing, rx=1, ry=1))
-    story += quests.town(n, town, s, objects)
+    story += quests.town(n, town, s, sp, objects)
     s.on("ON_TRANSITION", "OnTransition", "setflag FLAG_VISITED_" + const, *story, "end")
     g = d["gym"]
     pcx, pcy = doors["pc"]
@@ -524,12 +422,21 @@ def island_events(d, built):
                                        "LEADER: %s\\l" % g["leader"], "The %s-type GYM!$" % g["type"])),
            sign(pcx + 1, pcy, "Common_EventScript_ShowPokemonCenterSign", NORTH),
            sign(pcx + 2, pcy, "Common_EventScript_ShowPokemonCenterSign", NORTH)]
+    for i, (spot, gfx, cry, goods) in enumerate(homes.VENDORS.get(const, []), 1):
+        objects.append(obj(gfx, *sp[spot], homes.shop(s, "Vendor%d" % i, goods, cry), DOWN))
+    if "mart" in doors:
+        mx, my = doors["mart"]
+        bgs += [sign(mx + i, my, "Common_EventScript_ShowPokemartSign", NORTH) for i in (1, 2)]
+    more = [("MAP_%s_MART" % const, doors["mart"])] if "mart" in doors else []
+    more += [(homes.home_id(const, i), doors["house%d" % i]) for i in range(2, len(homes.HOMES[const]) + 2)]
+    assert len(more) == len(doors) - 3, town
     s.write()
     out.append((town, map_json(
         "MAP_" + const, town, "LAYOUT_" + const, sec, d["town_music"],
         "MAP_TYPE_CITY" if town.endswith("City") else "MAP_TYPE_TOWN", [conn("MAP_ROUTE%d" % d["route"], "down")], objects,
         [warp(*doors["pc"], "MAP_%s_POKEMON_CENTER_1F" % const, 0), warp(*doors["gym"], "MAP_%s_GYM" % const, 0),
-         warp(*doors["house"], "MAP_%s_HOUSE" % const, 0)], bgs=bgs)))
+         warp(*doors["house"], "MAP_%s_HOUSE" % const, 0)] + [warp(*door, dest, 0) for dest, door in more], bgs=bgs)))
+    out += homes.maps(Script, const, sec, d["town_music"], 3, d["mart"] if "mart" in doors else None)
 
     # Pokémon Center with a mart counter
     name, lid = town + "_PokemonCenter_1F", "LOCALID_%s_NURSE" % const
@@ -538,7 +445,8 @@ def island_events(d, built):
     s.map_scripts.append("map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume")
     s.code("EventScript_Nurse", "setvar VAR_0x800B, " + lid, "call Common_EventScript_PkmnCenterNurse", "waitmessage",
            "waitbuttonpress", "release", "end")
-    clerk(s, d["mart"])
+    if "mart" not in doors:
+        homes.shop(s, "Clerk", d["mart"])
     gfx, lines = d["pc_npc"]
     if n == 5:
         seas.visitor(s)
@@ -547,9 +455,9 @@ def island_events(d, built):
     s.write()
     out.append((name, map_json(
         "MAP_%s_POKEMON_CENTER_1F" % const, name, "LAYOUT_POKEMON_CENTER_1F", sec, "MUS_POKE_CENTER", "MAP_TYPE_INDOOR",
-        objects=[obj("OBJ_EVENT_GFX_NURSE", 7, 2, name + "_EventScript_Nurse", DOWN, local_id=lid),
-                 obj("OBJ_EVENT_GFX_MART_EMPLOYEE", 11, 4, name + "_EventScript_Clerk", DOWN),
-                 obj(gfx, 3, 7, name + "_EventScript_Visitor", LOOK)],
+        objects=[obj("OBJ_EVENT_GFX_NURSE", 7, 2, name + "_EventScript_Nurse", DOWN, local_id=lid)]
+        + ([] if "mart" in doors else [obj("OBJ_EVENT_GFX_MART_EMPLOYEE", 11, 4, name + "_EventScript_Clerk", DOWN)])
+        + [obj(gfx, 3, 7, name + "_EventScript_Visitor", LOOK)],
         warps=[warp(7, 8, "MAP_" + const, 0), warp(6, 8, "MAP_" + const, 0)], show_name=False, cycling=False)))
 
     # house
@@ -573,12 +481,6 @@ def island_events(d, built):
         warps=[warp(3, exit_y, "MAP_" + const, 2), warp(4, exit_y, "MAP_" + const, 2)], show_name=False, cycling=False)))
     out.append(gym_events(d, sec))
     return out
-
-
-def clerk(s, mart):
-    s.code("EventScript_Clerk", "lock", "faceplayer", "message gText_HowMayIServeYou", "waitmessage",
-           "pokemart %s_Pokemart" % s.name, "msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT", "release", "end")
-    s.parts.append("\t.align 2\n%s_Pokemart:\n%s\tpokemartlistend\n" % (s.name, "".join("\t.2byte ITEM_%s\n" % i for i in mart)))
 
 
 def gym_events(d, sec):
@@ -645,7 +547,7 @@ def league_events(built):
          *["clearflag FLAG_DEFEATED_LUMARA_E4_" + e["trainer"] for e in E4], *["cleartrainerflag TRAINER_LUMARA_" + e["trainer"] for e in E4 + [CHAMPION]], "end")
     s.code("EventScript_Nurse", "setvar VAR_0x800B, " + lid, "call Common_EventScript_PkmnCenterNurse", "waitmessage",
            "waitbuttonpress", "release", "end")
-    clerk(s, ["ULTRA_BALL", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL", "REVIVE", "MAX_REPEL"])
+    homes.shop(s, "Clerk", ["ULTRA_BALL", "MAX_POTION", "FULL_RESTORE", "FULL_HEAL", "REVIVE", "MAX_REPEL"])
     s.npc("Guard", ["Four battles in a row, then the CHAMPION.", "Once you go in, there's no turning back. Good luck!"])
     s.write()
     out.append((name, map_json(
@@ -795,7 +697,8 @@ def write_travel(built):
     o.append(text("Lumara_Text_NoFerry", ["The sea between the islands is rough.",
                                           "I only take trainers with a badge from CORALPORT CITY's GYM."]))
     o += [raw_text("Lumara_Text_" + d[0], d[1] + "$") for d in dests]
-    open(path("data/scripts/lumara_travel.inc"), "w").write("\n".join(o))
+    s = homes.coralport(Script)     # that city's own scripts are written by hand
+    open(path("data/scripts/lumara_travel.inc"), "w").write("\n".join(o + s.parts + s.texts))
     p = path("data/event_scripts.s")
     s = open(p).read()
     inc = '\t.include "data/scripts/lumara_travel.inc"\n'
@@ -858,6 +761,26 @@ def check(name, m, statues=False):
 CHECK_START = {}
 
 
+def check_borders():
+    """Around a connection both maps are drawn with one secondary tileset, so there they may only use the shared tiles."""
+    folder, bad = path("data/maps"), []
+    maps = {}
+    for name in json.load(open(path("data/maps/map_groups.json")))["gMapGroup_Lumara"]:
+        m = json.load(open(os.path.join(folder, name, "map.json")))
+        maps[m["id"]] = m
+    for m in maps.values():
+        l, b = load_layout(m["layout"])
+        w, h = l["width"], l["height"]
+        for c in m["connections"]:
+            if load_layout(maps[c["map"]]["layout"])[0]["secondary_tileset"] == l["secondary_tileset"]:
+                continue
+            rows = {"up": range(8), "down": range(h - 8, h)}.get(c["direction"], range(h))
+            cols = {"left": range(8), "right": range(w - 8, w)}.get(c["direction"], range(w))
+            if any(b[y * w + x] & 0x3FF >= 512 for y in rows for x in cols):
+                bad.append("%s: own tiles next to %s" % (m["name"], c["map"]))
+    return bad
+
+
 def city_map_towns(first, built):
     towns = {}
     for name in ("SeabrightTown", "CoralportCity"):
@@ -866,7 +789,7 @@ def city_map_towns(first, built):
         towns[name[:-4].lower()] = (first[name], {(w["x"], w["y"]): kind(w["dest_map"]) for w in warps})
     for d in ISLANDS:
         m = built[d["town"]]
-        towns[d["town"][:-4].lower()] = (m, {m.doors_by["pc"]: 2, m.doors_by["gym"]: 3, m.doors_by["house"]: 6})
+        towns[d["town"][:-4].lower()] = (m, {door: {"pc": 2, "gym": 3, "mart": 5}.get(k, 6) for k, door in m.doors_by.items()})
     return towns
 
 
@@ -874,26 +797,32 @@ def generate(tiler, first, preview_dir=None):
     built = {}
     water = tiler.block_word(tiler.fill[(WATER, None)].most_common(1)[0][0])
     tree = tiler.block_word(tiler.fill[(TREE, (0, 0))].most_common(1)[0][0])
+    rock = 0x071 | 1 << 10
+    edge = {3: rock, 4: water, 5: rock, 8: rock, 9: rock}      # what lies beyond the sides of a route
     todo = []
-    for d in ISLANDS:
-        todo.append((route_map(d), "LAYOUT_ROUTE%d" % d["route"], "gTileset_Petalburg", tree))
-        todo.append((town_map(d), "LAYOUT_" + d["const"], d["secondary"], water))
-    todo.append((route_map(LEAGUE_ROUTE), "LAYOUT_ROUTE210", "gTileset_EverGrande", water))
+    for d in ISLANDS + [LEAGUE_ROUTE]:
+        n = d["route"] - 201
+        todo.append((route_map(d), "LAYOUT_ROUTE%d" % d["route"], *places.tilesets(n), edge.get(n, tree)))
+        if n in places.TOWNS:
+            todo.append((places.TOWNS[n](), "LAYOUT_" + d["const"], *places.tilesets(n, True), water))
     for c in seas.ISLES:
-        todo.append((seas.isle_map(c), "LAYOUT_" + c, "gTileset_Slateport" if c == "WRECK_REEF" else "gTileset_Petalburg", water))
-    for m, lid, secondary, border in todo:
+        todo.append((seas.isle_map(c), "LAYOUT_" + c, "gTileset_General", "gTileset_Slateport" if c == "WRECK_REEF" else "gTileset_Petalburg", water))
+    palettes.write(ROOT)
+    for m, lid, primary, secondary, border in todo:
+        assert (m.width + 15) * (m.height + 14) <= 10240, m.name
         built[m.name] = m
         blocks = m.blocks(tiler)
-        write_layout(lid, m.name, m.width, m.height, blocks, [border] * 4, secondary=secondary)
+        write_layout(lid, m.name, m.width, m.height, blocks, [border] * 4, primary, secondary)
         if "dock" in m.spots:
             CHECK_START[m.name] = m.spots["dock"]
         if preview_dir:
-            LayoutRenderer("gTileset_General", secondary).render(blocks, m.width, m.height).save(os.path.join(preview_dir, m.name + ".png"))
+            LayoutRenderer(primary, secondary).render(blocks, m.width, m.height).save(os.path.join(preview_dir, m.name + ".png"))
     for lid, name, fn in (("LAYOUT_EMBERFALL_TOWN_GYM", "EmberfallTown_Gym", gyms.emberfall_gym),
                           ("LAYOUT_SKYREACH_TOWN_GYM", "SkyreachTown_Gym", gyms.skyreach_gym)):
         l, blocks, w, h = fn()
         write_layout(lid, name, w, h, blocks, [blocks[0]] * 4, l["primary_tileset"], l["secondary_tileset"])
     maps = [x for d in ISLANDS for x in island_events(d, built)] + league_events(built) + gloam.maps(Script, fix_elevation)
+    maps += homes.maps(Script, "CORALPORT_CITY", "MAPSEC_CORALPORT_CITY", "MUS_LILYCOVE", 5)
     outer = seas.maps(built, Script, fix_elevation)
     write_flags(), write_trainers(), write_tables(), write_heal_locations(built), write_encounters(), write_travel(built)
     champions.write(ROOT, text, raw_text)
@@ -910,5 +839,6 @@ def generate(tiler, first, preview_dir=None):
     for name, data in outer:
         write_map(name, data)
         problems += seas.check(name, data)
+    problems += check_borders()
     print("%d maps written" % (len(maps) + len(outer)))
     print("\n".join(problems) or "all events reachable")

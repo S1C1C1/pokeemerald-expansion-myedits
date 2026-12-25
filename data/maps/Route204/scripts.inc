@@ -13,6 +13,26 @@ Route204_EventScript_Safi::
 	msgbox Route204_Text_SafiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route204_EventScript_Pyra::
+	trainerbattle_single TRAINER_LUMARA_PYRA, Route204_Text_PyraIntro, Route204_Text_PyraDefeat
+	msgbox Route204_Text_PyraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Gritt::
+	trainerbattle_single TRAINER_LUMARA_GRITT, Route204_Text_GrittIntro, Route204_Text_GrittDefeat
+	msgbox Route204_Text_GrittPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Sorrel::
+	trainerbattle_single TRAINER_LUMARA_SORREL, Route204_Text_SorrelIntro, Route204_Text_SorrelDefeat
+	msgbox Route204_Text_SorrelPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Kiln::
+	trainerbattle_single TRAINER_LUMARA_KILN, Route204_Text_KilnIntro, Route204_Text_KilnDefeat
+	msgbox Route204_Text_KilnPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route204_EventScript_Local::
 	msgbox Route204_Text_Local, MSGBOX_NPC
 	end
@@ -23,6 +43,10 @@ Route204_EventScript_ItemSuperPotion::
 
 Route204_EventScript_ItemRevive::
 	finditem ITEM_REVIVE
+	end
+
+Route204_EventScript_ItemPpUp::
+	finditem ITEM_PP_UP
 	end
 
 Route204_EventScript_RouteSign::
@@ -86,6 +110,52 @@ Route204_Text_SafiDefeat:
 
 Route204_Text_SafiPostBattle:
 	.string "My VULPIX sleeps in the fireplace.$"
+
+Route204_Text_PyraIntro:
+	.string "You're standing in ash. That used\n"
+	.string "to be a mountain!$"
+
+Route204_Text_PyraDefeat:
+	.string "Now I'm the ash.$"
+
+Route204_Text_PyraPostBattle:
+	.string "Shake out your shoes before you go\n"
+	.string "into town.$"
+
+Route204_Text_GrittIntro:
+	.string "There's a city under this ash!\n"
+	.string "Probably! Help me dig, or battle\l"
+	.string "me!$"
+
+Route204_Text_GrittDefeat:
+	.string "Dug my own grave!$"
+
+Route204_Text_GrittPostBattle:
+	.string "So far I've found a spoon.$"
+
+Route204_Text_SorrelIntro:
+	.string "Orange leaves all year round!\n"
+	.string "Isn't it pretty?$"
+
+Route204_Text_SorrelDefeat:
+	.string "Pretty embarrassing…$"
+
+Route204_Text_SorrelPostBattle:
+	.string "The trees here turned orange and\n"
+	.string "stayed that way. They like the\l"
+	.string "heat.$"
+
+Route204_Text_KilnIntro:
+	.string "Left, right, left, right! This\n"
+	.string "road never goes straight!$"
+
+Route204_Text_KilnDefeat:
+	.string "Straight to the POKéMON CENTER for\n"
+	.string "me.$"
+
+Route204_Text_KilnPostBattle:
+	.string "Rocks on the left, rocks on the\n"
+	.string "right, town in front.$"
 
 Route204_Text_Local:
 	.string "The volcano has been asleep for a\n"

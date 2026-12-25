@@ -16,27 +16,6 @@ EmberfallTown_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 
-EmberfallTown_PokemonCenter_1F_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart EmberfallTown_PokemonCenter_1F_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-	.align 2
-EmberfallTown_PokemonCenter_1F_Pokemart:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_BURN_HEAL
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_REVIVE
-	.2byte ITEM_ESCAPE_ROPE
-	pokemartlistend
-
 EmberfallTown_PokemonCenter_1F_EventScript_Visitor::
 	msgbox EmberfallTown_PokemonCenter_1F_Text_Visitor, MSGBOX_NPC
 	end

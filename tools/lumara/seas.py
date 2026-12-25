@@ -24,30 +24,30 @@ SWIM_M, SWIM_F = "OBJ_EVENT_GFX_SWIMMER_M", "OBJ_EVENT_GFX_SWIMMER_F"
 # (key, class, pic, gender, music, team)
 TRAINERS = [
     # Blossom Isle
-    ("PETRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Luvdisc", 26), ("Lombre", 27)]),
-    ("CALLUM", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Staryu", 27), ("Shellder", 27)]),
-    ("LINNEA", "Aroma Lady", "Aroma Lady", "Female", "Female", [("Petilil", 27), ("Cottonee", 27), ("Sunflora", 28)]),
-    ("BRIAR", "Bug Catcher", "Bug Catcher", "Male", "Male", [("Karrablast", 27), ("Shelmet", 27), ("Exeggcute", 27)]),
+    ("PETRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Luvdisc", 28), ("Lombre", 29)]),
+    ("CALLUM", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Staryu", 29), ("Shellder", 29)]),
+    ("LINNEA", "Aroma Lady", "Aroma Lady", "Female", "Female", [("Petilil", 29), ("Cottonee", 29), ("Sunflora", 30)]),
+    ("BRIAR", "Bug Catcher", "Bug Catcher", "Male", "Male", [("Karrablast", 29), ("Shelmet", 29), ("Exeggcute", 29)]),
     # Tidepool Cay
-    ("ISLET", "Tuber F", "Tuber F", "Female", "Girl", [("Wishiwashi", 26), ("Clamperl", 27)]),
-    ("RIPLEY", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Lombre", 28), ("Staryu", 28)]),
-    ("SANDRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Shellder", 28), ("Luvdisc", 28)]),
-    ("BRINE", "Fisherman", "Fisherman", "Male", "Hiker", [("Clamperl", 27), ("Shellder", 28), ("Wishiwashi", 28)]),
+    ("ISLET", "Tuber F", "Tuber F", "Female", "Girl", [("Wishiwashi", 28), ("Clamperl", 29)]),
+    ("RIPLEY", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Lombre", 30), ("Staryu", 30)]),
+    ("SANDRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Shellder", 30), ("Luvdisc", 30)]),
+    ("BRINE", "Fisherman", "Fisherman", "Male", "Hiker", [("Clamperl", 29), ("Shellder", 30), ("Wishiwashi", 30)]),
     # Hollow Rock
-    ("SLATE", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Staryu", 28), ("Lombre", 29)]),
-    ("FLINT", "Hiker", "Hiker", "Male", "Hiker", [("Slugma", 29), ("Geodude", 29), ("Numel", 29)]),
-    ("DELVE", "Ruin Maniac", "Ruin Maniac", "Male", "Hiker", [("Unown", 29), ("Smeargle", 30)]),
-    ("CRAG", "Hiker", "Hiker", "Male", "Hiker", [("Roggenrola", 30), ("Magcargo", 30)]),
+    ("SLATE", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Staryu", 30), ("Lombre", 31)]),
+    ("FLINT", "Hiker", "Hiker", "Male", "Hiker", [("Slugma", 31), ("Geodude", 31), ("Numel", 31)]),
+    ("DELVE", "Ruin Maniac", "Ruin Maniac", "Male", "Hiker", [("Unown", 31), ("Smeargle", 32)]),
+    ("CRAG", "Hiker", "Hiker", "Male", "Hiker", [("Roggenrola", 32), ("Magcargo", 32)]),
     # Wreck Reef
-    ("NEREID", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Luvdisc", 30), ("Clamperl", 30)]),
-    ("BOSUN", "Sailor", "Sailor", "Male", "Male", [("Lombre", 30), ("Staryu", 31)]),
-    ("KEEL", "Sailor", "Sailor", "Male", "Male", [("Wishiwashi", 31), ("Shellder", 31)]),
-    ("HAUNT", "Hex Maniac", "Hex Maniac", "Female", "Suspicious", [("Phantump", 31), ("Sinistea", 31), ("Pumpkaboo", 32)]),
+    ("NEREID", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Luvdisc", 32), ("Clamperl", 32)]),
+    ("BOSUN", "Sailor", "Sailor", "Male", "Male", [("Lombre", 32), ("Staryu", 33)]),
+    ("KEEL", "Sailor", "Sailor", "Male", "Male", [("Wishiwashi", 33), ("Shellder", 33)]),
+    ("HAUNT", "Hex Maniac", "Hex Maniac", "Female", "Suspicious", [("Phantump", 33), ("Sinistea", 33), ("Pumpkaboo", 34)]),
     # Starfall Isle
-    ("SKYE", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Staryu", 34), ("Luvdisc", 34)]),
-    ("TORRENT", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Wishiwashi", 34), ("Lombre", 35)]),
-    ("ASTRA", "Psychic", "Psychic F", "Female", "Intense", [("Munna", 35), ("Clefairy", 35), ("Unown", 35)]),
-    ("COMET", "Pokemaniac", "Pokemaniac", "Male", "Suspicious", [("Clefairy", 36), ("Ditto", 36), ("Minccino", 36)]),
+    ("SKYE", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Staryu", 32), ("Luvdisc", 32)]),
+    ("TORRENT", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Wishiwashi", 32), ("Lombre", 33)]),
+    ("ASTRA", "Psychic", "Psychic F", "Female", "Intense", [("Munna", 33), ("Clefairy", 33), ("Unown", 33)]),
+    ("COMET", "Pokemaniac", "Pokemaniac", "Male", "Suspicious", [("Clefairy", 34), ("Ditto", 34), ("Minccino", 34)]),
 ]
 
 ISLES = ["BLOSSOM_ISLE", "TIDEPOOL_CAY", "HOLLOW_ROCK", "WRECK_REEF", "STARFALL_ISLE"]
@@ -61,7 +61,7 @@ ITEMS = {   # every item ball of the outer isles: map constant -> [(item, x, y)]
 }
 LANDINGS = {    # sandbanks on older maps: sand rectangle, item, where it lies
     "ROUTE201": ((5, 11, 2, 2), "HEART_SCALE", (5, 11)), "ROUTE202": ((33, 16, 3, 2), "PEARL", (34, 16)),
-    "CORALPORT_CITY": ((13, 24, 4, 3), "BIG_PEARL", (14, 25)), "ROUTE205": ((13, 19, 4, 4), "RARE_CANDY", (14, 20)),
+    "CORALPORT_CITY": ((13, 24, 4, 3), "BIG_PEARL", (14, 25)), "ROUTE205": ((13, 24, 4, 4), "RARE_CANDY", (14, 25)),
 }
 
 
@@ -228,7 +228,7 @@ def isle_map(const):
             for r in rects:
                 self.fill(*r, SAND)
 
-    m = SeaMap(camel(const), H, False, base=WATER)
+    m = SeaMap(camel(const), H, base=WATER)
     globals()["paint_" + const.lower()](m)
     return m
 

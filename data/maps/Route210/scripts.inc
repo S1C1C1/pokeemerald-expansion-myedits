@@ -13,6 +13,21 @@ Route210_EventScript_Perry::
 	msgbox Route210_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route210_EventScript_Valor::
+	trainerbattle_single TRAINER_LUMARA_VALOR, Route210_Text_ValorIntro, Route210_Text_ValorDefeat
+	msgbox Route210_Text_ValorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Liberty::
+	trainerbattle_single TRAINER_LUMARA_LIBERTY, Route210_Text_LibertyIntro, Route210_Text_LibertyDefeat
+	msgbox Route210_Text_LibertyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Honor::
+	trainerbattle_single TRAINER_LUMARA_HONOR, Route210_Text_HonorIntro, Route210_Text_HonorDefeat
+	msgbox Route210_Text_HonorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route210_EventScript_Local::
 	msgbox Route210_Text_Local, MSGBOX_NPC
 	end
@@ -23,6 +38,10 @@ Route210_EventScript_ItemFullRestore::
 
 Route210_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE
+	end
+
+Route210_EventScript_ItemPpMax::
+	finditem ITEM_PP_MAX
 	end
 
 Route210_EventScript_RouteSign::
@@ -119,6 +138,39 @@ Route210_Text_PerryDefeat:
 Route210_Text_PerryPostBattle:
 	.string "The ELITE FOUR battle one after\n"
 	.string "another. Stock up!$"
+
+Route210_Text_ValorIntro:
+	.string "Gold leaves, gold road. Only one\n"
+	.string "of us gets the gold!$"
+
+Route210_Text_ValorDefeat:
+	.string "Silver suits me.$"
+
+Route210_Text_ValorPostBattle:
+	.string "The rocky hill up there is older\n"
+	.string "than the LEAGUE.$"
+
+Route210_Text_LibertyIntro:
+	.string "I've watched a hundred challengers\n"
+	.string "climb these stairs!$"
+
+Route210_Text_LibertyDefeat:
+	.string "A hundred and one.$"
+
+Route210_Text_LibertyPostBattle:
+	.string "The ones who win all look like\n"
+	.string "you. Tired, and still walking.$"
+
+Route210_Text_HonorIntro:
+	.string "Last road, last test! My dragons\n"
+	.string "decide who passes!$"
+
+Route210_Text_HonorDefeat:
+	.string "Pass, champion-to-be.$"
+
+Route210_Text_HonorPostBattle:
+	.string "The light of the LEAGUE is just\n"
+	.string "around the bend.$"
 
 Route210_Text_Local:
 	.string "SUMMIT ISLE. My knees and I came\n"

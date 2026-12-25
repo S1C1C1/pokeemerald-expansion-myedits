@@ -19,23 +19,22 @@ CORVIN = ("CORVIN", "Gloam Admin", "Gloam Admin M", "Male", "Magma")
 SELWYN = ("SELWYN", "Gloam Leader", "Gloam Leader", "Male", "Magma")
 STRONG = dict(iv=12)
 TRAINERS = [
-    ("GLOAM_GRUNT_1",) + GRUNT_M + ([("Zubat", 19), ("Poochyena", 20), ("Shuppet", 20)], False, {}),
-    ("GLOAM_GRUNT_2",) + GRUNT_F + ([("Shuppet", 29), ("Golbat", 29), ("Misdreavus", 29)], False, {}),
-    ("VESPER_1",) + VESPER + ([("Golbat", 29), ("Misdreavus", 29), ("Mightyena", 31)], True, STRONG),
-    ("GLOAM_GRUNT_3",) + GRUNT_M + ([("Grimer", 33), ("Duskull", 33), ("Zubat", 33)], False, {}),
-    ("GLOAM_GRUNT_4",) + GRUNT_F + ([("Murkrow", 33), ("Houndour", 33), ("Poochyena", 33)], False, {}),
-    ("CORVIN",) + CORVIN + ([("Grimer", 30), ("Sableye", 30), ("Houndoom", 32)], True, STRONG),
-    ("GLOAM_GRUNT_5",) + GRUNT_F + ([("Golbat", 38), ("Mightyena", 38), ("Sableye", 38)], False, {}),
-    ("GLOAM_GRUNT_6",) + GRUNT_M + ([("Haunter", 39), ("Murkrow", 39), ("Duskull", 39)], False, {}),
-    ("VESPER_2",) + VESPER + ([("Crobat", 35), ("Liepard", 35), ("Mismagius", 37)], True, STRONG),
-    ("SELWYN",) + SELWYN + ([("Crobat", 35), ("Murkrow", 35), ("Dusclops", 36), ("Absol", 36), ("Chandelure", 37)], True, STRONG),
+    ("GLOAM_GRUNT_1",) + GRUNT_M + ([("Zubat", 21), ("Poochyena", 22), ("Shuppet", 22)], False, {}),
+    ("GLOAM_GRUNT_2",) + GRUNT_F + ([("Shuppet", 33), ("Golbat", 33), ("Misdreavus", 33)], False, {}),
+    ("VESPER_1",) + VESPER + ([("Golbat", 32), ("Misdreavus", 32), ("Mightyena", 34)], True, STRONG),
+    ("GLOAM_GRUNT_3",) + GRUNT_M + ([("Grimer", 37), ("Duskull", 37), ("Zubat", 37)], False, {}),
+    ("GLOAM_GRUNT_4",) + GRUNT_F + ([("Murkrow", 37), ("Houndour", 37), ("Poochyena", 37)], False, {}),
+    ("CORVIN",) + CORVIN + ([("Grimer", 34), ("Sableye", 34), ("Houndoom", 36)], True, STRONG),
+    ("GLOAM_GRUNT_5",) + GRUNT_F + ([("Golbat", 44), ("Mightyena", 44), ("Sableye", 44)], False, {}),
+    ("GLOAM_GRUNT_6",) + GRUNT_M + ([("Haunter", 44), ("Murkrow", 44), ("Duskull", 44)], False, {}),
+    ("VESPER_2",) + VESPER + ([("Crobat", 40), ("Liepard", 40), ("Mismagius", 42)], True, STRONG),
+    ("SELWYN",) + SELWYN + ([("Crobat", 40), ("Murkrow", 40), ("Dusclops", 41), ("Absol", 41), ("Chandelure", 42)], True, STRONG),
 ]
-LUMBRAL_LEVEL = 42
+LUMBRAL_LEVEL = 46
 LEADER_GFX, M_GFX, F_GFX = "OBJ_EVENT_GFX_GLOAM_LEADER", "OBJ_EVENT_GFX_GLOAM_MEMBER_M", "OBJ_EVENT_GFX_GLOAM_MEMBER_F"
 CORVIN_GFX, VESPER_GFX = "OBJ_EVENT_GFX_GLOAM_ADMIN_M", "OBJ_EVENT_GFX_GLOAM_ADMIN_F"
 
-# Places on generated routes: stamp name, corner
-BUILDINGS = {208: ("small_house", 10, 27), 210: ("cave_mound", 18, 19)}
+BUILDINGS = {208: "stone_house", 210: "cave_mound"}       # where: "gloam_at" in places.py
 
 
 def trainers():
@@ -44,7 +43,7 @@ def trainers():
 
 def stamp(n, m):
     if n in BUILDINGS:
-        m.spots["gloam"] = m.stamp(*BUILDINGS[n])
+        m.spots["gloam"] = m.stamp(BUILDINGS[n], *m.spots["gloam_at"])
 
 
 def once(s, name, trainer):

@@ -13,6 +13,8 @@
 
 // Kanto trainer flags mirror FireRed's trainer flag block (FireRed TRAINER_FLAGS_START = 0x500)
 #define KANTO_TRAINER_FLAGS_START KANTO_FLAG(0x500)
+// FireRed never uses its flags 0x300-0x38F; trainers beyond its own block are kept there (SPARE_TRAINER_FLAGS).
+#define KANTO_SPARE_FLAGS_START   KANTO_FLAG(0x300)
 
 #define FLAG_HIDE_BULBASAUR_BALL                                     KANTO_FLAG(0x028)
 #define FLAG_HIDE_SQUIRTLE_BALL                                      KANTO_FLAG(0x029)

@@ -16,27 +16,6 @@ DriftwoodCity_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 
-DriftwoodCity_PokemonCenter_1F_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart DriftwoodCity_PokemonCenter_1F_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-	.align 2
-DriftwoodCity_PokemonCenter_1F_Pokemart:
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_NET_BALL
-	.2byte ITEM_HYPER_POTION
-	.2byte ITEM_FULL_HEAL
-	.2byte ITEM_REVIVE
-	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_REPEL
-	pokemartlistend
-
 DriftwoodCity_PokemonCenter_1F_EventScript_Visitor::
 	msgbox DriftwoodCity_PokemonCenter_1F_Text_Visitor, MSGBOX_NPC
 	end

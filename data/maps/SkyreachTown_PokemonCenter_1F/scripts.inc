@@ -16,27 +16,6 @@ SkyreachTown_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 
-SkyreachTown_PokemonCenter_1F_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart SkyreachTown_PokemonCenter_1F_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-	.align 2
-SkyreachTown_PokemonCenter_1F_Pokemart:
-	.2byte ITEM_ULTRA_BALL
-	.2byte ITEM_MAX_POTION
-	.2byte ITEM_FULL_RESTORE
-	.2byte ITEM_FULL_HEAL
-	.2byte ITEM_REVIVE
-	.2byte ITEM_MAX_REPEL
-	.2byte ITEM_X_SPEED
-	pokemartlistend
-
 SkyreachTown_PokemonCenter_1F_EventScript_Visitor::
 	msgbox SkyreachTown_PokemonCenter_1F_Text_Visitor, MSGBOX_NPC
 	end

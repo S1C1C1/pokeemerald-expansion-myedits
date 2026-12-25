@@ -12,6 +12,26 @@ Route205_EventScript_Finn::
 	msgbox Route205_Text_FinnPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route205_EventScript_Sandy::
+	trainerbattle_single TRAINER_LUMARA_SANDY, Route205_Text_SandyIntro, Route205_Text_SandyDefeat
+	msgbox Route205_Text_SandyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Palmer::
+	trainerbattle_single TRAINER_LUMARA_PALMER, Route205_Text_PalmerIntro, Route205_Text_PalmerDefeat
+	msgbox Route205_Text_PalmerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Shelly::
+	trainerbattle_single TRAINER_LUMARA_SHELLY, Route205_Text_ShellyIntro, Route205_Text_ShellyDefeat
+	msgbox Route205_Text_ShellyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Rowan::
+	trainerbattle_single TRAINER_LUMARA_ROWAN, Route205_Text_RowanIntro, Route205_Text_RowanDefeat
+	msgbox Route205_Text_RowanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route205_EventScript_Local::
 	msgbox Route205_Text_Local, MSGBOX_NPC
 	end
@@ -22,6 +42,10 @@ Route205_EventScript_ItemHyperPotion::
 
 Route205_EventScript_ItemNetBall::
 	finditem ITEM_NET_BALL
+	end
+
+Route205_EventScript_ItemPearl::
+	finditem ITEM_PEARL
 	end
 
 Route205_EventScript_RouteSign::
@@ -67,6 +91,50 @@ Route205_Text_FinnDefeat:
 Route205_Text_FinnPostBattle:
 	.string "WISHIWASHI look small until they\n"
 	.string "call their friends.$"
+
+Route205_Text_SandyIntro:
+	.string "You walked on my sand POKéMON!\n"
+	.string "Battle!$"
+
+Route205_Text_SandyDefeat:
+	.string "You flattened it twice!$"
+
+Route205_Text_SandyPostBattle:
+	.string "It was a STARYU. Now it's a\n"
+	.string "pancake.$"
+
+Route205_Text_PalmerIntro:
+	.string "See these palms? EXEGGCUTE thinks\n"
+	.string "they're its big brothers!$"
+
+Route205_Text_PalmerDefeat:
+	.string "Shaken out of the tree!$"
+
+Route205_Text_PalmerPostBattle:
+	.string "Don't nap under the palms. Trust\n"
+	.string "me.$"
+
+Route205_Text_ShellyIntro:
+	.string "The lagoon is warm, and I'm just\n"
+	.string "warming up!$"
+
+Route205_Text_ShellyDefeat:
+	.string "Cold water!$"
+
+Route205_Text_ShellyPostBattle:
+	.string "There's a sandbank in the lagoon.\n"
+	.string "You'd need SURF to reach it.$"
+
+Route205_Text_RowanIntro:
+	.string "Quiet beach, calm sea… and a\n"
+	.string "trainer! Finally, a bite!$"
+
+Route205_Text_RowanDefeat:
+	.string "The one that got away.$"
+
+Route205_Text_RowanPostBattle:
+	.string "DRIFTWOOD CITY's market sells good\n"
+	.string "bait. And good BALLS.$"
 
 Route205_Text_Local:
 	.string "I'm building the biggest sand\n"

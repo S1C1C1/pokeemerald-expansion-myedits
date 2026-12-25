@@ -30,13 +30,13 @@ LumaraLeague_Lobby_EventScript_Clerk::
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart LumaraLeague_Lobby_Pokemart
+	pokemart LumaraLeague_Lobby_ClerkGoods
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
 	.align 2
-LumaraLeague_Lobby_Pokemart:
+LumaraLeague_Lobby_ClerkGoods:
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_MAX_POTION
 	.2byte ITEM_FULL_RESTORE

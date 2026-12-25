@@ -11,6 +11,10 @@ StonehavenTown_EventScript_Local2::
 	msgbox StonehavenTown_Text_Local2, MSGBOX_NPC
 	end
 
+StonehavenTown_EventScript_Local3::
+	msgbox StonehavenTown_Text_Local3, MSGBOX_NPC
+	end
+
 StonehavenTown_EventScript_Ansel::
 	lock
 	faceplayer
@@ -58,6 +62,11 @@ StonehavenTown_Text_Local2:
 	.string "all eight LUMARA badges.\p"
 	.string "My cousin still talks about her\n"
 	.string "old team.$"
+
+StonehavenTown_Text_Local3:
+	.string "The GYM is on the top step, of\n"
+	.string "course. LEADER GARROW likes to\l"
+	.string "look down on people. Kindly.$"
 
 StonehavenTown_Text_AnselBefore:
 	.string "I'm ANSEL. I threw a letter into\n"

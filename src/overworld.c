@@ -80,6 +80,7 @@
 #include "constants/abilities.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/heal_locations.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
@@ -910,6 +911,11 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
 
+#if MERGED_REGIONS
+    // Lumara's islands share the general tiles but not their colors
+    LoadPrimaryTilesetPalette(gMapHeader.mapLayout, TRUE);
+    ApplyWeatherColorMapToPals(0, GetNumPalsInPrimary(gMapHeader.mapLayout));
+#endif
     ApplyWeatherColorMapToPals(GetNumPalsInPrimary(gMapHeader.mapLayout), NUM_PALS_TOTAL - GetNumPalsInPrimary(gMapHeader.mapLayout)); // palettes [6,12]
 
     InitSecondaryTilesetAnimation();
@@ -2120,9 +2126,12 @@ static void FieldCB_FadeTryShowMapPopup(void)
 }
 
 #if MERGED_REGIONS
+#define LUMARA_MAPS_VERSION 1
+
 static void StartHoennJourney(void);
 static void StartLumaraJourney(void);
 static void UpgradePokedexForLumara(void);
+static void UpdateLumaraMaps(void);
 #endif
 
 void CB2_ContinueSavedGame(void)
@@ -2160,6 +2169,9 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     InitMatchCallCounters();
+#if MERGED_REGIONS
+    UpdateLumaraMaps();
+#endif
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();
@@ -4089,7 +4101,31 @@ static void StartLumaraJourney(void)
     FlagClear(FLAG_LUMARA_TRIP_PENDING);
     FlagSet(FLAG_LUMARA_STARTED);
     VarSet(VAR_LUMARA_STATE, 0);
+    VarSet(VAR_LUMARA_MAPS, LUMARA_MAPS_VERSION);
     MoveAllPokemonToKantoVault();
+}
+
+// A save remembers where the player stands and rests, and those places move when Lumara's maps are redrawn.
+// Brings an older save to its last Pokemon Center in Lumara. Raise LUMARA_MAPS_VERSION after such a change.
+static void UpdateLumaraMaps(void)
+{
+    struct WarpData *rest = &gSaveBlock1Ptr->lastHealLocation;
+    u32 healLocation = HEAL_LOCATION_SEABRIGHT_TOWN;
+
+    if (!FlagGet(FLAG_LUMARA_STARTED) || VarGet(VAR_LUMARA_MAPS) == LUMARA_MAPS_VERSION)
+        return;
+
+    VarSet(VAR_LUMARA_MAPS, LUMARA_MAPS_VERSION);
+    if (rest->mapGroup == MAP_GROUP(MAP_SEABRIGHT_TOWN))
+    {
+        healLocation = GetHealLocationIndexByMap(rest->mapGroup, rest->mapNum);
+        SetLastHealLocationWarp(healLocation);
+    }
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEABRIGHT_TOWN))
+    {
+        SetContinueGameWarpToHealLocation(healLocation);
+        SetContinueGameWarpStatus();
+    }
 }
 
 // Lumbral and most of Lumara's other Pokemon only have a National Dex number, so the National Dex

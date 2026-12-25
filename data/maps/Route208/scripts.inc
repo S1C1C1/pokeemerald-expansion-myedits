@@ -12,6 +12,26 @@ Route208_EventScript_Irisa::
 	msgbox Route208_Text_IrisaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route208_EventScript_Primrose::
+	trainerbattle_single TRAINER_LUMARA_PRIMROSE, Route208_Text_PrimroseIntro, Route208_Text_PrimroseDefeat
+	msgbox Route208_Text_PrimrosePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Florian::
+	trainerbattle_single TRAINER_LUMARA_FLORIAN, Route208_Text_FlorianIntro, Route208_Text_FlorianDefeat
+	msgbox Route208_Text_FlorianPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Bloom::
+	trainerbattle_single TRAINER_LUMARA_BLOOM, Route208_Text_BloomIntro, Route208_Text_BloomDefeat
+	msgbox Route208_Text_BloomPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Clipper::
+	trainerbattle_single TRAINER_LUMARA_CLIPPER, Route208_Text_ClipperIntro, Route208_Text_ClipperDefeat
+	msgbox Route208_Text_ClipperPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route208_EventScript_Local::
 	msgbox Route208_Text_Local, MSGBOX_NPC
 	end
@@ -22,6 +42,10 @@ Route208_EventScript_ItemMaxPotion::
 
 Route208_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
+	end
+
+Route208_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
 	end
 
 Route208_EventScript_RouteSign::
@@ -49,6 +73,51 @@ Route208_Text_IrisaDefeat:
 Route208_Text_IrisaPostBattle:
 	.string "MUNNA eats bad dreams. I sleep\n"
 	.string "very well.$"
+
+Route208_Text_PrimroseIntro:
+	.string "I planted every flower on this\n"
+	.string "road! Admire them, or battle me!$"
+
+Route208_Text_PrimroseDefeat:
+	.string "At least you didn't step on any.$"
+
+Route208_Text_PrimrosePostBattle:
+	.string "The hedges make you walk past\n"
+	.string "every single bed. I'm quite proud\l"
+	.string "of that.$"
+
+Route208_Text_FlorianIntro:
+	.string "Father bought me this garden.\n"
+	.string "Kindly get out of it!$"
+
+Route208_Text_FlorianDefeat:
+	.string "Father will hear of this!$"
+
+Route208_Text_FlorianPostBattle:
+	.string "Father says the garden is for\n"
+	.string "everyone. How awful.$"
+
+Route208_Text_BloomIntro:
+	.string "The blossoms never fall here.\n"
+	.string "Neither do I!$"
+
+Route208_Text_BloomDefeat:
+	.string "Down I go…$"
+
+Route208_Text_BloomPostBattle:
+	.string "Pink trees, pink POKéMON. I live\n"
+	.string "my dream.$"
+
+Route208_Text_ClipperIntro:
+	.string "I trim these hedges with a ruler.\n"
+	.string "Do you battle as neatly?$"
+
+Route208_Text_ClipperDefeat:
+	.string "Neatly done.$"
+
+Route208_Text_ClipperPostBattle:
+	.string "LUMEN CITY's shops are worth the\n"
+	.string "walk. Try the ones outdoors.$"
 
 Route208_Text_Local:
 	.string "CLEFAIRY come out on this route at\n"

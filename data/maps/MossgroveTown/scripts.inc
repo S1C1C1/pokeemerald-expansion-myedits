@@ -11,6 +11,10 @@ MossgroveTown_EventScript_Local2::
 	msgbox MossgroveTown_Text_Local2, MSGBOX_NPC
 	end
 
+MossgroveTown_EventScript_Local3::
+	msgbox MossgroveTown_Text_Local3, MSGBOX_NPC
+	end
+
 MossgroveTown_EventScript_SkittyGirl::
 	lock
 	faceplayer
@@ -76,6 +80,11 @@ MossgroveTown_Text_Local1:
 MossgroveTown_Text_Local2:
 	.string "LEADER FEN climbs trees faster\n"
 	.string "than any AIPOM I ever knew.$"
+
+MossgroveTown_Text_Local3:
+	.string "There's a whole clearing in the\n"
+	.string "woods with nobody in it! I'm\l"
+	.string "nobody, so I went.$"
 
 MossgroveTown_Text_SkittyGirlAsk:
 	.string "My SKITTY followed a leaf out of\n"

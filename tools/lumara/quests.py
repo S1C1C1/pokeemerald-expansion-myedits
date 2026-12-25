@@ -18,12 +18,10 @@ FLAGS = ["FLAG_DUSKMOOR_LAMP_LIT", "FLAG_RECEIVED_LAMP_GIFT",
 RETIRED = dict(iv=24)
 TRAINERS = [    # Team Gloam is gone, so they no longer carry its class
     ("VESPER_3", "VESPER", "Cooltrainer", "Gloam Admin F", "Female", "Magma",
-     [("Crobat", 40), ("Liepard", 40), ("Mightyena", 41), ("Mismagius", 43)], True, RETIRED),
+     [("Crobat", 44), ("Liepard", 44), ("Mightyena", 45), ("Mismagius", 47)], True, RETIRED),
     ("CORVIN_2", "CORVIN", "Cooltrainer", "Gloam Admin M", "Male", "Magma",
-     [("Muk", 37), ("Sableye", 37), ("Houndoom", 39), ("Malamar", 40)], True, RETIRED),
+     [("Muk", 42), ("Sableye", 42), ("Houndoom", 44), ("Malamar", 45)], True, RETIRED),
 ]
-LIGHTHOUSE = (23, 35)       # Route 207: the tile its door stands on
-PHANTUMP = [(2, 22), (26, 12), (9, 31)]
 DOWN, LEFT, RIGHT, LOOK = "MOVEMENT_TYPE_FACE_DOWN", "MOVEMENT_TYPE_FACE_LEFT", "MOVEMENT_TYPE_FACE_RIGHT", "MOVEMENT_TYPE_LOOK_AROUND"
 
 
@@ -33,7 +31,7 @@ def trainers():
 
 def stamp(n, m):
     if n == 207:
-        x, y = LIGHTHOUSE
+        x, y = m.spots["lighthouse"]     # the tile its door stands on
         m.stamp("lighthouse_base", x - 1, y - 1)
 
 
@@ -52,7 +50,7 @@ def show_if(s, name, tag, flag, temp):
     return ["setflag " + temp, "call_if_set %s, %s_EventScript_Show%s" % (flag, name, tag)]
 
 
-def route(n, name, s, objects, transition):
+def route(n, name, s, sp, objects, transition):
     from build_maps import obj
     E = name + "_EventScript_"
     if n == 203:
@@ -66,7 +64,7 @@ def route(n, name, s, objects, transition):
                "applymovement LOCALID_ROUTE203_SKITTY, Common_Movement_ExclamationMark", "waitmovement 0", "delay 20", box(b), "closemessage",
                "fadescreen FADE_TO_BLACK", "setflag FLAG_SKITTY_FOUND", "removeobject LOCALID_ROUTE203_SKITTY", "playse SE_EXIT", "delay 20",
                "fadescreen FADE_FROM_BLACK", "release", "end")
-        objects.append(obj("OBJ_EVENT_GFX_SPECIES(SKITTY)", 4, 9, E + "Skitty", LOOK, local_id="LOCALID_ROUTE203_SKITTY", flag="FLAG_TEMP_5"))
+        objects.append(obj("OBJ_EVENT_GFX_SPECIES(SKITTY)", *sp["skitty"], E + "Skitty", LOOK, local_id="LOCALID_ROUTE203_SKITTY", flag="FLAG_TEMP_5"))
     if n == 205:
         a = s.say("Bottle", ["A glass bottle has washed ashore. There's a letter inside!",
                              "“To the girl in DRIFTWOOD who collects bottles.”",
@@ -74,20 +72,20 @@ def route(n, name, s, objects, transition):
         got = s.say("GotBottle", ["{PLAYER} picked up the bottle with the letter."])
         s.code("EventScript_Bottle", "lock", box(a), "closemessage", "setflag FLAG_FOUND_LETTER_BOTTLE", "removeobject VAR_LAST_TALKED",
                "playfanfare MUS_OBTAIN_ITEM", "message " + got, "waitmessage", "waitfanfare", "closemessage", "release", "end")
-        objects.append(obj("OBJ_EVENT_GFX_LETTER_BOTTLE", 3, 38, E + "Bottle", DOWN, flag="FLAG_FOUND_LETTER_BOTTLE"))
+        objects.append(obj("OBJ_EVENT_GFX_LETTER_BOTTLE", *sp["bottle"], E + "Bottle", DOWN, flag="FLAG_FOUND_LETTER_BOTTLE"))
     if n == 207:
-        phantump(name, s, objects)
-        lighthouse(name, s, objects, transition)
+        phantump(name, s, sp["phantump"], objects)
+        lighthouse(name, s, sp["lighthouse"], objects, transition)
 
 
-def phantump(name, s, objects):
+def phantump(name, s, places, objects):
     from build_maps import obj
     E = name + "_EventScript_"
     lost = s.say("PhantumpLost", ["PHANTUMP is sniffling. It looks lost."])
     more = s.say("PhantumpHome", ["You point PHANTUMP toward the lanterns of DUSKMOOR TOWN.", "It wiped its eyes and floated away!"])
     last = s.say("PhantumpAll", ["That was the last one. All three are on their way home!"])
     s.code("EventScript_PhantumpLost", box(lost), "release", "end")
-    for i, (x, y) in enumerate(PHANTUMP, 1):
+    for i, (x, y) in enumerate(places, 1):
         s.code("EventScript_Phantump%d" % i, "lock", "faceplayer", "playmoncry SPECIES_PHANTUMP, CRY_MODE_NORMAL", "waitmoncry",
                "goto_if_unset FLAG_PHANTUMP_ASKED, %sPhantumpLost" % E, box(more), "closemessage", "setflag FLAG_PHANTUMP_HOME_%d" % i,
                "playse SE_M_MOONLIGHT", "removeobject VAR_LAST_TALKED", "goto %sPhantumpCount" % E)
@@ -97,11 +95,11 @@ def phantump(name, s, objects):
     s.code("EventScript_PhantumpMore", "release", "end")
 
 
-def lighthouse(name, s, objects, transition):
+def lighthouse(name, s, place, objects, transition):
     from build_maps import obj
     from gloam import CORVIN_GFX, LEADER_GFX, VESPER_GFX
     E = name + "_EventScript_"
-    x, y = LIGHTHOUSE
+    x, y = place
     transition += show_if(s, name, "Keepers", "FLAG_LUMARA_CHAMPION", "FLAG_TEMP_5") + ["clearflag FLAG_TEMP_6"]
     transition += show_if(s, name, "LitLamp", "FLAG_DUSKMOOR_LAMP_LIT", "FLAG_TEMP_7") + ["call_if_set FLAG_DUSKMOOR_LAMP_LIT, %sHideDarkLamp" % E]
     s.code("EventScript_HideDarkLamp", "setflag FLAG_TEMP_6", "return")
@@ -176,7 +174,7 @@ def pet(s, name, species, lines):
     return "%s_EventScript_%s" % (name, label)
 
 
-def town(n, name, s, objects):
+def town(n, name, s, sp, objects):
     """Adds the people with a story to a town. Returns transition lines."""
     from build_maps import obj
     E = name + "_EventScript_"
@@ -187,8 +185,8 @@ def town(n, name, s, objects):
                      ["SKITTY likes quiet grass, far away from the beach. She must be somewhere on ROUTE 203."],
                      ["She came running home all by herself! Well, no. You found her, didn't you?", "This was her bell. She's too fast for it now."],
                      "SOOTHE_BELL", ["We only chase leaves inside the town now."])
-        objects += [obj("OBJ_EVENT_GFX_GIRL_1", 16, 13, girl, DOWN),
-                    obj("OBJ_EVENT_GFX_SPECIES(SKITTY)", 17, 13, pet(s, name, "SKITTY", ["SKITTY pounced on your shoelaces!"]), LOOK, flag="FLAG_TEMP_5")]
+        objects += [obj("OBJ_EVENT_GFX_GIRL_1", *sp["quest"][0], girl, DOWN),
+                    obj("OBJ_EVENT_GFX_SPECIES(SKITTY)", *sp["quest"][1], pet(s, name, "SKITTY", ["SKITTY pounced on your shoelaces!"]), LOOK, flag="FLAG_TEMP_5")]
         return show_if(s, name, "Skitty", "FLAG_SKITTY_FOUND", "FLAG_TEMP_5")
     if n == 5:
         a = s.say("AnselBefore", ["I'm ANSEL. I threw a letter into the sea once. I was ten years old.", "Sixty years ago! I suppose the fish read it."])
@@ -199,7 +197,7 @@ def town(n, name, s, objects):
         s.code("EventScript_Ansel", "lock", "faceplayer", "goto_if_set FLAG_LETTER_READ, %sAnselReply" % E, box(a), "release", "end")
         s.code("EventScript_AnselReply", box(b), box(c), *thanks("SHELL_BELL", "FLAG_RECEIVED_LETTER_THANKS"), "closemessage", "fadescreen FADE_TO_BLACK",
                "removeobject LOCALID_STONEHAVEN_ANSEL", "playse SE_EXIT", "delay 20", "fadescreen FADE_FROM_BLACK", "release", "end")
-        objects.append(obj("OBJ_EVENT_GFX_OLD_MAN", 18, 15, E + "Ansel", DOWN, local_id="LOCALID_STONEHAVEN_ANSEL", flag="FLAG_RECEIVED_LETTER_THANKS"))
+        objects.append(obj("OBJ_EVENT_GFX_OLD_MAN", *sp["quest"][0], E + "Ansel", DOWN, local_id="LOCALID_STONEHAVEN_ANSEL", flag="FLAG_RECEIVED_LETTER_THANKS"))
     if n == 6:
         who = asker(s, name, "GhostSitter", "FLAG_PHANTUMP_ASKED", ["FLAG_PHANTUMP_HOME_%d" % i for i in (1, 2, 3)], "FLAG_RECEIVED_PHANTUMP_THANKS",
                     ["Every evening I count the little PHANTUMP that sleep in our trees. Tonight, three are missing!",
@@ -208,8 +206,8 @@ def town(n, name, s, objects):
                     ["The lost PHANTUMP are still out on ROUTE 207. Look away from the road. They hide when they're scared."],
                     ["Three little lights in the trees. All home!", "They left this on my doorstep. I believe it's meant for you."],
                     "LEFTOVERS", ["Listen… They're humming. They only do that when they're happy."])
-        objects += [obj("OBJ_EVENT_GFX_EXPERT_F", 9, 13, who, DOWN),
-                    obj("OBJ_EVENT_GFX_SPECIES(PHANTUMP)", 10, 13, pet(s, name, "PHANTUMP", ["PHANTUMP hums a little tune."]), LOOK, flag="FLAG_TEMP_5")]
+        objects += [obj("OBJ_EVENT_GFX_EXPERT_F", *sp["quest"][0], who, DOWN),
+                    obj("OBJ_EVENT_GFX_SPECIES(PHANTUMP)", *sp["quest"][1], pet(s, name, "PHANTUMP", ["PHANTUMP hums a little tune."]), LOOK, flag="FLAG_TEMP_5")]
         s.code("EventScript_ShowPhantump", *["goto_if_unset FLAG_PHANTUMP_HOME_%d, %sNoPhantump" % (i, E) for i in (1, 2, 3)], "clearflag FLAG_TEMP_5", "return")
         s.code("EventScript_NoPhantump", "return")
         return ["setflag FLAG_TEMP_5", "call %sShowPhantump" % E]
@@ -228,7 +226,7 @@ def town(n, name, s, objects):
         t = s.say("Tadbulb", ["TADBULB's belly rumbled. Its light flickered and went out."])
         s.code("EventScript_Tadbulb", "lock", "faceplayer", "playmoncry SPECIES_TADBULB, CRY_MODE_NORMAL",
                "goto_if_set FLAG_RECEIVED_TADBULB_THANKS, %sTadbulbShines" % E, box(t), "waitmoncry", "release", "end")
-        objects += [obj("OBJ_EVENT_GFX_MAN_3", 20, 19, who, DOWN), obj("OBJ_EVENT_GFX_SPECIES(TADBULB)", 21, 19, E + "Tadbulb", DOWN)]
+        objects += [obj("OBJ_EVENT_GFX_MAN_3", *sp["quest"][0], who, DOWN), obj("OBJ_EVENT_GFX_SPECIES(TADBULB)", *sp["quest"][1], E + "Tadbulb", DOWN)]
     return []
 
 

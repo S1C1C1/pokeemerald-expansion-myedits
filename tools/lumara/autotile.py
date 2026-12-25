@@ -129,8 +129,8 @@ def load_model():
 
 
 # Metatiles the classifier files under a terrain class but that look wrong when used as
-# terrain (e.g. 0x148 is a fence post that sits among trees in a few maps).
-BANNED = {0x148}
+# terrain (e.g. 0x148 is a fence post that sits among trees in a few maps, 0x004 is flowers).
+BANNED = {0x148, 0x004}
 
 
 class AutoTiler:

@@ -36,7 +36,7 @@ STAMPS = {
     "red_house": ("LAYOUT_PETALBURG_CITY", 9, 16, 4, 4, [(1, 3)]),
     "small_house": ("LAYOUT_OLDALE_TOWN", 4, 4, 4, 4, [(1, 3)]),
     "pokemon_center": ("LAYOUT_PETALBURG_CITY", 19, 13, 4, 4, [(1, 3)]),
-    "mart": ("LAYOUT_OLDALE_TOWN", 13, 3, 4, 4, [(1, 3)]),
+    "mart": ("LAYOUT_SLATEPORT_CITY", 12, 23, 4, 4, [(1, 3)]),
     "gym": ("LAYOUT_PETALBURG_CITY", 12, 4, 6, 5, [(3, 4)]),
     "lavaridge_house": ("LAYOUT_LAVARIDGE_TOWN", 11, 12, 4, 4, [(1, 3)]),
     "dewford_house": ("LAYOUT_DEWFORD_TOWN", 16, 11, 4, 4, [(1, 3)]),
@@ -44,6 +44,22 @@ STAMPS = {
     "verdanturf_house": ("LAYOUT_VERDANTURF_TOWN", 16, 12, 4, 4, [(1, 3)]),
     "mauville_house": ("LAYOUT_MAUVILLE_CITY", 31, 11, 5, 4, [(1, 3)]),
     "mossdeep_house": ("LAYOUT_MOSSDEEP_CITY", 17, 13, 4, 4, [(1, 3)]),
+    "stone_house": ("LAYOUT_RUSTBORO_CITY", 28, 24, 5, 5, [(2, 4)]),
+    "tan_house": ("LAYOUT_RUSTBORO_CITY", 7, 34, 5, 5, [(2, 4)]),
+    "tan_shop": ("LAYOUT_RUSTBORO_CITY", 24, 30, 7, 5, [(3, 4)]),
+    "tower": ("LAYOUT_RUSTBORO_CITY", 3, 43, 7, 9, [(2, 8)]),
+    "fountain": ("LAYOUT_RUSTBORO_CITY", 27, 38, 3, 3, []),
+    "lamp": ("LAYOUT_RUSTBORO_CITY", 19, 15, 1, 2, []),
+    "rustboro_center": ("LAYOUT_RUSTBORO_CITY", 15, 35, 4, 4, [(1, 3)]),
+    "rustboro_mart": ("LAYOUT_RUSTBORO_CITY", 15, 42, 4, 4, [(1, 3)]),
+    "rustboro_gym": ("LAYOUT_RUSTBORO_CITY", 24, 15, 6, 5, [(3, 4)]),
+    "dewford_center": ("LAYOUT_DEWFORD_TOWN", 1, 7, 4, 4, [(1, 3)]),
+    "dewford_gym": ("LAYOUT_DEWFORD_TOWN", 5, 13, 6, 5, [(3, 4)]),
+    "pier": ("LAYOUT_DEWFORD_TOWN", 12, 9, 1, 2, []),
+    "hot_spring": ("LAYOUT_LAVARIDGE_TOWN", 2, 2, 6, 5, []),
+    "slateport_house": ("LAYOUT_SLATEPORT_CITY", 4, 16, 4, 4, [(1, 3)]),
+    "harbor": ("LAYOUT_SLATEPORT_CITY", 24, 32, 8, 7, [(2, 6)]),
+    "market_stall": ("LAYOUT_SLATEPORT_CITY", 3, 41, 4, 3, []),
     "league": ("LAYOUT_EVER_GRANDE_CITY", 13, 0, 11, 6, [(5, 5)]),
     "sign": ("LAYOUT_OLDALE_TOWN", 11, 9, 1, 1, []),
     "flowers": ("LAYOUT_LITTLEROOT_TOWN", 1, 9, 1, 1, []),
@@ -177,27 +193,29 @@ def route_202():
 
 
 def coralport_city():
-    m = OutdoorMap("CoralportCity", 32, 30)
-    m.fill(0, 0, 32, 2, TREE).fill(0, 0, 2, 8, TREE).fill(30, 0, 2, 18, TREE)
-    m.fill(0, 8, 28, 2, SAND)                   # main street from Route 202
+    from terrain import PALE, PAVE, PORT, land_class
+    m = land_class()("CoralportCity", 50, 30, pave=PORT)
+    m.fill(0, 0, 50, 2, TREE).fill(0, 0, 2, 8, TREE).fill(48, 0, 2, 20, TREE)
+    m.fill(0, 8, 26, 2, SAND)                   # main street from Route 202
     m.fill(0, 12, 4, 2, SAND).fill(0, 14, 4, 16, WATER)   # matches the shore of Route 202
     m.fill(10, 9, 2, 9, SAND)                   # down to the beach
     m.fill(5, 16, 13, 2, SAND)
-    m.fill(4, 18, 26, 2, SAND)                  # beach
-    m.fill(4, 20, 28, 10, WATER)
-    m.fill(24, 12, 8, 8, WATER).fill(22, 12, 2, 6, SAND)
+    m.fill(4, 18, 22, 2, SAND)                  # beach
+    m.fill(22, 9, 2, 10, SAND)
+    m.fill(4, 20, 46, 10, WATER)
     m.fill(7, 6, 1, 2, SAND).fill(13, 6, 1, 2, SAND).fill(21, 6, 2, 2, SAND)
-    pc = m.stamp("pokemon_center", 6, 3)
-    mart = m.stamp("mart", 12, 3)
-    gym = m.stamp("gym", 18, 2)
-    house1 = m.stamp("red_house", 5, 12)
-    house2 = m.stamp("small_house", 13, 12)
+    m.fill(26, 8, 22, 12, PAVE)                 # the market square and the port
+    m.door_ids = {k: m.stamp(*where) for k, where in dict(
+        pc=("pokemon_center", 6, 3), mart=("mart", 12, 3), gym=("gym", 18, 2), house1=("red_house", 5, 12), house2=("slateport_house", 13, 12),
+        house3=("harbor", 39, 10), house4=("slateport_house", 28, 4), house5=("slateport_house", 35, 4)).items()}
     m.stamp("sign", 25, 7)
     m.stamp("sign", 3, 10)
-    for fx, fy in ((3, 3), (4, 3), (3, 4), (16, 13), (17, 13), (20, 13)):
-        m.stamp("flowers", fx, fy)
+    for x, y, who in ((27, 10, "vendor"), (33, 10, "vendor2"), (27, 15, "npc1"), (33, 15, "npc2")):
+        m.stamp("market_stall", x, y)
+        m.spots[who] = (x + 1, y + 1)
+    m.spots.update(npc3=(32, 14), npc4=(42, 8))
+    m.flowers((3, 3, 2, 2), (16, 13, 1, 1), (18, 12, 3, 2), (25, 4, 2, 3), (33, 4, 1, 3), (40, 4, 7, 3))
     seas.landing("CORALPORT_CITY", m)
-    m.door_ids = {"pc": pc, "mart": mart, "gym": gym, "house1": house1, "house2": house2}
     return m
 
 
@@ -341,15 +359,15 @@ def build(preview_dir=None):
     tiler = AutoTiler()
     water = tiler.block_word(tiler.fill[(WATER, None)].most_common(1)[0][0])
     tree = tiler.block_word(tiler.fill[(TREE, (0, 0))].most_common(1)[0][0])
-    renderer = LayoutRenderer(PRIMARY, SECONDARY)
     built = {}
     for m in (seabright_town(), route_201(), route_202(), coralport_city()):
         blocks = m.blocks(tiler)
         built[m.name] = m
+        secondary = "gTileset_Slateport" if m.name == "CoralportCity" else SECONDARY
         border = [water] * 4 if m.name in ("SeabrightTown", "CoralportCity") else [tree] * 4
-        write_layout(lumara_maps.LAYOUTS[m.name], m.name, m.width, m.height, blocks, border)
+        write_layout(lumara_maps.LAYOUTS[m.name], m.name, m.width, m.height, blocks, border, secondary=secondary)
         if preview_dir:
-            renderer.render(blocks, m.width, m.height).save(os.path.join(preview_dir, m.name + ".png"))
+            LayoutRenderer(PRIMARY, secondary).render(blocks, m.width, m.height).save(os.path.join(preview_dir, m.name + ".png"))
 
     src, gym = coralport_gym_blocks()
     border = [gym[0]] * 4
