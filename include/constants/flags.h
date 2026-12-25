@@ -714,7 +714,7 @@
 #define FLAG_RECEIVED_LUMBRAL_GIFT    0x293 // Lumara Isles
 #define FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY    0x294 // Lumara Isles
 #define FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE    0x295 // Lumara Isles
-#define FLAG_CAUGHT_LUMARA_NECROZMA    0x296 // Lumara Isles
+#define FLAG_LUMARA_RESERVED_0x296    0x296 // Lumara Isles
 #define FLAG_CAUGHT_LUMBRAL    0x297 // Lumara Isles
 #define FLAG_UNUSED_0x298  0x298 // Unused Flag
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag

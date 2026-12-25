@@ -4,13 +4,13 @@
   Route 207   admin Vesper on the road to Duskmoor
   Route 208   the hideout under the old lamp store; Orin is held there, so Lumen Gym stays shut until it is cleared
   Summit Isle the shrine: Vesper, the leader Selwyn and Lumbral. The League stays shut until Lumbral is calm
-              After the League the relit shrine also draws Necrozma there, as an extra battle
 
 Scenes are remembered through the trainers' own defeat flags. In every map VAR_TEMP_2 arms the scene's
 triggers and FLAG_TEMP_2 hides Team Gloam once it is over.
 """
 FLAGS = ["FLAG_LUMBRAL_CALMED", "FLAG_RECEIVED_LUMBRAL_GIFT", "FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY",
-         "FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE", "FLAG_CAUGHT_LUMARA_NECROZMA", "FLAG_CAUGHT_LUMBRAL"]
+         "FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE", "FLAG_LUMARA_RESERVED_0x296",  # set in some older saves; keeps the next id in place
+         "FLAG_CAUGHT_LUMBRAL"]
 
 GRUNT_M = ("GRUNT", "Team Gloam", "Gloam Grunt M", "Male", "Magma")
 GRUNT_F = ("GRUNT", "Team Gloam", "Gloam Grunt F", "Female", "Magma")
@@ -31,7 +31,6 @@ TRAINERS = [
     ("SELWYN",) + SELWYN + ([("Crobat", 50), ("Honchkrow", 50), ("Dusclops", 51), ("Absol", 51), ("Chandelure", 52)], True, STRONG),
 ]
 LUMBRAL_LEVEL = 50
-NECROZMA_LEVEL = 60
 LEADER_GFX, M_GFX, F_GFX = "OBJ_EVENT_GFX_GLOAM_LEADER", "OBJ_EVENT_GFX_GLOAM_MEMBER_M", "OBJ_EVENT_GFX_GLOAM_MEMBER_F"
 CORVIN_GFX, VESPER_GFX = "OBJ_EVENT_GFX_GLOAM_ADMIN_M", "OBJ_EVENT_GFX_GLOAM_ADMIN_F"
 
@@ -237,8 +236,7 @@ def maps(Script, fix_elevation):
     s.code("EventScript_SelwynBeaten", "setvar VAR_TEMP_2, 0", "setobjectxyperm LOCALID_CHAMBER_SELWYN, 8, 10",
            "setobjectmovementtype LOCALID_CHAMBER_SELWYN, " + R, "return")
     s.code("EventScript_Calmed", "setvar VAR_TEMP_2, 0", "setflag FLAG_TEMP_2", "return")
-    s.on("ON_TRANSITION", "OnTransition", "setvar VAR_TEMP_2, 1", "setflag FLAG_TEMP_4", "setflag FLAG_TEMP_5",
-         "call_if_set FLAG_LUMARA_CHAMPION, %sShowNecrozma" % E, "call_if_set FLAG_CAUGHT_LUMBRAL, %sLeftGift" % E,
+    s.on("ON_TRANSITION", "OnTransition", "setvar VAR_TEMP_2, 1", "setflag FLAG_TEMP_4", "call_if_set FLAG_CAUGHT_LUMBRAL, %sLeftGift" % E,
          "checktrainerflag TRAINER_LUMARA_SELWYN", "call_if TRUE, %sSelwynBeaten" % E,
          "call_if_set FLAG_LUMBRAL_CALMED, %sCalmed" % E, "end")
     a = s.say("SelwynIntro", ["SELWYN: Forty years I lit the lamp at DUSKMOOR. Forty years, every night.",
@@ -305,29 +303,13 @@ def maps(Script, fix_elevation):
     s.code("EventScript_LetRest", "msgbox %s, MSGBOX_DEFAULT" % n7, "releaseall", "end")
     s.code("EventScript_CaughtLater", "setflag FLAG_CAUGHT_LUMBRAL", "removeobject LOCALID_CHAMBER_LUMBRAL",
            "msgbox %s, MSGBOX_DEFAULT" % n9, "releaseall", "end")
-    # after the League: Necrozma, drawn by the light
-    s.code("EventScript_ShowNecrozma", "goto_if_set FLAG_CAUGHT_LUMARA_NECROZMA, %sNoNecrozma" % E, "clearflag FLAG_TEMP_5", "return")
-    s.code("EventScript_NoNecrozma", "return")
-    m1 = s.say("NecrozmaWatches", ["A creature of black crystal stands in the glow of the shrine.",
-                                   "It must have followed the light down from the sky.", "Battle NECROZMA?"])
-    m2 = s.say("NecrozmaStays", ["NECROZMA went back to watching the light."])
-    m3 = s.say("NecrozmaCaught", ["The crystal shadow is gone from the shrine. NECROZMA is with you now."])
-    s.code("EventScript_Necrozma", "lockall", "playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER", "waitmoncry",
-           "msgbox %s, MSGBOX_YESNO" % m1, "goto_if_eq VAR_RESULT, NO, %sNecrozmaStays" % E, "closemessage",
-           "setwildbattle SPECIES_NECROZMA, %d" % NECROZMA_LEVEL, "special BattleSetup_StartLegendaryBattle", "waitstate",
-           "specialvar VAR_RESULT, GetBattleOutcome", "goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, %sNecrozmaCaught" % E,
-           "goto %sNecrozmaStays" % E)
-    s.code("EventScript_NecrozmaStays", "msgbox %s, MSGBOX_DEFAULT" % m2, "releaseall", "end")
-    s.code("EventScript_NecrozmaCaught", "setflag FLAG_CAUGHT_LUMARA_NECROZMA", "removeobject LOCALID_CHAMBER_NECROZMA",
-           "msgbox %s, MSGBOX_DEFAULT" % m3, "releaseall", "end")
     s.write()
     out.append((name, map_json(
         "MAP_LUMARA_SHRINE_CHAMBER", name, layout, "MAPSEC_ROUTE_210", "MUS_SEALED_CHAMBER", "MAP_TYPE_UNDERGROUND",
         objects=fix_elevation(layout, [
             obj("OBJ_EVENT_GFX_SPECIES(LUMBRAL)", 10, 8, E + "Lumbral", D, local_id="LOCALID_CHAMBER_LUMBRAL", flag="FLAG_CAUGHT_LUMBRAL"),
             obj("OBJ_EVENT_GFX_ITEM_BALL", 10, 8, E + "PickUpGift", local_id="LOCALID_CHAMBER_GIFT", flag="FLAG_TEMP_4"),
-            obj(LEADER_GFX, 10, 10, E + "SelwynWaits", D, local_id="LOCALID_CHAMBER_SELWYN", flag="FLAG_TEMP_2"),
-            obj("OBJ_EVENT_GFX_SPECIES(NECROZMA)", 12, 9, E + "Necrozma", L, local_id="LOCALID_CHAMBER_NECROZMA", flag="FLAG_TEMP_5")]),
+            obj(LEADER_GFX, 10, 10, E + "SelwynWaits", D, local_id="LOCALID_CHAMBER_SELWYN", flag="FLAG_TEMP_2")]),
         warps=[warp(10, 19, "MAP_LUMARA_SHRINE", 1)],
         coords=[trigger(x, 12, "VAR_TEMP_2", 1, E + "Selwyn") for x in range(6, 15)], **kw)))
     return out

@@ -17,8 +17,6 @@ LumaraShrine_Chamber_EventScript_Calmed::
 LumaraShrine_Chamber_OnTransition:
 	setvar VAR_TEMP_2, 1
 	setflag FLAG_TEMP_4
-	setflag FLAG_TEMP_5
-	call_if_set FLAG_LUMARA_CHAMPION, LumaraShrine_Chamber_EventScript_ShowNecrozma
 	call_if_set FLAG_CAUGHT_LUMBRAL, LumaraShrine_Chamber_EventScript_LeftGift
 	checktrainerflag TRAINER_LUMARA_SELWYN
 	call_if TRUE, LumaraShrine_Chamber_EventScript_SelwynBeaten
@@ -170,40 +168,6 @@ LumaraShrine_Chamber_EventScript_CaughtLater::
 	releaseall
 	end
 
-LumaraShrine_Chamber_EventScript_ShowNecrozma::
-	goto_if_set FLAG_CAUGHT_LUMARA_NECROZMA, LumaraShrine_Chamber_EventScript_NoNecrozma
-	clearflag FLAG_TEMP_5
-	return
-
-LumaraShrine_Chamber_EventScript_NoNecrozma::
-	return
-
-LumaraShrine_Chamber_EventScript_Necrozma::
-	lockall
-	playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER
-	waitmoncry
-	msgbox LumaraShrine_Chamber_Text_NecrozmaWatches, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, LumaraShrine_Chamber_EventScript_NecrozmaStays
-	closemessage
-	setwildbattle SPECIES_NECROZMA, 60
-	special BattleSetup_StartLegendaryBattle
-	waitstate
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, LumaraShrine_Chamber_EventScript_NecrozmaCaught
-	goto LumaraShrine_Chamber_EventScript_NecrozmaStays
-
-LumaraShrine_Chamber_EventScript_NecrozmaStays::
-	msgbox LumaraShrine_Chamber_Text_NecrozmaStays, MSGBOX_DEFAULT
-	releaseall
-	end
-
-LumaraShrine_Chamber_EventScript_NecrozmaCaught::
-	setflag FLAG_CAUGHT_LUMARA_NECROZMA
-	removeobject LOCALID_CHAMBER_NECROZMA
-	msgbox LumaraShrine_Chamber_Text_NecrozmaCaught, MSGBOX_DEFAULT
-	releaseall
-	end
-
 LumaraShrine_Chamber_Text_SelwynIntro:
 	.string "SELWYN: Forty years I lit the lamp\n"
 	.string "at DUSKMOOR. Forty years, every\l"
@@ -297,19 +261,3 @@ LumaraShrine_Chamber_Text_RestsAgain:
 LumaraShrine_Chamber_Text_GiftLater:
 	.string "Your BAG is full! LUMBRAL keeps it\n"
 	.string "safe for you.$"
-
-LumaraShrine_Chamber_Text_NecrozmaWatches:
-	.string "A creature of black crystal stands\n"
-	.string "in the glow of the shrine.\p"
-	.string "It must have followed the light\n"
-	.string "down from the sky.\p"
-	.string "Battle NECROZMA?$"
-
-LumaraShrine_Chamber_Text_NecrozmaStays:
-	.string "NECROZMA went back to watching the\n"
-	.string "light.$"
-
-LumaraShrine_Chamber_Text_NecrozmaCaught:
-	.string "The crystal shadow is gone from\n"
-	.string "the shrine. NECROZMA is with you\l"
-	.string "now.$"
