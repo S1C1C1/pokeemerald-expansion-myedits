@@ -69,9 +69,15 @@ def classify(r, metatile_id, collision):
     return c
 
 
+LUMARA_LAYOUTS = {"SeabrightTown", "CoralportCity", "MossgroveTown", "EmberfallTown", "DriftwoodCity", "StonehavenTown",
+                  "DuskmoorTown", "LumenCity", "SkyreachTown"} | {"Route%d" % n for n in range(201, 211)}
+
+
 def _general_layouts():
     layouts = json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"]
     for l in layouts:
+        if l["name"].split("_")[0] in LUMARA_LAYOUTS:
+            continue               # never learn from our own output
         if l.get("primary_tileset") == "gTileset_General" and l.get("secondary_tileset", "0") in TILESET_DIRS:
             yield l
 

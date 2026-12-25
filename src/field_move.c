@@ -43,7 +43,7 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
     if (IN_KANTO())
         return FlagGet(GetRegionBadgeFlag(sKantoFieldMoveBadge[fieldMove]));
 #endif
-    return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
+    return FlagGet(GetRegionBadgeFlag(gFieldMoveInfo[fieldMove].arg));
 }
 
 const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =

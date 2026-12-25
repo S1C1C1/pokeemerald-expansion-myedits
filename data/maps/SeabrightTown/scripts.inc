@@ -69,6 +69,7 @@ SeabrightTown_Movement_PushBack:
 	step_end
 
 SeabrightTown_EventScript_Sailor::
+	goto_if_set FLAG_LUMARA_BADGE01_GET, Lumara_EventScript_Ferry
 	msgbox SeabrightTown_Text_Sailor, MSGBOX_NPC
 	end
 

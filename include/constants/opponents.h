@@ -885,7 +885,9 @@
 #error "KANTO_TRAINER_OFFSET must equal MAX_TRAINERS_COUNT_EMERALD"
 #endif
 // Hoenn trainers are 0..863, Kanto trainers are 864..(864 + TRAINERS_COUNT_FRLG - 1)
-#define TRAINERS_COUNT                      (MAX_TRAINERS_COUNT_EMERALD + TRAINERS_COUNT_FRLG)
+// followed by the later Lumara trainers, which use the free end of Kanto's trainer block.
+#include "constants/opponents_lumara.h"
+#define TRAINERS_COUNT                      (MAX_TRAINERS_COUNT_EMERALD + TRAINERS_COUNT_FRLG + TRAINERS_COUNT_LUMARA)
 #define MAX_TRAINERS_COUNT                  (MAX_TRAINERS_COUNT_EMERALD + MAX_TRAINERS_COUNT_FRLG)
 #else
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD

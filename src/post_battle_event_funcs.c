@@ -47,6 +47,10 @@ int GameClear(void)
         FlagSet(FLAG_LUMARA_TRIP_PENDING);
         SetContinueGameWarp(MAP_GROUP(MAP_SEABRIGHT_TOWN), MAP_NUM(MAP_SEABRIGHT_TOWN), WARP_ID_NONE, 12, 16);
     }
+    else if (IN_LUMARA())
+    {
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_SEABRIGHT_TOWN);
+    }
     else
 #endif
     if (gSaveBlock2Ptr->playerGender == MALE)

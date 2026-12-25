@@ -236,6 +236,7 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #if IS_FRLG
 #include "data/trainers_frlg.h"
 #elif MERGED_REGIONS
+#include "data/trainers_lumara.h"
 // Kanto trainers first, then Hoenn's, so Hoenn's TRAINER_NONE entry is the one kept.
 #include "data/trainers_frlg.h"
 #include "data/trainers.h"

@@ -34,9 +34,16 @@ STAMPS = {
     "lab": ("LAYOUT_LITTLEROOT_TOWN", 3, 12, 7, 5, [(4, 4)]),
     "red_house": ("LAYOUT_PETALBURG_CITY", 9, 16, 4, 4, [(1, 3)]),
     "small_house": ("LAYOUT_OLDALE_TOWN", 4, 4, 4, 4, [(1, 3)]),
-    "pokemon_center": ("LAYOUT_OLDALE_TOWN", 5, 13, 4, 4, [(1, 3)]),
+    "pokemon_center": ("LAYOUT_PETALBURG_CITY", 19, 13, 4, 4, [(1, 3)]),
     "mart": ("LAYOUT_OLDALE_TOWN", 13, 3, 4, 4, [(1, 3)]),
     "gym": ("LAYOUT_PETALBURG_CITY", 12, 4, 6, 5, [(3, 4)]),
+    "lavaridge_house": ("LAYOUT_LAVARIDGE_TOWN", 11, 12, 4, 4, [(1, 3)]),
+    "dewford_house": ("LAYOUT_DEWFORD_TOWN", 16, 11, 4, 4, [(1, 3)]),
+    "rustboro_house": ("LAYOUT_RUSTBORO_CITY", 31, 15, 5, 5, [(2, 4)]),
+    "verdanturf_house": ("LAYOUT_VERDANTURF_TOWN", 16, 12, 4, 4, [(1, 3)]),
+    "mauville_house": ("LAYOUT_MAUVILLE_CITY", 31, 11, 5, 4, [(1, 3)]),
+    "mossdeep_house": ("LAYOUT_MOSSDEEP_CITY", 17, 13, 4, 4, [(1, 3)]),
+    "league": ("LAYOUT_EVER_GRANDE_CITY", 13, 0, 11, 6, [(5, 5)]),
     "sign": ("LAYOUT_OLDALE_TOWN", 11, 9, 1, 1, []),
     "flowers": ("LAYOUT_LITTLEROOT_TOWN", 1, 9, 1, 1, []),
 }
@@ -338,8 +345,12 @@ def build(preview_dir=None):
     for name, data in lumara_maps.maps(built):
         write_map(name, data)
 
+    import lumara_gen
+    lumara_gen.generate(tiler, preview_dir)
+
 
 if __name__ == "__main__":
+    sys.modules["build_maps"] = sys.modules["__main__"]
     preview = None
     if "--preview" in sys.argv:
         preview = sys.argv[sys.argv.index("--preview") + 1]

@@ -367,6 +367,72 @@
       "y": 7,
       "respawn_map": "MAP_CORALPORT_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_CORALPORT_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_MOSSGROVE_TOWN",
+      "map": "MAP_MOSSGROVE_TOWN",
+      "x": 6,
+      "y": 8,
+      "respawn_map": "MAP_MOSSGROVE_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_MOSSGROVE_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_EMBERFALL_TOWN",
+      "map": "MAP_EMBERFALL_TOWN",
+      "x": 22,
+      "y": 8,
+      "respawn_map": "MAP_EMBERFALL_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_EMBERFALL_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_DRIFTWOOD_CITY",
+      "map": "MAP_DRIFTWOOD_CITY",
+      "x": 6,
+      "y": 8,
+      "respawn_map": "MAP_DRIFTWOOD_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_DRIFTWOOD_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_STONEHAVEN_TOWN",
+      "map": "MAP_STONEHAVEN_TOWN",
+      "x": 22,
+      "y": 8,
+      "respawn_map": "MAP_STONEHAVEN_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_STONEHAVEN_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_DUSKMOOR_TOWN",
+      "map": "MAP_DUSKMOOR_TOWN",
+      "x": 6,
+      "y": 8,
+      "respawn_map": "MAP_DUSKMOOR_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_DUSKMOOR_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_LUMEN_CITY",
+      "map": "MAP_LUMEN_CITY",
+      "x": 22,
+      "y": 8,
+      "respawn_map": "MAP_LUMEN_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_LUMEN_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SKYREACH_TOWN",
+      "map": "MAP_SKYREACH_TOWN",
+      "x": 6,
+      "y": 8,
+      "respawn_map": "MAP_SKYREACH_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SKYREACH_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_LUMARA_LEAGUE",
+      "map": "MAP_ROUTE210",
+      "x": 14,
+      "y": 8,
+      "respawn_map": "MAP_LUMARA_LEAGUE_LOBBY",
+      "respawn_npc": "LOCALID_LUMARA_LEAGUE_NURSE",
+      "respawn_x": 3,
+      "respawn_y": 4
     }
   ]
 }

@@ -9378,6 +9378,193 @@
       "border_filepath": "data/layouts/CoralportCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/CoralportCity_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE203",
+      "name": "Route203_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route203/border.bin",
+      "blockdata_filepath": "data/layouts/Route203/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MOSSGROVE_TOWN",
+      "name": "MossgroveTown_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/MossgroveTown/border.bin",
+      "blockdata_filepath": "data/layouts/MossgroveTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE204",
+      "name": "Route204_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route204/border.bin",
+      "blockdata_filepath": "data/layouts/Route204/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERFALL_TOWN",
+      "name": "EmberfallTown_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/EmberfallTown/border.bin",
+      "blockdata_filepath": "data/layouts/EmberfallTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE205",
+      "name": "Route205_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route205/border.bin",
+      "blockdata_filepath": "data/layouts/Route205/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRIFTWOOD_CITY",
+      "name": "DriftwoodCity_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/DriftwoodCity/border.bin",
+      "blockdata_filepath": "data/layouts/DriftwoodCity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE206",
+      "name": "Route206_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route206/border.bin",
+      "blockdata_filepath": "data/layouts/Route206/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STONEHAVEN_TOWN",
+      "name": "StonehavenTown_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/StonehavenTown/border.bin",
+      "blockdata_filepath": "data/layouts/StonehavenTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE207",
+      "name": "Route207_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route207/border.bin",
+      "blockdata_filepath": "data/layouts/Route207/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DUSKMOOR_TOWN",
+      "name": "DuskmoorTown_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/DuskmoorTown/border.bin",
+      "blockdata_filepath": "data/layouts/DuskmoorTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE208",
+      "name": "Route208_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route208/border.bin",
+      "blockdata_filepath": "data/layouts/Route208/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LUMEN_CITY",
+      "name": "LumenCity_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/LumenCity/border.bin",
+      "blockdata_filepath": "data/layouts/LumenCity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE209",
+      "name": "Route209_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Route209/border.bin",
+      "blockdata_filepath": "data/layouts/Route209/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYREACH_TOWN",
+      "name": "SkyreachTown_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/SkyreachTown/border.bin",
+      "blockdata_filepath": "data/layouts/SkyreachTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE210",
+      "name": "Route210_Layout",
+      "width": 30,
+      "height": 54,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_EverGrande",
+      "border_filepath": "data/layouts/Route210/border.bin",
+      "blockdata_filepath": "data/layouts/Route210/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERFALL_TOWN_GYM",
+      "name": "EmberfallTown_Gym_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_LavaridgeGym",
+      "border_filepath": "data/layouts/EmberfallTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/EmberfallTown_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYREACH_TOWN_GYM",
+      "name": "SkyreachTown_Gym_Layout",
+      "width": 9,
+      "height": 21,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PetalburgGym",
+      "border_filepath": "data/layouts/SkyreachTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/SkyreachTown_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

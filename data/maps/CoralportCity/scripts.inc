@@ -7,6 +7,7 @@ CoralportCity_OnTransition:
 	end
 
 CoralportCity_EventScript_Sailor::
+	goto_if_set FLAG_LUMARA_BADGE01_GET, Lumara_EventScript_Ferry
 	msgbox CoralportCity_Text_Sailor, MSGBOX_NPC
 	end
 
@@ -33,8 +34,8 @@ CoralportCity_EventScript_GymSign::
 CoralportCity_Text_Sailor:
 	.string "Boats from all over Lumara dock\n"
 	.string "in CORALPORT. Busiest port around!\p"
-	.string "Some day they'll start sailing to\n"
-	.string "the outer islands again…$"
+	.string "Earn a badge at the GYM here, and\n"
+	.string "I'll sail you to the outer islands!$"
 
 CoralportCity_Text_Beauty:
 	.string "When the sun sets, the coral under\n"

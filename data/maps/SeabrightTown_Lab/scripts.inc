@@ -193,6 +193,7 @@ SeabrightTown_Lab_EventScript_Maren::
 	lock
 	faceplayer
 	goto_if_eq VAR_LUMARA_STATE, 2, SeabrightTown_Lab_EventScript_MarenChoose
+	goto_if_set FLAG_LUMARA_CHAMPION, SeabrightTown_Lab_EventScript_MarenChampion
 	goto_if_set FLAG_LUMARA_BADGE01_GET, SeabrightTown_Lab_EventScript_MarenBadge
 	msgbox SeabrightTown_Lab_Text_MarenSendOff, MSGBOX_DEFAULT
 	release
@@ -200,6 +201,11 @@ SeabrightTown_Lab_EventScript_Maren::
 
 SeabrightTown_Lab_EventScript_MarenChoose::
 	msgbox SeabrightTown_Lab_Text_ChooseFirst, MSGBOX_DEFAULT
+	release
+	end
+
+SeabrightTown_Lab_EventScript_MarenChampion::
+	msgbox SeabrightTown_Lab_Text_MarenChampion, MSGBOX_DEFAULT
 	release
 	end
 
@@ -314,3 +320,11 @@ SeabrightTown_Lab_Text_Aide:
 SeabrightTown_Lab_Text_Bookshelf:
 	.string "It's crammed with sea charts and\n"
 	.string "notes about island POKéMON.$"
+
+SeabrightTown_Lab_Text_MarenChampion:
+	.string "MAREN: CHAMPION of LUMARA!\n"
+	.string "I knew it from the first day.\p"
+	.string "Three regions, {PLAYER}, and your\n"
+	.string "partners were there for all of it.\p"
+	.string "Your old friends are free to leave\n"
+	.string "the PC vault, too. Go say hello!$"
