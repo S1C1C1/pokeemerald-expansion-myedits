@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -135,7 +136,8 @@ static void ClearFrontierRecord(void)
 
 static void WarpToTruck(void)
 {
-    if (IS_FRLG)
+    // The merged Kanto + Hoenn game starts in Kanto, like FireRed.
+    if (IS_FRLG || MERGED_REGIONS)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
         SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
@@ -213,11 +215,23 @@ void NewGameInitData(void)
     UpdateDailySeed();
     WarpToTruck();
     if (IS_FRLG)
+    {
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
-    else
+    }
+    else if (MERGED_REGIONS)
+    {
+        RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
         RunScriptImmediately(EventScript_ResetAllMapFlags);
+    }
+    else
+    {
+        RunScriptImmediately(EventScript_ResetAllMapFlags);
+    }
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
+#elif MERGED_REGIONS
+    // The Emerald intro doesn't ask for the Kanto rival's name.
+    StringCopy(gSaveBlock1Ptr->rivalName, gText_DefaultRivalNameKanto);
 #endif
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();

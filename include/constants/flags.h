@@ -1341,7 +1341,7 @@
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500
-#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
+#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT_EMERALD - 1) // 0x85F
 
 // System Flags
 
@@ -1639,7 +1639,11 @@
 #define DAILY_FLAGS_END                             (FLAG_UNUSED_0x95F + (7 - FLAG_UNUSED_0x95F % 8))
 #define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
 
+#if MERGED_REGIONS
+#define FLAGS_COUNT (DAILY_FLAGS_END + 1 + 0x900) // + Kanto flags (see constants/flags_kanto.h)
+#else
 #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
+#endif
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
@@ -1662,6 +1666,9 @@
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 
 // FRLG flags
+#if MERGED_REGIONS
+#include "constants/flags_kanto.h"
+#else
 
 #define FLAG_HIDE_BULBASAUR_BALL                           0
 #define FLAG_HIDE_SQUIRTLE_BALL                            0
@@ -2434,6 +2441,16 @@
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       0
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        0
 
+#endif // MERGED_REGIONS
+#endif
+
+// Flag that records whether a trainer has been defeated.
+#if MERGED_REGIONS
+#define GET_TRAINER_FLAG(trainerId) ((trainerId) < MAX_TRAINERS_COUNT_EMERALD \
+                                     ? (TRAINER_FLAGS_START + (trainerId)) \
+                                     : (KANTO_TRAINER_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD))
+#else
+#define GET_TRAINER_FLAG(trainerId) (TRAINER_FLAGS_START + (trainerId))
 #endif
 
 #if TESTING

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regions.h"
 #include "string_util.h"
 #include "text.h"
 #include "strings.h"
@@ -470,6 +471,10 @@ static const u8 *ExpandPlaceholder_RivalName(void)
 #if IS_FRLG
     if (gSaveBlock1Ptr->rivalName[0] != EOS)
         return gSaveBlock1Ptr->rivalName;
+#elif MERGED_REGIONS
+    // In Kanto the rival is the Kanto rival; in Hoenn it's May/Brendan.
+    if (GetCurrentRegion() == REGION_KANTO)
+        return gSaveBlock1Ptr->rivalName[0] != EOS ? gSaveBlock1Ptr->rivalName : gText_DefaultRivalNameKanto;
 #endif
 
     if (gSaveBlock2Ptr->playerGender == MALE)
@@ -515,7 +520,7 @@ static const u8 *ExpandPlaceholder_Groudon(void)
 
 static const u8 *ExpandPlaceholder_Region(void)
 {
-    if (IS_FRLG)
+    if (IS_FRLG || (MERGED_REGIONS && GetCurrentRegion() == REGION_KANTO))
         return gText_Kanto;
     else
         return gText_Hoenn;

@@ -1066,7 +1066,7 @@ static const struct InGameTrade sIngameTrades[] =
     },
     [INGAME_TRADE_NIDORAN] = 
     {
-#if defined(FIRERED)
+#if defined(FIRERED) || defined(EMERALD) // the merged Emerald build uses the FireRed versions of Kanto content
         .nickname = _("KARRY"),
         .species = SPECIES_KARRABLAST,
         .ivs = {22, 18, 25, 19, 15, 22},
@@ -1114,7 +1114,7 @@ static const struct InGameTrade sIngameTrades[] =
     },
     [INGAME_TRADE_NIDORINOA] = 
     {
-#if defined(FIRERED)
+#if defined(FIRERED) || defined(EMERALD) // the merged Emerald build uses the FireRed versions of Kanto content
         .nickname = _("SWIRLY"),
         .species = SPECIES_SWIRLIX,
         .ivs = {22, 25, 18, 19, 22, 15},

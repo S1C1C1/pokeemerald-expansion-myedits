@@ -227,11 +227,18 @@ const union AnimCmd *const gAnims_Trainer[] ={
     sAnim_GeneralFrame0,
 };
 
+#if MERGED_REGIONS
+#pragma GCC diagnostic ignored "-Woverride-init"
+#endif
 #if !TESTING
 const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 {
 #if IS_FRLG
 #include "data/trainers_frlg.h"
+#elif MERGED_REGIONS
+// Kanto trainers first, then Hoenn's, so Hoenn's TRAINER_NONE entry is the one kept.
+#include "data/trainers_frlg.h"
+#include "data/trainers.h"
 #else
 #include "data/trainers.h"
 #endif

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regions.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1304,7 +1305,7 @@ void Overworld_PlaySpecialMapMusic(void)
         else if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
             music = MUS_UNDERWATER;
         else if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-            music = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+            music = (IN_KANTO() ? MUS_RG_SURF : MUS_SURF);
     }
 
     music = GetNightMusicFromTrack(music);
@@ -1339,10 +1340,10 @@ static void TransitionMapMusic(void)
         u16 currentMusic = GetCurrentMapMusic();
         if (newMusic != MUS_ABNORMAL_WEATHER && newMusic != MUS_NONE)
         {
-            if (currentMusic == MUS_UNDERWATER || currentMusic == (IS_FRLG ? MUS_RG_SURF : MUS_SURF))
+            if (currentMusic == MUS_UNDERWATER || currentMusic == MUS_RG_SURF || currentMusic == MUS_SURF)
                 return;
             if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-                newMusic = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+                newMusic = (IN_KANTO() ? MUS_RG_SURF : MUS_SURF);
         }
         newMusic = GetNightMusicFromTrack(newMusic);
         if (newMusic != currentMusic)
@@ -1938,7 +1939,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (IS_FRLG || MERGED_REGIONS)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
@@ -4025,4 +4026,19 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
         SetMainCallback2(CB2_LoadMap);
         DestroyTask(taskId);
     }
+}
+
+#if MERGED_REGIONS
+bool32 IsPlayerInKanto(void)
+{
+    if (gMapHeader.mapLayout != NULL && gMapHeader.mapLayout->isFrlg)
+        return TRUE;
+    return GetCurrentRegion() == REGION_KANTO;
+}
+#endif
+
+// Script special: VAR_RESULT = TRUE if the player is on a Kanto map.
+void Special_IsPlayerInKanto(void)
+{
+    gSpecialVar_Result = IN_KANTO();
 }

@@ -276,7 +276,11 @@
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
+#if MERGED_REGIONS
+#define VARS_END                                         0x41FF // Kanto vars occupy 0x4100-0x41FF
+#else
 #define VARS_END                                         0x40FF
+#endif
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 
 #define SPECIAL_VARS_START            0x8000

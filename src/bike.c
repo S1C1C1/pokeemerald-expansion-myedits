@@ -1289,8 +1289,8 @@ void GetOnOffBike(u8 transitionFlags)
     {
         EndORASDowsing();
         SetPlayerAvatarTransitionFlags(transitionFlags);
-        Overworld_SetSavedMusic(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
-        Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
+        Overworld_SetSavedMusic(IN_KANTO() ? MUS_RG_CYCLING : MUS_CYCLING);
+        Overworld_ChangeMusicTo(IN_KANTO() ? MUS_RG_CYCLING : MUS_CYCLING);
     }
 }
 

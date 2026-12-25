@@ -2,6 +2,11 @@
 #include "event_data.h"
 #include "pokedex.h"
 
+#if MERGED_REGIONS
+STATIC_ASSERT(KANTO_FLAGS_START == DAILY_FLAGS_END + 1, KantoFlagsMustFollowHoennFlags);
+STATIC_ASSERT(KANTO_FLAGS_END < SPECIAL_FLAGS_START, KantoFlagsOverlapSpecialFlags);
+#endif
+
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
 #define TEMP_FLAGS_SIZE     (NUM_TEMP_FLAGS / 8)
 #define DAILY_FLAGS_SIZE    (NUM_DAILY_FLAGS / 8)

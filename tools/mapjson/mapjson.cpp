@@ -182,7 +182,7 @@ string generate_map_header_text(Json map_data, Json layouts_data) {
 
     if (version == "ruby")
         text << "\t.byte " << json_to_string(map_data, "show_map_name") << "\n";
-    else if (version == "emerald" || version == "firered")
+    else if (version == "emerald" || version == "firered" || version == "both")
     {
         text << "\tmap_header_flags "
              << "allow_cycling=" << json_to_string(map_data, "allow_cycling") << ", "
@@ -743,15 +743,16 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
         string region = json_to_string(map_data, "region", true);
 
         if (region.empty()) {
-            if (version == "emerald")
+            if (version == "emerald" || version == "both")
                 region = "REGION_HOENN";
             else if (version == "firered")
                 region = "REGION_KANTO";
         }
         string map_name = json_to_string(map_data, "name");
 
-        if ((version == "emerald" && region != "REGION_HOENN")
-         || (version == "firered" && region != "REGION_KANTO")) {
+        if (version != "both"
+         && ((version == "emerald" && region != "REGION_HOENN")
+          || (version == "firered" && region != "REGION_KANTO"))) {
             invalid_maps.push_back(map_name);
         }
     }
@@ -785,13 +786,14 @@ string generate_layout_headers_text(Json layouts_data) {
         string layout_version = json_to_string(layout, "layout_version", true);
 
         if (layout_version.empty()) {
-            if (version == "emerald")
+            if (version == "emerald" || version == "both")
                 layout_version = "emerald";
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald")
-         || (version == "firered" && layout_version != "frlg"))
+        if (version != "both"
+         && ((version == "emerald" && layout_version != "emerald")
+          || (version == "firered" && layout_version != "frlg")))
             continue;
         string layoutName = json_to_string(layout, "name");
         string border_label = layoutName + "_Border";
@@ -843,12 +845,12 @@ string generate_layouts_table_text(Json layouts_data) {
             continue;
         string layout_version = json_to_string(layout, "layout_version", true);
         if (layout_version.empty()) {
-            if (version == "emerald")
+            if (version == "emerald" || version == "both")
                 layout_version = "emerald";
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg")) {
+        if (version != "both" && ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg"))) {
             text << "\t.4byte NULL\n";
         } else {
             string layout_name = json_to_string(layout, "name", true);
@@ -942,7 +944,7 @@ int main(int argc, char *argv[]) {
 
     char *version_arg = argv[2];
     version = string(version_arg);
-    if (version != "emerald" && version != "ruby" && version != "firered")
+    if (version != "emerald" && version != "ruby" && version != "firered" && version != "both")
         FATAL_ERROR("ERROR: <game-version> must be 'emerald', 'firered', or 'ruby'.\n");
 
     char *mode_arg = argv[1];

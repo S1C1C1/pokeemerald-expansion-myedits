@@ -833,7 +833,9 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
-#else
+#endif // !IS_FRLG
+
+#if IS_FRLG || MERGED_REGIONS
 
 // FRLG tilesets
 const struct Tileset gTileset_BuildingFrlg =

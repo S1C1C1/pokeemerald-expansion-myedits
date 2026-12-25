@@ -908,7 +908,7 @@ static const struct MenuAction sMultichoiceList_SeagallopVermilion[] = {
 const u8 sText_NoThanks[] = _("NO THANKS");
 
 static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
-#if defined(FIRERED)
+#if defined(FIRERED) || defined(EMERALD) // the merged Emerald build uses the FireRed versions of Kanto content
     {COMPOUND_STRING("MUNNA{CLEAR_TO 85}{FONT_SMALL} 180 COINS")},
     {COMPOUND_STRING("CLEFFA{CLEAR_TO 85}{FONT_SMALL} 500 COINS")},
     {COMPOUND_STRING("APPLIN{CLEAR_TO 75}{FONT_SMALL} 2,800 COINS")},

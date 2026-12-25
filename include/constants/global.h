@@ -78,6 +78,10 @@ enum Language
 #endif
 #define GAME_LANGUAGE (LANGUAGE_ENGLISH)
 
+// When building Emerald, also include Kanto (FireRed) maps, scripts, tilesets
+// and trainers, so both regions are playable in one ROM.
+#define MERGED_REGIONS (!IS_FRLG)
+
 // party sizes
 #define PARTY_SIZE 6
 #define MULTI_PARTY_SIZE (PARTY_SIZE / 2)

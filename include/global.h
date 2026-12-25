@@ -1206,7 +1206,7 @@ struct SaveBlock1
     u32 towerChallengeId;
     struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
 #endif //FREE_TRAINER_TOWER
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     struct DaycareMon route5DayCareMon;
 #endif
@@ -1214,6 +1214,15 @@ struct SaveBlock1
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;
+
+// TRUE when the player is currently on a Kanto map. In the merged Kanto + Hoenn
+// build this is decided at runtime; otherwise it's just whether this is FRLG.
+#if MERGED_REGIONS
+bool32 IsPlayerInKanto(void);
+#define IN_KANTO() IsPlayerInKanto()
+#else
+#define IN_KANTO() (IS_FRLG)
+#endif
 
 struct MapPosition
 {

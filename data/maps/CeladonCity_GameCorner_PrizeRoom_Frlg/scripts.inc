@@ -38,7 +38,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_Abra::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	setvar VAR_TEMP_1, SPECIES_MUNNA
 	setvar VAR_TEMP_2, 180
 	#else
@@ -51,7 +51,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_Abra::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_Clefairy::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	setvar VAR_TEMP_1, SPECIES_CLEFFA
 	setvar VAR_TEMP_2, 500
 	#else
@@ -64,7 +64,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_Clefairy::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_DratiniPinsir::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	setvar VAR_TEMP_1, SPECIES_APPLIN
 	setvar VAR_TEMP_2, 2800
 	#else
@@ -77,7 +77,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_DratiniPinsir::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_ScytherDratini::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	setvar VAR_TEMP_1, SPECIES_SINISTEA
 	setvar VAR_TEMP_2, 5500
 	#else
@@ -90,7 +90,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ScytherDratini::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_Porygon::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	setvar VAR_TEMP_1, SPECIES_MELTAN
 	setvar VAR_TEMP_2, 9999
 	#else
@@ -119,7 +119,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_GiveAbra::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	givemon VAR_TEMP_1, 9
 	#else
 	#ifdef LEAFGREEN
@@ -130,7 +130,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_GiveAbra::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_GiveClefairy::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	givemon VAR_TEMP_1, 8
 	#else
 	#ifdef LEAFGREEN
@@ -141,7 +141,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_GiveClefairy::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_GiveDratini::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	givemon VAR_TEMP_1, 18
 	#else
 	#ifdef LEAFGREEN
@@ -157,7 +157,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_GiveScyther::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_GivePorygon::
-	#ifdef FIRERED
+	#if defined(FIRERED) || defined(EMERALD)
 	givemon VAR_TEMP_1, 26
 	#else
 	#ifdef LEAFGREEN

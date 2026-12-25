@@ -2696,4 +2696,26 @@
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 
 
+
+// Aliases so Kanto scripts (which use the FLAG_KANTO_ names for the merged build) also build as FireRed.
+#define FLAG_KANTO_BADGE01_GET                             FLAG_BADGE01_GET
+#define FLAG_KANTO_BADGE02_GET                             FLAG_BADGE02_GET
+#define FLAG_KANTO_BADGE03_GET                             FLAG_BADGE03_GET
+#define FLAG_KANTO_BADGE04_GET                             FLAG_BADGE04_GET
+#define FLAG_KANTO_BADGE05_GET                             FLAG_BADGE05_GET
+#define FLAG_KANTO_BADGE06_GET                             FLAG_BADGE06_GET
+#define FLAG_KANTO_BADGE07_GET                             FLAG_BADGE07_GET
+#define FLAG_KANTO_BADGE08_GET                             FLAG_BADGE08_GET
+#define FLAG_KANTO_DEOXYS_ROCK_COMPLETE                    FLAG_DEOXYS_ROCK_COMPLETE
+#define FLAG_KANTO_ENABLE_SHIP_BIRTH_ISLAND                FLAG_ENABLE_SHIP_BIRTH_ISLAND
+#define FLAG_KANTO_ENABLE_SHIP_NAVEL_ROCK                  FLAG_ENABLE_SHIP_NAVEL_ROCK
+#define FLAG_KANTO_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL  FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL
+#define FLAG_KANTO_HIDE_DEOXYS                             FLAG_HIDE_DEOXYS
+#define FLAG_KANTO_HIDE_HO_OH                              FLAG_HIDE_HO_OH
+#define FLAG_KANTO_HIDE_LUGIA                              FLAG_HIDE_LUGIA
+#define FLAG_KANTO_IS_CHAMPION                             FLAG_IS_CHAMPION
+#define FLAG_KANTO_SHOWN_AURORA_TICKET                     FLAG_SHOWN_AURORA_TICKET
+#define FLAG_KANTO_SHOWN_MYSTIC_TICKET                     FLAG_SHOWN_MYSTIC_TICKET
+#define FLAG_KANTO_SYS_GAME_CLEAR                          FLAG_SYS_GAME_CLEAR
+
 #endif // GUARD_CONSTANTS_FLAGS_H

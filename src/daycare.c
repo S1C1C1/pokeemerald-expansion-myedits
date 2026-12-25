@@ -1091,7 +1091,7 @@ static void _IncrementDaycareSteps(struct DayCare *daycare)
 
 void IncrementDaycareSteps(void)
 {
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SANITY_HAS_SPECIES))
         gSaveBlock1Ptr->route5DayCareMon.steps++;
 #endif
@@ -1513,7 +1513,7 @@ static u8 ModifyBreedingScoreForOvalCharm(u8 score)
 
 void PutMonInRoute5Daycare(void)
 {
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     u8 monIdx = GetCursorSelectionMonId();
     StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][monIdx], &gSaveBlock1Ptr->route5DayCareMon);
 #endif
@@ -1521,7 +1521,7 @@ void PutMonInRoute5Daycare(void)
 
 void GetCostToWithdrawRoute5DaycareMon(void)
 {
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     u16 cost = PrepareDaycareCostStringForSelectedMon(&gSaveBlock1Ptr->route5DayCareMon);
 #else
     u16 cost = 100;
@@ -1531,7 +1531,7 @@ void GetCostToWithdrawRoute5DaycareMon(void)
 
 bool8 IsThereMonInRoute5Daycare(void)
 {
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SPECIES) != SPECIES_NONE)
         return TRUE;
 #endif
@@ -1541,7 +1541,7 @@ bool8 IsThereMonInRoute5Daycare(void)
 
 u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 {
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->route5DayCareMon);
 #else
     return 0;
@@ -1550,7 +1550,7 @@ u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 
 u16 TakePokemonFromRoute5Daycare(void)
 {
-#if IS_FRLG
+#if IS_FRLG || MERGED_REGIONS
     return TakeSelectedPokemonFromDaycare(&gSaveBlock1Ptr->route5DayCareMon);
 #else
     return SPECIES_NONE;
