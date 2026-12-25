@@ -19,8 +19,30 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
     return TRUE;
 }
 
+#if MERGED_REGIONS
+#define KANTO_BADGE(n) ((n) - 1)
+// Which Kanto badge (FireRed/LeafGreen order) allows each field move outside battle while in Kanto.
+static const u8 sKantoFieldMoveBadge[FIELD_MOVES_COUNT] =
+{
+    [FIELD_MOVE_CUT]        = KANTO_BADGE(2), // Cascade Badge
+    [FIELD_MOVE_FLASH]      = KANTO_BADGE(1), // Boulder Badge
+    [FIELD_MOVE_ROCK_SMASH] = KANTO_BADGE(6), // Marsh Badge
+    [FIELD_MOVE_STRENGTH]   = KANTO_BADGE(4), // Rainbow Badge
+    [FIELD_MOVE_SURF]       = KANTO_BADGE(5), // Soul Badge
+    [FIELD_MOVE_FLY]        = KANTO_BADGE(3), // Thunder Badge
+    [FIELD_MOVE_DIVE]       = KANTO_BADGE(7), // Volcano Badge
+    [FIELD_MOVE_WATERFALL]  = KANTO_BADGE(7), // Volcano Badge
+};
+#undef KANTO_BADGE
+#endif
+
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
+#if MERGED_REGIONS
+    // Each region's HMs are unlocked by that region's own badges.
+    if (IN_KANTO())
+        return FlagGet(GetRegionBadgeFlag(sKantoFieldMoveBadge[fieldMove]));
+#endif
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
 }
 

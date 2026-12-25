@@ -259,3 +259,12 @@ bool8 FlagGet(u16 id)
 
     return TRUE;
 }
+
+u32 GetRegionBadgeFlag(u32 badgeIndex)
+{
+#if MERGED_REGIONS
+    if (IN_KANTO())
+        return FLAG_KANTO_BADGE01_GET + badgeIndex;
+#endif
+    return FLAG_BADGE01_GET + badgeIndex;
+}

@@ -1879,14 +1879,13 @@ static void ChooseBoxMenu_DestroySprites(void)
 
 static void ChooseBoxMenu_MoveRight(void)
 {
-    if (++sChooseBoxMenu->curBox >= TOTAL_BOXES_COUNT)
-        sChooseBoxMenu->curBox = 0;
+    sChooseBoxMenu->curBox = GetNextUnlockedBox(sChooseBoxMenu->curBox, 1);
     ChooseBoxMenu_PrintInfo();
 }
 
 static void ChooseBoxMenu_MoveLeft(void)
 {
-    sChooseBoxMenu->curBox = (sChooseBoxMenu->curBox == 0 ? TOTAL_BOXES_COUNT - 1 : sChooseBoxMenu->curBox - 1);
+    sChooseBoxMenu->curBox = GetNextUnlockedBox(sChooseBoxMenu->curBox, -1);
     ChooseBoxMenu_PrintInfo();
 }
 
@@ -2294,9 +2293,7 @@ static void Task_PokeStorageMain(u8 taskId)
             break;
         case INPUT_SCROLL_RIGHT:
             PlaySE(SE_SELECT);
-            sStorage->newCurrBoxId = StorageGetCurrentBox() + 1;
-            if (sStorage->newCurrBoxId >= TOTAL_BOXES_COUNT)
-                sStorage->newCurrBoxId = 0;
+            sStorage->newCurrBoxId = GetNextUnlockedBox(StorageGetCurrentBox(), 1);
             if (sStorage->boxOption != OPTION_MOVE_ITEMS)
             {
                 SetUpScrollToBox(sStorage->newCurrBoxId);
@@ -2310,9 +2307,7 @@ static void Task_PokeStorageMain(u8 taskId)
             break;
         case INPUT_SCROLL_LEFT:
             PlaySE(SE_SELECT);
-            sStorage->newCurrBoxId = StorageGetCurrentBox() - 1;
-            if (sStorage->newCurrBoxId < 0)
-                sStorage->newCurrBoxId = TOTAL_BOXES_COUNT - 1;
+            sStorage->newCurrBoxId = GetNextUnlockedBox(StorageGetCurrentBox(), -1);
             if (sStorage->boxOption != OPTION_MOVE_ITEMS)
             {
                 SetUpScrollToBox(sStorage->newCurrBoxId);
@@ -9526,7 +9521,90 @@ static void SpriteCB_ItemIcon_HideParty(struct Sprite *sprite)
 // Functions here are general utility functions.
 u8 StorageGetCurrentBox(void)
 {
+    // Never open the PC on a sealed Kanto vault box.
+    if (IsStorageBoxLocked(gPokemonStoragePtr->currentBox))
+        gPokemonStoragePtr->currentBox = GetNextUnlockedBox(gPokemonStoragePtr->currentBox, 1);
     return gPokemonStoragePtr->currentBox;
+}
+
+//------------------------------------------------------------------------------
+//  Kanto vault: after the Kanto League, every Kanto Pokemon is packed into the
+//  first PC boxes, which stay sealed until all 8 Hoenn badges are earned.
+//------------------------------------------------------------------------------
+
+bool32 IsStorageBoxLocked(u32 boxId)
+{
+#if MERGED_REGIONS
+    return boxId < VarGet(VAR_KANTO_VAULT_BOXES) && !FlagGet(FLAG_BADGE08_GET);
+#else
+    return FALSE;
+#endif
+}
+
+// The next box in the given direction (+1/-1) that isn't sealed. Returns boxId if every other box is sealed.
+u32 GetNextUnlockedBox(u32 boxId, s32 direction)
+{
+    u32 i, box = boxId;
+
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        box = (box + TOTAL_BOXES_COUNT + direction) % TOTAL_BOXES_COUNT;
+        if (!IsStorageBoxLocked(box))
+            return box;
+    }
+    return boxId;
+}
+
+void MoveAllPokemonToKantoVault(void)
+{
+#if MERGED_REGIONS
+    u32 boxId, pos, i;
+    u32 count = 0; // next free slot, counted over all boxes
+
+    // Pack every boxed Pokemon to the front of the PC, keeping their order.
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            struct BoxPokemon *mon = GetBoxedMonPtr(boxId, pos);
+            if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+                continue;
+            if (count != boxId * IN_BOX_COUNT + pos)
+            {
+                *GetBoxedMonPtr(count / IN_BOX_COUNT, count % IN_BOX_COUNT) = *mon;
+                ZeroBoxMonAt(boxId, pos);
+            }
+            count++;
+        }
+    }
+
+    // Then add the party behind them.
+    for (i = 0; i < PARTY_SIZE && count < TOTAL_BOXES_COUNT * IN_BOX_COUNT; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        MonRestorePP(mon);
+        CopyMon(GetBoxedMonPtr(count / IN_BOX_COUNT, count % IN_BOX_COUNT), &mon->box, sizeof(mon->box));
+        ZeroMonData(mon);
+        count++;
+    }
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+
+    // Seal the boxes that now hold Kanto Pokemon (always leave at least one box free for Hoenn).
+    count = (count + IN_BOX_COUNT - 1) / IN_BOX_COUNT;
+    if (count > TOTAL_BOXES_COUNT - 1)
+        count = TOTAL_BOXES_COUNT - 1;
+    VarSet(VAR_KANTO_VAULT_BOXES, count);
+    for (boxId = 0; boxId < count; boxId++)
+    {
+        u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_KantoVaultBoxName);
+        ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    }
+    SetCurrentBox(GetNextUnlockedBox(TOTAL_BOXES_COUNT - 1, 1));
+    VarSet(VAR_PC_BOX_TO_SEND_MON, StorageGetCurrentBox());
+#endif
 }
 
 static void SetCurrentBox(u8 boxId)

@@ -659,6 +659,12 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese
 	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainCatching
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTakeTheseGadgets
+	bufferitemname STR_VAR_2, ITEM_EXP_SHARE
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedKeyItemFromOak, ITEM_EXP_SHARE, 1, MUS_RG_OBTAIN_KEY_ITEM
+	bufferitemname STR_VAR_2, ITEM_INFINITE_REPEL
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedKeyItemFromOak, ITEM_INFINITE_REPEL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainGadgets
 	famechecker FAMECHECKER_OAK, 1
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps
@@ -1485,6 +1491,22 @@ PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese::
 
 PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls::
 	.string "{PLAYER} received five POKé BALLS.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTakeTheseGadgets::
+	.string "OAK: Oh, and {PLAYER}, take these\n"
+	.string "two gadgets of mine as well.$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedKeyItemFromOak::
+	.string "{PLAYER} received the\n"
+	.string "{STR_VAR_2} from PROF. OAK!$"
+
+PalletTown_ProfessorOaksLab_Text_OakExplainGadgets::
+	.string "The EXP. SHARE lets every POKéMON in\n"
+	.string "your party share in EXP. Points.\p"
+	.string "The INF. REPEL keeps weaker wild\n"
+	.string "POKéMON away, and it never runs out.\p"
+	.string "Use either one from your BAG to\n"
+	.string "switch it on or off whenever you like.$"
 
 PalletTown_ProfessorOaksLab_Text_OakExplainCatching::
 	.string "When a wild POKéMON appears,\n"

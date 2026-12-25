@@ -111,9 +111,16 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
 };
 
 // Starters are picked from the obtainable species list (see src/obtainable_species.c).
+// In the merged game Prof. Oak gives Pansage/Pansear/Panpour in Kanto, so Prof. Birch offers a new trio in Hoenn.
+#if MERGED_REGIONS
+#define GRASS_STARTER SPECIES_SEEDOT
+#define FIRE_STARTER  SPECIES_VULPIX
+#define WATER_STARTER SPECIES_CLAMPERL
+#else
 #define GRASS_STARTER SPECIES_PANSAGE
 #define FIRE_STARTER  SPECIES_PANSEAR
 #define WATER_STARTER SPECIES_PANPOUR
+#endif
 
 static const u16 sStarterMon[STARTER_MON_COUNT] =
 {

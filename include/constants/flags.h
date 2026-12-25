@@ -51,9 +51,9 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_EXP_SHARE_ON    0x20 // Party-wide Exp. Share key item is switched on
+#define FLAG_INFINITE_REPEL_ON    0x21 // Infinite Repel key item is switched on
+#define FLAG_HOENN_TRIP_PENDING    0x22 // Kanto League beaten; next Continue starts the move to Hoenn
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag

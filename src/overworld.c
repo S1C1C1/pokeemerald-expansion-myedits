@@ -22,6 +22,7 @@
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_special_scene.h"
+#include "pokemon_storage_system.h"
 #include "field_specials.h"
 #include "field_tasks.h"
 #include "field_weather.h"
@@ -820,6 +821,11 @@ void SetContinueGameWarpToHealLocation(u8 healLocationId)
     const struct HealLocation *healLocation = GetHealLocation(healLocationId);
     if (healLocation)
         SetWarpData(&gSaveBlock1Ptr->continueGameWarp, healLocation->mapGroup, healLocation->mapNum, WARP_ID_NONE, healLocation->x, healLocation->y);
+}
+
+void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+{
+    SetWarpData(&gSaveBlock1Ptr->continueGameWarp, mapGroup, mapNum, warpId, x, y);
 }
 
 void SetContinueGameWarpToDynamicWarp(int unused)
@@ -2113,6 +2119,10 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+#if MERGED_REGIONS
+static void StartHoennJourney(void);
+#endif
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2154,6 +2164,10 @@ void CB2_ContinueSavedGame(void)
         SetWarpDestinationToContinueGameWarp();
         WarpIntoMap();
         TryPutTodaysRivalTrainerOnAir();
+#if MERGED_REGIONS
+        if (FlagGet(FLAG_HOENN_TRIP_PENDING))
+            StartHoennJourney();
+#endif
         SetMainCallback2(CB2_LoadMap);
     }
     else
@@ -4042,3 +4056,14 @@ void Special_IsPlayerInKanto(void)
 {
     gSpecialVar_Result = IN_KANTO();
 }
+
+#if MERGED_REGIONS
+// Called on the first Continue after the Kanto League: the player arrives in Hoenn by moving truck,
+// exactly like a new Emerald game, and every Kanto Pokemon goes into the sealed PC vault.
+static void StartHoennJourney(void)
+{
+    FlagClear(FLAG_HOENN_TRIP_PENDING);
+    MoveAllPokemonToKantoVault();
+    gFieldCallback = ExecuteTruckSequence;
+}
+#endif

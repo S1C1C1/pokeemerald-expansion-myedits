@@ -1078,7 +1078,7 @@ void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags)
 
         if (flags & WILD_CHECK_REPEL)
         {
-            if (!REPEL_STEP_COUNT)
+            if (!REPEL_STEP_COUNT && !FlagGet(FLAG_INFINITE_REPEL_ON))
                 continue;
 
             if (HasOWENoDespawnFlag(owe))

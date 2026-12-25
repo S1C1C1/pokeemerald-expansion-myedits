@@ -9,6 +9,7 @@
 #include "script_pokemon_util.h"
 #include "tv.h"
 #include "constants/heal_locations.h"
+#include "constants/maps.h"
 
 int GameClear(void)
 {
@@ -99,6 +100,23 @@ bool8 EnterHallOfFame(void)
     int i;
     bool8 gaveAtLeastOneRibbon;
     HealPlayerParty();
+#if MERGED_REGIONS
+    // Kanto League: uses Kanto's own "game clear" flag. The first win sends the player on to Hoenn.
+    if (FlagGet(FLAG_KANTO_SYS_GAME_CLEAR) == TRUE)
+    {
+        gHasHallOfFameRecords = TRUE;
+        SetContinueGameWarpStatus();
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_PALLET_TOWN);
+    }
+    else
+    {
+        gHasHallOfFameRecords = FlagGet(FLAG_SYS_GAME_CLEAR);
+        FlagSet(FLAG_KANTO_SYS_GAME_CLEAR);
+        FlagSet(FLAG_HOENN_TRIP_PENDING);
+        SetContinueGameWarpStatus();
+        SetContinueGameWarp(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    }
+#else
     if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;
@@ -108,12 +126,13 @@ bool8 EnterHallOfFame(void)
         gHasHallOfFameRecords = FALSE;
         FlagSet(FLAG_SYS_GAME_CLEAR);
     }
+    SetContinueGameWarpStatus();
+    SetContinueGameWarpToHealLocation(HEAL_LOCATION_PALLET_TOWN);
+#endif
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
     {
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
     }
-    SetContinueGameWarpStatus();
-    SetContinueGameWarpToHealLocation(HEAL_LOCATION_PALLET_TOWN);
     gaveAtLeastOneRibbon = FALSE;
     for (i = 0, r7 = &ribbonState; i < PARTY_SIZE; i++)
     {

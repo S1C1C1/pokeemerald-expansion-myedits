@@ -272,6 +272,28 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 #endif
 }
 
+void ItemUseOutOfBattle_InfiniteRepel(u8 taskId)
+{
+    const u8 *message;
+
+    if (FlagGet(FLAG_INFINITE_REPEL_ON))
+    {
+        PlaySE(SE_PC_OFF);
+        message = gText_InfiniteRepelOff;
+    }
+    else
+    {
+        PlaySE(SE_REPEL);
+        message = gText_InfiniteRepelOn;
+    }
+    FlagToggle(FLAG_INFINITE_REPEL_ON);
+
+    if (!gTasks[taskId].data[2]) // used from the registered (SELECT) button in the overworld
+        DisplayItemMessageOnField(taskId, message, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, message, CloseItemMessage);
+}
+
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
