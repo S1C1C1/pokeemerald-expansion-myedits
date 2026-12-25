@@ -2,9 +2,9 @@
 #define GUARD_CONSTANTS_FLAGS_FRLG_H
 
 
-#define FLAG_0x020               0x020
-#define FLAG_0x021               0x021
-#define FLAG_0x022               0x022
+#define FLAG_EXP_SHARE_ON        0x020 // Party-wide Exp. Share key item is switched on
+#define FLAG_INFINITE_REPEL_ON   0x021 // Infinite Repel key item is switched on
+#define FLAG_HOENN_TRIP_PENDING  0x022 // Only used by the merged Kanto + Hoenn build
 #define FLAG_0x023               0x023
 #define FLAG_0x024               0x024
 #define FLAG_0x025               0x025
