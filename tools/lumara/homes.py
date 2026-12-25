@@ -2,6 +2,8 @@
 
 Used by lumara_gen.py for islands 2-8 and by lumara_maps.py for Coralport City.
 """
+import re
+
 DOWN, UP, LEFT, RIGHT = ("MOVEMENT_TYPE_FACE_" + d for d in ("DOWN", "UP", "LEFT", "RIGHT"))
 LOOK, WANDER = "MOVEMENT_TYPE_LOOK_AROUND", "MOVEMENT_TYPE_WANDER_AROUND"
 G = "OBJ_EVENT_GFX_"
@@ -108,11 +110,11 @@ SHOPPERS = {
     "SKYREACH_TOWN": (G + "COOLTRAINER_F", ["FULL RESTORES! The LEAGUE eats them like candy. So will you."]),
 }
 VENDORS = {     # spot -> look, greeting, goods
-    "DRIFTWOOD_CITY": [("vendor", G + "FISHERMAN", "Fresh off the boat! BALLS for things that swim!", ["NET_BALL", "DIVE_BALL", "LURE_BALL", "FRESH_WATER", "MYSTIC_WATER"])],
+    "DRIFTWOOD_CITY": [("vendor", G + "FISHERMAN", "Fresh off the boat! BALLS for things that swim!", ["NET_BALL", "DIVE_BALL", "QUICK_BALL", "FRESH_WATER", "MYSTIC_WATER"])],
     "LUMEN_CITY": [("vendor", G + "SCHOOL_KID_M", "TMs! Used once, good as new!", ["TM_THUNDERBOLT", "TM_ICE_BEAM", "TM_FLAMETHROWER", "TM_PSYCHIC", "TM_SLUDGE_BOMB", "TM_SHADOW_BALL"]),
                    ("vendor2", G + "WOMAN_3", "Vitamins! Bright lights need strong POKéMON!", ["HP_UP", "PROTEIN", "IRON", "CALCIUM", "ZINC", "CARBOS"])],
     "CORALPORT_CITY": [("vendor", G + "WOMAN_2", "Berries! Picked this morning, sold by noon!", ["ORAN_BERRY", "PECHA_BERRY", "CHERI_BERRY", "CHESTO_BERRY", "RAWST_BERRY", "PERSIM_BERRY"]),
-                       ("vendor2", G + "MAN_1", "Everything a new trainer forgets to pack!", ["REPEL", "ESCAPE_ROPE", "X_ATTACK", "X_DEFENSE", "X_SPEED", "GUARD_SPEC"])],
+                       ("vendor2", G + "MAN_1", "Everything a new trainer forgets to pack!", ["REPEL", "POKE_DOLL", "X_ATTACK", "X_DEFENSE", "X_SPEED", "GUARD_SPEC"])],
 }
 NPCS = {    # island -> people for the spots npc3 and up
     2: [(G + "BUG_CATCHER", ["There's a whole clearing in the woods with nobody in it! I'm nobody, so I went."])],
@@ -137,8 +139,17 @@ def camel(const):
     return "".join(p.capitalize() for p in const.split("_"))
 
 
+def price(item):
+    """False for things a shop would give away. The Escape Rope is a free key item on purpose (I_KEY_ESCAPE_ROPE)."""
+    from mapdata import ROOT
+    entry = re.search(r"\n    \[ITEM_%s\] =.*?\.price = (.*?),\n" % item, open(ROOT + "/src/data/items.h").read(), re.S).group(1)
+    return item == "ESCAPE_ROPE" or entry != "0" and not re.search(r"\? 0\b", entry)
+
+
 def shop(s, label, goods, greeting=None):
     """A counter: the shared greeting indoors, a vendor's own cry outdoors."""
+    for item in goods:
+        assert price(item), "%s is free" % item
     t = "message %s" % s.say(label + "Greeting", [greeting]) if greeting else "message gText_HowMayIServeYou"
     s.code("EventScript_" + label, "lock", "faceplayer", t, "waitmessage", "pokemart %s_%sGoods" % (s.name, label),
            "msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT", "release", "end")

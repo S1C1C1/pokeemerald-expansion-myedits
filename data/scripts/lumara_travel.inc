@@ -352,7 +352,7 @@ CoralportMarket_EventScript_Vendor2::
 	.align 2
 CoralportMarket_Vendor2Goods:
 	.2byte ITEM_REPEL
-	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_POKE_DOLL
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_X_DEFENSE
 	.2byte ITEM_X_SPEED

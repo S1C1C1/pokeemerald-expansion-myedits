@@ -49,7 +49,7 @@ DriftwoodCity_EventScript_Vendor1::
 DriftwoodCity_Vendor1Goods:
 	.2byte ITEM_NET_BALL
 	.2byte ITEM_DIVE_BALL
-	.2byte ITEM_LURE_BALL
+	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_FRESH_WATER
 	.2byte ITEM_MYSTIC_WATER
 	pokemartlistend
