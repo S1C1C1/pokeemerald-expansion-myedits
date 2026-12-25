@@ -43,7 +43,7 @@ static const struct MassOutbreak sPokeOutbreakSpeciesList[OUTBREAK_COUNT] = {
         .location = MAP_ROUTE120,
     },
     [OUTBREAK_ID_ROUTE116] = {
-        .species = SPECIES_SKITTY,
+        .species = SPECIES_MINCCINO,
         .moves = {MOVE_GROWL, MOVE_TACKLE, MOVE_TAIL_WHIP, MOVE_ATTRACT},
         .level = 8,
         .probability = 50,

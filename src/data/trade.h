@@ -998,7 +998,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("ROMAN"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_TADBULB
+        .requestedSpecies = SPECIES_VULPIX
     },
     [INGAME_TRADE_HORSEA] =
     {
@@ -1030,7 +1030,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("ISIS"),
         .otGender = FEMALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_SKITTY
+        .requestedSpecies = SPECIES_CLEFAIRY
     },
     [INGAME_TRADE_MR_MIME] = 
     {
@@ -1046,12 +1046,12 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("REYLEY"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_SPRITZEE
+        .requestedSpecies = SPECIES_JIGGLYPUFF
     },
     [INGAME_TRADE_JYNX] = 
     {
-        .nickname = _("SNOWY"),
-        .species = SPECIES_CETODDLE,
+        .nickname = _("VULPY"),
+        .species = SPECIES_VULPIX,
         .ivs = {18, 17, 18, 22, 25, 21},
         .abilityNum = 0,
         .otId = 36728,
@@ -1110,13 +1110,13 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("ELYSSA"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_HELIOPTILE
+        .requestedSpecies = SPECIES_MINCCINO
     },
     [INGAME_TRADE_NIDORINOA] = 
     {
 #if defined(FIRERED) || defined(EMERALD) // the merged Emerald build uses the FireRed versions of Kanto content
-        .nickname = _("SWIRLY"),
-        .species = SPECIES_SWIRLIX,
+        .nickname = _("JIGGLY"),
+        .species = SPECIES_JIGGLYPUFF,
         .ivs = {22, 25, 18, 19, 22, 15},
         .abilityNum = 0,
         .otId = 13637,
@@ -1127,10 +1127,10 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("TURNER"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_SPRITZEE
+        .requestedSpecies = SPECIES_CLEFAIRY
 #else
-        .nickname = _("SPRITZ"),
-        .species = SPECIES_SPRITZEE,
+        .nickname = _("CLEFFY"),
+        .species = SPECIES_CLEFAIRY,
         .ivs = {19, 18, 25, 22, 15, 22},
         .abilityNum = 0,
         .otId = 13637,
@@ -1141,7 +1141,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("TURNER"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_SWIRLIX
+        .requestedSpecies = SPECIES_JIGGLYPUFF
 #endif
     },
     [INGAME_TRADE_LICKITUNG] = 
@@ -1162,8 +1162,8 @@ static const struct InGameTrade sIngameTrades[] =
     },
     [INGAME_TRADE_ELECTRODE] = 
     {
-        .nickname = _("BULBY"),
-        .species = SPECIES_TADBULB,
+        .nickname = _("EGGY"),
+        .species = SPECIES_EXEGGCUTE,
         .ivs = {19, 16, 18, 25, 25, 19},
         .abilityNum = 1,
         .otId = 50298,

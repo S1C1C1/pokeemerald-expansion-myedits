@@ -11,7 +11,7 @@ import re
 import gyms
 from build_maps import (OutdoorMap, conn, map_json, obj, sign, trigger, warp, write_layout, write_map)
 from autotile import WATER, SAND, GRASS, TALL, TREE
-from lumara_data import (CHAMPION, E4, ENCOUNTERS, ISLANDS, KAI_BATTLES, KAI_COUNTER, KAI_COUNTER_EVOLVED,
+from lumara_data import (CHAMPION, E4, ENCOUNTERS, ISLANDS, KAI_BATTLES, LUMARA_ONLY, KAI_COUNTER, KAI_COUNTER_EVOLVED,
                          KAI_TEXT, LEADERS, LEAGUE_ROUTE, TRAINERS)
 from lumara_region_map import POSITIONS, write_badges, write_city_maps, write_nav_labels, write_region_map
 from mapdata import ROOT, LayoutRenderer, load_layout
@@ -409,6 +409,10 @@ def write_encounters():
             "land_mons": {"encounter_rate": 20, "mons": [mon(*m) for m in land]},
             "water_mons": {"encounter_rate": 4, "mons": [mon(s, lv - 5, lv) for s in sea]},
             "fishing_mons": {"encounter_rate": 30, "mons": [mon(s, lv - 5, lv) for s in fish]}})
+    lumara = maps | {"MAP_ROUTE201", "MAP_ROUTE202"}
+    strays = {(e["map"], m["species"]) for e in group["encounters"] if e["map"] not in lumara
+              for k, v in e.items() if k.endswith("_mons") for m in v["mons"] if m["species"][8:] in LUMARA_ONLY}
+    assert not strays, strays
     dump(p, data)
 
 

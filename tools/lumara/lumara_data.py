@@ -85,31 +85,35 @@ KAI_BATTLES = {
     "ROUTE210": ([("Delibird", 52), ("Tadbulb", 52), ("Clefairy", 53), ("Minccino", 53), ("Lombre", 53)], 55, True),
 }
 
+# Species that only live in Lumara. write_encounters() fails if one of them shows up anywhere else.
+LUMARA_ONLY = ("SKITTY", "PETILIL", "CAPSAKID", "HELIOPTILE", "TADBULB", "SPRITZEE", "SWIRLIX", "PUMPKABOO", "POLTCHAGEIST",
+               "MILCERY", "CETODDLE")
+
 # Wild encounters: twelve land slots, then water and fishing.
 ENCOUNTERS = {
-    203: ([("SUNKERN", 12, 14), ("SEEDOT", 12, 14), ("LOTAD", 12, 14), ("COTTONEE", 13, 15), ("SEEDOT", 13, 15),
-           ("SKITTY", 13, 15), ("EXEGGCUTE", 14, 15), ("COTTONEE", 14, 16), ("LOTAD", 14, 16), ("KARRABLAST", 14, 16),
+    203: ([("PETILIL", 12, 14), ("SKITTY", 12, 14), ("LOTAD", 12, 14), ("COTTONEE", 13, 15), ("PETILIL", 13, 15),
+           ("SEEDOT", 13, 15), ("EXEGGCUTE", 14, 15), ("COTTONEE", 14, 16), ("LOTAD", 14, 16), ("KARRABLAST", 14, 16),
            ("SHELMET", 14, 16), ("APPLIN", 15, 16)], 15),
-    204: ([("VULPIX", 16, 18), ("CAPSAKID", 16, 18), ("SMEARGLE", 16, 18), ("VULPIX", 17, 19), ("HELIOPTILE", 17, 19),
-           ("CAPSAKID", 17, 19), ("MINCCINO", 17, 19), ("PIKACHU", 18, 20), ("TADBULB", 18, 20), ("SMEARGLE", 18, 20),
+    204: ([("CAPSAKID", 16, 18), ("HELIOPTILE", 16, 18), ("VULPIX", 16, 18), ("TADBULB", 17, 19), ("HELIOPTILE", 17, 19),
+           ("CAPSAKID", 17, 19), ("MINCCINO", 17, 19), ("VULPIX", 18, 20), ("TADBULB", 18, 20), ("SMEARGLE", 18, 20),
            ("DITTO", 19, 20), ("PIKACHU", 20, 20)], 20),
-    205: ([("LOTAD", 20, 22), ("IGGLYBUFF", 20, 22), ("SPRITZEE", 20, 22), ("SWIRLIX", 21, 23), ("LOMBRE", 21, 23),
+    205: ([("SPRITZEE", 20, 22), ("SWIRLIX", 20, 22), ("LOTAD", 20, 22), ("IGGLYBUFF", 21, 23), ("LOMBRE", 21, 23),
            ("JIGGLYPUFF", 21, 23), ("HAPPINY", 21, 23), ("SPRITZEE", 22, 24), ("SWIRLIX", 22, 24), ("JIGGLYPUFF", 23, 24),
            ("DELIBIRD", 23, 24), ("DITTO", 24, 24)], 25),
-    206: ([("NUZLEAF", 24, 26), ("KARRABLAST", 24, 26), ("SHELMET", 24, 26), ("SMEARGLE", 25, 27), ("MINCCINO", 25, 27),
-           ("NUZLEAF", 26, 28), ("CAPSAKID", 26, 28), ("UNOWN", 26, 28), ("DITTO", 27, 28), ("HELIOPTILE", 27, 28),
+    206: ([("HELIOPTILE", 24, 26), ("CAPSAKID", 24, 26), ("SHELMET", 24, 26), ("SMEARGLE", 25, 27), ("MINCCINO", 25, 27),
+           ("NUZLEAF", 26, 28), ("KARRABLAST", 26, 28), ("UNOWN", 26, 28), ("DITTO", 27, 28), ("TADBULB", 27, 28),
            ("SHELMET", 28, 28), ("UNOWN", 28, 28)], 30),
-    207: ([("PHANTUMP", 28, 30), ("PUMPKABOO", 28, 30), ("SINISTEA", 28, 30), ("PHANTUMP", 29, 31), ("POLTCHAGEIST", 29, 31),
+    207: ([("PUMPKABOO", 28, 30), ("POLTCHAGEIST", 28, 30), ("PHANTUMP", 28, 30), ("SINISTEA", 29, 31), ("POLTCHAGEIST", 29, 31),
            ("PUMPKABOO", 30, 32), ("MUNNA", 30, 32), ("SINISTEA", 30, 32), ("DITTO", 31, 32), ("POLTCHAGEIST", 31, 32),
            ("UNOWN", 32, 32), ("MUNNA", 32, 32)], 35),
-    208: ([("MUNNA", 32, 34), ("EXEGGCUTE", 32, 34), ("UNOWN", 32, 34), ("CLEFAIRY", 33, 35), ("MILCERY", 33, 35),
+    208: ([("MILCERY", 32, 34), ("MUNNA", 32, 34), ("EXEGGCUTE", 32, 34), ("UNOWN", 33, 35), ("MILCERY", 33, 35),
            ("MUNNA", 34, 36), ("SWIRLIX", 34, 36), ("SPRITZEE", 34, 36), ("CLEFAIRY", 35, 36), ("MILCERY", 35, 36),
            ("JIGGLYPUFF", 36, 36), ("CLEFAIRY", 36, 36)], 40),
-    209: ([("APPLIN", 36, 38), ("DELIBIRD", 36, 38), ("CETODDLE", 36, 38), ("PIKACHU", 37, 39), ("APPLIN", 38, 40),
+    209: ([("CETODDLE", 36, 38), ("APPLIN", 36, 38), ("DELIBIRD", 36, 38), ("PIKACHU", 37, 39), ("APPLIN", 38, 40),
            ("CLEFAIRY", 38, 40), ("CETODDLE", 38, 40), ("DELIBIRD", 38, 40), ("MILCERY", 39, 40), ("PIKACHU", 39, 40),
            ("APPLIN", 40, 40), ("LOMBRE", 40, 40)], 45),
-    210: ([("LOMBRE", 42, 44), ("NUZLEAF", 42, 44), ("DELIBIRD", 42, 44), ("CETODDLE", 43, 45), ("CLEFAIRY", 43, 45),
-           ("TADBULB", 43, 45), ("APPLIN", 44, 46), ("JIGGLYPUFF", 44, 46), ("PUMPKABOO", 44, 46), ("SINISTEA", 45, 46),
+    210: ([("CETODDLE", 42, 44), ("TADBULB", 42, 44), ("LOMBRE", 42, 44), ("NUZLEAF", 43, 45), ("CLEFAIRY", 43, 45),
+           ("DELIBIRD", 43, 45), ("APPLIN", 44, 46), ("JIGGLYPUFF", 44, 46), ("PUMPKABOO", 44, 46), ("SINISTEA", 45, 46),
            ("DITTO", 46, 46), ("PIKACHU", 46, 46)], 50),
 }
 
