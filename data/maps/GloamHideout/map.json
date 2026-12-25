@@ -1,0 +1,99 @@
+{
+  "id": "MAP_GLOAM_HIDEOUT",
+  "name": "GloamHideout",
+  "layout": "LAYOUT_MAGMA_HIDEOUT_3F_2R",
+  "music": "MUS_AQUA_MAGMA_HIDEOUT",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_ROUTE_208",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_GLOAM_CORVIN",
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_M",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GloamHideout_EventScript_Corvin",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_GLOAM_ORIN",
+      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+      "x": 16,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GloamHideout_EventScript_Orin",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_M",
+      "x": 8,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "GloamHideout_EventScript_Gloam_grunt_3",
+      "flag": "FLAG_TEMP_2",
+      "local_id": "LOCALID_GLOAM_HIDEOUT_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_F",
+      "x": 18,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "GloamHideout_EventScript_Gloam_grunt_4",
+      "flag": "FLAG_TEMP_2",
+      "local_id": "LOCALID_GLOAM_HIDEOUT_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GloamHideout_EventScript_ItemRareCandy",
+      "flag": "FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE208",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

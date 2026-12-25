@@ -51,7 +51,15 @@ STAMPS = {
 _layout_cache = {}
 
 
+# A cave mouth in a mound, from tiles every outdoor tileset shares
+SOLID = 1 << 10
+MOUND = [[0x068, 0x069, 0x069, 0x069, 0x06A], [0x070, 0x071, 0x071, 0x071, 0x072], [0x078, 0x079, 0x0A7, 0x079, 0x07A]]
+STAMPS["cave_mound"] = (None, 0, 0, 5, 3, [(2, 2)])
+
+
 def stamp_words(name):
+    if name == "cave_mound":
+        return [[t | (0 if t == 0x0A7 else SOLID) for t in row] for row in MOUND]
     src, sx, sy, w, h, _ = STAMPS[name]
     if src not in _layout_cache:
         _layout_cache[src] = load_layout(src)

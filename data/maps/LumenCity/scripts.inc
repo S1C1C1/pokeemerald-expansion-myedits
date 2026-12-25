@@ -3,8 +3,19 @@ LumenCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LumenCity_OnTransition
 	.byte 0
 
+LumenCity_EventScript_HideGloam::
+	setflag FLAG_TEMP_2
+	return
+
+LumenCity_EventScript_GymShut::
+	msgbox LumenCity_Text_GymShut, MSGBOX_NPC
+	end
+
 LumenCity_OnTransition:
 	setflag FLAG_VISITED_LUMEN_CITY
+	checktrainerflag TRAINER_LUMARA_CORVIN
+	call_if TRUE, LumenCity_EventScript_HideGloam
+	call_if_set FLAG_LUMARA_BADGE07_GET, LumenCity_EventScript_HideGloam
 	end
 
 LumenCity_EventScript_Local1::
@@ -22,6 +33,16 @@ LumenCity_EventScript_TownSign::
 LumenCity_EventScript_GymSign::
 	msgbox LumenCity_Text_GymSign, MSGBOX_SIGN
 	end
+
+LumenCity_Text_GymShut:
+	.string "The GYM is shut. LEADER ORIN is\n"
+	.string "gone!\p"
+	.string "People in violet coats took him\n"
+	.string "away. TEAM GLOAM, they called\l"
+	.string "themselves.\p"
+	.string "I saw them go into the old lamp\n"
+	.string "store on ROUTE 208, just south of\l"
+	.string "the city.$"
 
 LumenCity_Text_Local1:
 	.string "LUMEN CITY never sleeps, and\n"

@@ -34,7 +34,9 @@ SkyreachTown_Text_Local2:
 	.string "The LEAGUE is on SUMMIT ISLE, just\n"
 	.string "across the water.\p"
 	.string "You can see its lights from here\n"
-	.string "at night.$"
+	.string "at night.\p"
+	.string "They've been flickering lately. I\n"
+	.string "don't like it.$"
 
 SkyreachTown_Text_TownSign:
 	.string "SKYREACH TOWN\n"

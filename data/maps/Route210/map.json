@@ -106,6 +106,19 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route210_EventScript_Kai",
       "flag": "FLAG_HIDE_KAI_ROUTE_210"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 14,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route210_EventScript_LeagueGuard",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [
@@ -114,6 +127,13 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_LUMARA_LEAGUE_LOBBY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_LUMARA_SHRINE",
       "dest_warp_id": "0"
     }
   ],

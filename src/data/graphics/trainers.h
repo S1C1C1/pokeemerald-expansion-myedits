@@ -82,6 +82,21 @@ const u16 gTrainerPalette_ExpertF[] = INCGFX_U16("graphics/trainers/front_pics/e
 const u32 gTrainerFrontPic_Pokemaniac[] = INCGFX_U32("graphics/trainers/front_pics/pokemaniac.png", ".4bpp.smol");
 const u16 gTrainerPalette_Pokemaniac[] = INCGFX_U16("graphics/trainers/front_pics/pokemaniac.png", ".gbapal");
 
+const u32 gTrainerFrontPic_GloamGruntM[] = INCGFX_U32("graphics/trainers/front_pics/gloam_grunt_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_GloamGruntM[] = INCGFX_U16("graphics/trainers/front_pics/gloam_grunt_m.png", ".gbapal");
+
+const u32 gTrainerFrontPic_GloamGruntF[] = INCGFX_U32("graphics/trainers/front_pics/gloam_grunt_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_GloamGruntF[] = INCGFX_U16("graphics/trainers/front_pics/gloam_grunt_f.png", ".gbapal");
+
+const u32 gTrainerFrontPic_GloamAdminM[] = INCGFX_U32("graphics/trainers/front_pics/gloam_admin_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_GloamAdminM[] = INCGFX_U16("graphics/trainers/front_pics/gloam_admin_m.png", ".gbapal");
+
+const u32 gTrainerFrontPic_GloamAdminF[] = INCGFX_U32("graphics/trainers/front_pics/gloam_admin_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_GloamAdminF[] = INCGFX_U16("graphics/trainers/front_pics/gloam_admin_f.png", ".gbapal");
+
+const u32 gTrainerFrontPic_GloamLeader[] = INCGFX_U32("graphics/trainers/front_pics/gloam_leader.png", ".4bpp.smol");
+const u16 gTrainerPalette_GloamLeader[] = INCGFX_U16("graphics/trainers/front_pics/gloam_leader.png", ".gbapal");
+
 const u32 gTrainerFrontPic_MagmaGruntF[] = INCGFX_U32("graphics/trainers/front_pics/magma_grunt_f.png", ".4bpp.smol");
 const u16 gTrainerPalette_MagmaGruntF[] = INCGFX_U16("graphics/trainers/front_pics/magma_grunt_f.png", ".gbapal");
 
@@ -1225,5 +1240,25 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_GLOAM_GRUNT_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_GloamGruntM, gTrainerPalette_GloamGruntM),
+    },
+    [TRAINER_PIC_GLOAM_GRUNT_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_GloamGruntF, gTrainerPalette_GloamGruntF),
+    },
+    [TRAINER_PIC_GLOAM_ADMIN_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_GloamAdminM, gTrainerPalette_GloamAdminM),
+    },
+    [TRAINER_PIC_GLOAM_ADMIN_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_GloamAdminF, gTrainerPalette_GloamAdminF),
+    },
+    [TRAINER_PIC_GLOAM_LEADER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_GloamLeader, gTrainerPalette_GloamLeader),
     },
 };

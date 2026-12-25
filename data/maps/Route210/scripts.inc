@@ -78,10 +78,25 @@ Route210_Movement_KaiLeave:
 	walk_up
 	step_end
 
+Route210_EventScript_HideGloam::
+	setflag FLAG_TEMP_2
+	return
+
+Route210_EventScript_Dark::
+	goto_if_set FLAG_LUMARA_CHAMPION, Route210_EventScript_HideGloam
+	setweather WEATHER_SHADE
+	return
+
+Route210_EventScript_LeagueGuard::
+	msgbox Route210_Text_LeagueGuard, MSGBOX_NPC
+	end
+
 Route210_OnTransition:
 	setflag FLAG_VISITED_LUMARA_LEAGUE
 	setflag FLAG_HIDE_KAI_ROUTE_210
 	call_if_eq VAR_LUMARA_STATE, 5, Route210_EventScript_ShowKai
+	call_if_set FLAG_LUMARA_NECROZMA_CALMED, Route210_EventScript_HideGloam
+	call_if_unset FLAG_LUMARA_NECROZMA_CALMED, Route210_EventScript_Dark
 	end
 
 Route210_Text_OrsonIntro:
@@ -130,3 +145,13 @@ Route210_Text_KaiPostBattle:
 	.string "both of us!\p"
 	.string "I'll be cheering for you from the\n"
 	.string "front row!$"
+
+Route210_Text_LeagueGuard:
+	.string "Every light on SUMMIT ISLE just\n"
+	.string "went out! Even the doors of the\l"
+	.string "LEAGUE won't open.\p"
+	.string "People in violet coats went into\n"
+	.string "the old shrine, the rocky hill\l"
+	.string "south of here.\p"
+	.string "Prof. MAREN went after them. Could\n"
+	.string "you help?$"

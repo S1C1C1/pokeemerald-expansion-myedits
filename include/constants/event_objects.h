@@ -413,6 +413,9 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    OBJ_EVENT_GFX_GLOAM_MEMBER_M, // Team Gloam (Lumara Isles)
+    OBJ_EVENT_GFX_GLOAM_MEMBER_F,
+    OBJ_EVENT_GFX_GLOAM_LEADER,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -606,6 +609,8 @@ enum
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
+#define OBJ_EVENT_PAL_TAG_GLOAM                   0x7612
+#define OBJ_EVENT_PAL_TAG_GLOAM_LEADER            0x7613
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002
 #define OBJ_EVENT_PAL_TAG_EMOTES                  0x8003

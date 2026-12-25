@@ -9,6 +9,7 @@ import os
 import re
 
 import champions
+import gloam
 import gyms
 from build_maps import (OutdoorMap, conn, map_json, obj, sign, trigger, warp, write_layout, write_map)
 from autotile import WATER, SAND, GRASS, TALL, TREE
@@ -131,6 +132,7 @@ def route_map(r):
         m.fill(2, 2, 26, 8, GRASS)
         m.fill(7, 8, 15, 2, SAND)
         m.spots["league"] = m.stamp("league", 9, 2)
+    gloam.stamp(n, m)
     sx, sy = m.spots["sign"][:2]
     m.stamp("sign", sx, sy)
     return m
@@ -287,7 +289,7 @@ def flag_names():
     names += ["FLAG_HIDE_KAI_ROUTE_%d" % n for n in KAI_STATE]
     for r in ISLANDS + [LEAGUE_ROUTE]:
         names += ["FLAG_ITEM_ROUTE_%d_%s" % (r["route"], i) for i, _ in r["items"]]
-    return names
+    return names + gloam.FLAGS    # new flags go at the end so that old saves keep working
 
 
 def write_flags():
@@ -308,7 +310,7 @@ def all_trainers():
         for s in STARTERS:
             ace = (KAI_COUNTER_EVOLVED if evolved else KAI_COUNTER)[s]
             out.append(("KAI_%s_%s" % (where, s), "KAI", "Rival", "Camper", "Male", "Male", team + [(ace, level)], evolved))
-    return [t + ({},) for t in out] + champions.trainers()
+    return [t + ({},) for t in out] + champions.trainers() + gloam.trainers()
 
 
 def write_trainers():
@@ -462,6 +464,7 @@ def route_events(r, m, town):
                "applymovement %s, %s_Movement_KaiLeave" % (lid, name), "waitmovement 0", "removeobject " + lid,
                "setvar VAR_LUMARA_STATE, %d" % (state + 1), "fadedefaultbgm", "releaseall", "end")
         s.parts.append("%s_Movement_KaiLeave:\n%s\tstep_end\n" % (name, "\twalk_up\n" * 4))
+    extra = gloam.route(n, name, s, sp, objects, coords, transition)
     if transition:
         s.on("ON_TRANSITION", "OnTransition", *(transition + ["end"]))
     s.write()
@@ -470,6 +473,7 @@ def route_events(r, m, town):
         warps = [warp(*sp["league"], "MAP_LUMARA_LEAGUE_LOBBY", 0)]
     else:
         conns = [conn("MAP_" + town, "up")]
+    warps += [warp(x, y, dest_map, 0) for x, y, dest_map in extra]
     return name, map_json("MAP_ROUTE%d" % n, name, "LAYOUT_ROUTE%d" % n, "MAPSEC_ROUTE_%d" % n, r["route_music"],
                           "MAP_TYPE_ROUTE", conns, objects, warps, coords, bgs)
 
@@ -483,8 +487,8 @@ def island_events(d, built):
 
     # town
     s = Script(town)
-    s.on("ON_TRANSITION", "OnTransition", "setflag FLAG_VISITED_" + const, "end")
     objects = [obj("OBJ_EVENT_GFX_SAILOR", *sp["sailor"], "Lumara_EventScript_Ferry", DOWN)]
+    s.on("ON_TRANSITION", "OnTransition", "setflag FLAG_VISITED_" + const, *gloam.town(n, town, s, doors, objects), "end")
     for i, (gfx, lines) in enumerate(d["npcs"], 1):
         x, y, facing, _ = sp["npc%d" % i]
         objects.append(obj(gfx, x, y, s.npc("Local%d" % i, lines), WANDER if i == 1 else facing, rx=1, ry=1))
@@ -778,7 +782,8 @@ def check(name, m, statues=False):
     deep = {}
     r = LayoutRenderer(l["primary_tileset"], l["secondary_tileset"])
     water = lambda x, y: deep.setdefault((x, y), r.behavior(b[y * w + x] & 0x3FF) in (0x10, 0x12, 0x15))
-    blockers = {(o["x"], o["y"]) for o in m["object_events"] if "ITEM_BALL" not in o["graphics_id"]}
+    blockers = {(o["x"], o["y"]) for o in m["object_events"] if "ITEM_BALL" not in o["graphics_id"]
+                and o["flag"] != "FLAG_TEMP_2"}    # Team Gloam leaves once its scene is over
     start = CHECK_START.get(name) or (m["warp_events"][0]["x"], m["warp_events"][0]["y"])
     seen, todo = {(start, elev(*start))}, [(start, elev(*start))]
     while todo:
@@ -848,7 +853,7 @@ def generate(tiler, first, preview_dir=None):
                           ("LAYOUT_SKYREACH_TOWN_GYM", "SkyreachTown_Gym", gyms.skyreach_gym)):
         l, blocks, w, h = fn()
         write_layout(lid, name, w, h, blocks, [blocks[0]] * 4, l["primary_tileset"], l["secondary_tileset"])
-    maps = [x for d in ISLANDS for x in island_events(d, built)] + league_events(built)
+    maps = [x for d in ISLANDS for x in island_events(d, built)] + league_events(built) + gloam.maps(Script, fix_elevation)
     write_flags(), write_trainers(), write_tables(), write_heal_locations(built), write_encounters(), write_travel(built)
     champions.write(ROOT, text, raw_text)
     write_region_map(), write_badges(), write_nav_labels(), write_city_maps(city_map_towns(first, built))
