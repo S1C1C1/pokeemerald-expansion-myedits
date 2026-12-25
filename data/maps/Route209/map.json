@@ -18,6 +18,11 @@
       "map": "MAP_SKYREACH_TOWN",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_STARFALL_ISLE",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

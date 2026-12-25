@@ -70,7 +70,8 @@ def classify(r, metatile_id, collision):
 
 
 LUMARA_LAYOUTS = {"SeabrightTown", "CoralportCity", "MossgroveTown", "EmberfallTown", "DriftwoodCity", "StonehavenTown",
-                  "DuskmoorTown", "LumenCity", "SkyreachTown"} | {"Route%d" % n for n in range(201, 211)}
+                  "DuskmoorTown", "LumenCity", "SkyreachTown", "BlossomIsle", "TidepoolCay", "HollowRock", "WreckReef",
+                  "StarfallIsle"} | {"Route%d" % n for n in range(201, 211)}
 
 
 def _general_layouts():

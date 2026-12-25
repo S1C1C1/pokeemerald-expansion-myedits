@@ -732,26 +732,26 @@
 #define FLAG_TADBULB_ASKED    0x2A5 // Lumara Isles
 #define FLAG_GOT_BERRY_CRATE    0x2A6 // Lumara Isles
 #define FLAG_RECEIVED_TADBULB_THANKS    0x2A7 // Lumara Isles
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_READ_TIDE_STONE_1    0x2A8 // Lumara Isles
+#define FLAG_READ_TIDE_STONE_2    0x2A9 // Lumara Isles
+#define FLAG_READ_TIDE_STONE_3    0x2AA // Lumara Isles
+#define FLAG_READ_TIDE_STONE_4    0x2AB // Lumara Isles
+#define FLAG_READ_TIDE_STONE_5    0x2AC // Lumara Isles
+#define FLAG_RECEIVED_TIDE_STONE_GIFT    0x2AD // Lumara Isles
+#define FLAG_RECEIVED_TIDEPOOL_GIFT    0x2AE // Lumara Isles
+#define FLAG_RECEIVED_HOLLOW_ROCK_GIFT    0x2AF // Lumara Isles
+#define FLAG_RECEIVED_STARFALL_GIFT    0x2B0 // Lumara Isles
+#define FLAG_RECEIVED_WRECK_GIFT    0x2B1 // Lumara Isles
+#define FLAG_ITEM_BLOSSOM_ISLE_TM_GIGA_DRAIN    0x2B2 // Lumara Isles
+#define FLAG_ITEM_BLOSSOM_GLADE_BIG_ROOT    0x2B3 // Lumara Isles
+#define FLAG_ITEM_TIDEPOOL_CAY_BIG_PEARL    0x2B4 // Lumara Isles
+#define FLAG_ITEM_TIDEPOOL_GROTTO_RARE_CANDY    0x2B5 // Lumara Isles
+#define FLAG_ITEM_HOLLOW_ROCK_MAX_REVIVE    0x2B6 // Lumara Isles
+#define FLAG_ITEM_HOLLOW_ROCK_CAVE_STAR_PIECE    0x2B7 // Lumara Isles
+#define FLAG_ITEM_HOLLOW_ROCK_CAVE_ULTRA_BALL    0x2B8 // Lumara Isles
+#define FLAG_ITEM_WRECK_REEF_HEART_SCALE    0x2B9 // Lumara Isles
+#define FLAG_ITEM_WRECK_REEF_CABINS_ETHER    0x2BA // Lumara Isles
+#define FLAG_ITEM_WRECK_REEF_CABINS_MAX_POTION    0x2BB // Lumara Isles
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
@@ -1222,13 +1222,13 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
+#define FLAG_ITEM_STARFALL_ISLE_RARE_CANDY    0x493 // Lumara Isles
+#define FLAG_ITEM_STARFALL_CRATER_COMET_SHARD    0x494 // Lumara Isles
+#define FLAG_ITEM_STARFALL_CRATER_MAX_ELIXIR    0x495 // Lumara Isles
+#define FLAG_ITEM_ROUTE201_HEART_SCALE    0x496 // Lumara Isles
+#define FLAG_ITEM_ROUTE202_PEARL    0x497 // Lumara Isles
+#define FLAG_ITEM_CORALPORT_CITY_BIG_PEARL    0x498 // Lumara Isles
+#define FLAG_ITEM_ROUTE205_RARE_CANDY    0x499 // Lumara Isles
 #define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
 #define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
 #define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag

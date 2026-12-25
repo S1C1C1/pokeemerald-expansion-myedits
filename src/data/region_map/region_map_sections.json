@@ -1790,6 +1790,46 @@
       "y": 6,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_BLOSSOM_ISLE",
+      "name": "BLOSSOM ISLE",
+      "x": 8,
+      "y": 9,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_TIDEPOOL_CAY",
+      "name": "TIDEPOOL CAY",
+      "x": 11,
+      "y": 14,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HOLLOW_ROCK",
+      "name": "HOLLOW ROCK",
+      "x": 13,
+      "y": 6,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_WRECK_REEF",
+      "name": "WRECK REEF",
+      "x": 16,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_STARFALL_ISLE",
+      "name": "STARFALL ISLE",
+      "x": 20,
+      "y": 6,
+      "width": 1,
+      "height": 1
     }
   ]
 }

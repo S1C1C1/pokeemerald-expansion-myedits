@@ -64,7 +64,7 @@ LumaraShrine_Chamber_EventScript_Lumbral::
 	waitmoncry
 	msgbox LumaraShrine_Chamber_Text_Hungry, MSGBOX_DEFAULT
 	closemessage
-	setwildbattle SPECIES_LUMBRAL, 50
+	setwildbattle SPECIES_LUMBRAL, 42
 	special BattleSetup_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -147,7 +147,7 @@ LumaraShrine_Chamber_EventScript_Rests::
 	msgbox LumaraShrine_Chamber_Text_Again, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LumaraShrine_Chamber_EventScript_LetRest
 	closemessage
-	setwildbattle SPECIES_LUMBRAL, 50
+	setwildbattle SPECIES_LUMBRAL, 42
 	special BattleSetup_StartLegendaryBattle
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome

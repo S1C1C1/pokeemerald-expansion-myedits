@@ -38,10 +38,52 @@ StonehavenTown_PokemonCenter_1F_Pokemart:
 	pokemartlistend
 
 StonehavenTown_PokemonCenter_1F_EventScript_Visitor::
-	msgbox StonehavenTown_PokemonCenter_1F_Text_Visitor, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_TIDE_STONE_GIFT, StonehavenTown_PokemonCenter_1F_EventScript_VisitorAfter
+	goto_if_unset FLAG_READ_TIDE_STONE_1, StonehavenTown_PokemonCenter_1F_EventScript_VisitorWaits
+	goto_if_unset FLAG_READ_TIDE_STONE_2, StonehavenTown_PokemonCenter_1F_EventScript_VisitorWaits
+	goto_if_unset FLAG_READ_TIDE_STONE_3, StonehavenTown_PokemonCenter_1F_EventScript_VisitorWaits
+	goto_if_unset FLAG_READ_TIDE_STONE_4, StonehavenTown_PokemonCenter_1F_EventScript_VisitorWaits
+	goto_if_unset FLAG_READ_TIDE_STONE_5, StonehavenTown_PokemonCenter_1F_EventScript_VisitorWaits
+	msgbox StonehavenTown_PokemonCenter_1F_Text_VisitorThanks, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_CHARM
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_TIDE_STONE_GIFT
+	release
+	end
+
+StonehavenTown_PokemonCenter_1F_EventScript_VisitorWaits::
+	msgbox StonehavenTown_PokemonCenter_1F_Text_Visitor, MSGBOX_DEFAULT
+	release
+	end
+
+StonehavenTown_PokemonCenter_1F_EventScript_VisitorAfter::
+	msgbox StonehavenTown_PokemonCenter_1F_Text_VisitorAfter, MSGBOX_DEFAULT
+	release
 	end
 
 StonehavenTown_PokemonCenter_1F_Text_Visitor:
 	.string "With SURF in LUMARA you can go\n"
 	.string "where the ferry doesn't.\p"
-	.string "Nice view, but no shops.$"
+	.string "South of ROUTES 203, 205, 206, 207\n"
+	.string "and 209 lie five little islands.\l"
+	.string "Each one has an old stone with\l"
+	.string "writing on it.\p"
+	.string "I'm too old to swim. If you read\n"
+	.string "all five, would you tell me what\l"
+	.string "they say?$"
+
+StonehavenTown_PokemonCenter_1F_Text_VisitorThanks:
+	.string "You read all five? Go on, go on!\p"
+	.string "…A light that is shared is never\n"
+	.string "used up.\p"
+	.string "My grandmother used to say that. I\n"
+	.string "never knew where it came from.\p"
+	.string "Please, take this. You've earned\n"
+	.string "it.$"
+
+StonehavenTown_PokemonCenter_1F_Text_VisitorAfter:
+	.string "A light that is shared is never\n"
+	.string "used up. I've written it above my\l"
+	.string "door.$"

@@ -2,6 +2,10 @@ CoralportCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, CoralportCity_OnTransition
 	.byte 0
 
+CoralportCity_EventScript_ItemSandbank::
+	finditem ITEM_BIG_PEARL
+	end
+
 CoralportCity_OnTransition:
 	setflag FLAG_VISITED_CORALPORT_CITY
 	end

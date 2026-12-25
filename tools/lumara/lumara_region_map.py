@@ -24,7 +24,10 @@ POSITIONS = {
     "MAPSEC_LUMEN_CITY": (21, 11), "MAPSEC_ROUTE_208": (21, 12),
     "MAPSEC_SKYREACH_TOWN": (20, 2), "MAPSEC_ROUTE_209": (20, 3),
     "MAPSEC_LUMARA_LEAGUE": (25, 6), "MAPSEC_ROUTE_210": (25, 7),
+    "MAPSEC_BLOSSOM_ISLE": (8, 9), "MAPSEC_HOLLOW_ROCK": (13, 6), "MAPSEC_TIDEPOOL_CAY": (11, 14),
+    "MAPSEC_WRECK_REEF": (16, 12), "MAPSEC_STARFALL_ISLE": (20, 6),
 }
+OUTER = ("MAPSEC_BLOSSOM_ISLE", "MAPSEC_HOLLOW_ROCK", "MAPSEC_TIDEPOOL_CAY", "MAPSEC_WRECK_REEF", "MAPSEC_STARFALL_ISLE")   # no road, no town
 GREEN = ((24, 132, 8), (57, 173, 8), (82, 206, 8), (115, 231, 33))
 # centre (in cells), radii (in cells), colours from shore to peak
 ISLES = [
@@ -80,7 +83,14 @@ def draw():
                 f = 1 - d + .22 * big(x, y) + .10 * small(x, y)
                 if f > .12:
                     land[x, y] = px[x, y] = colours[0 if f < .28 else 1 if f < .5 else 2 if f < .72 else 3]
+    for sec in OUTER:                                       # a speck of land each
+        cx, cy = ((v + o) * 8 for v, o in zip(POSITIONS[sec], (OFF_X, OFF_Y)))
+        for (x0, x1), y in (((2, 6), 1), ((1, 7), 2), ((1, 7), 3), ((1, 7), 4), ((2, 6), 5)):
+            for x in range(x0, x1):
+                px[cx + x, cy + y] = (231, 214, 148) if y in (1, 5) or x in (x0, x1 - 1) else GREEN[2]
     for sec, (cx, cy) in POSITIONS.items():
+        if sec in OUTER:
+            continue
         left, top = (cx + OFF_X) * 8, (cy + OFF_Y) * 8
         for j in range(8):
             for i in range(8):

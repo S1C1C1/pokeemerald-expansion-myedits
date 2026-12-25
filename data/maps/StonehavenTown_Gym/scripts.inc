@@ -82,7 +82,10 @@ StonehavenTown_Gym_Text_ExplainTM:
 StonehavenTown_Gym_Text_GarrowPostBattle:
 	.string "DUSKMOOR is next. It gets dark\n"
 	.string "early there.\p"
-	.string "Don't let the lanterns fool you.$"
+	.string "Don't let the lanterns fool you.\p"
+	.string "Or go for a swim first. There are\n"
+	.string "islands south of here that no\l"
+	.string "ferry visits.$"
 
 StonehavenTown_Gym_Text_RoccoIntro:
 	.string "Mind your head! And your team!$"

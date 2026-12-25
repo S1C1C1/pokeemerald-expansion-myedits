@@ -146,6 +146,7 @@ const u32 gObjectEventPic_GloamAdminF[] = INCGFX_U32("graphics/object_events/pic
 const u32 gObjectEventPic_LighthouseDark[] = INCGFX_U32("graphics/object_events/pics/misc/lighthouse_dark.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u32 gObjectEventPic_LighthouseLit[] = INCGFX_U32("graphics/object_events/pics/misc/lighthouse_lit.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u32 gObjectEventPic_LetterBottle[] = INCGFX_U32("graphics/object_events/pics/misc/letter_bottle.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_TideStone[] = INCGFX_U32("graphics/object_events/pics/misc/tide_stone.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MagmaMemberM[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/magma_member_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MagmaMemberF[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/magma_member_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Sidney[] = INCGFX_U32("graphics/object_events/pics/people/elite_four/sidney.png", ".4bpp", "-mwidth 2 -mheight 4");

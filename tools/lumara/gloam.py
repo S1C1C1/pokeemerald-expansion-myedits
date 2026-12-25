@@ -19,18 +19,18 @@ CORVIN = ("CORVIN", "Gloam Admin", "Gloam Admin M", "Male", "Magma")
 SELWYN = ("SELWYN", "Gloam Leader", "Gloam Leader", "Male", "Magma")
 STRONG = dict(iv=12)
 TRAINERS = [
-    ("GLOAM_GRUNT_1",) + GRUNT_M + ([("Zubat", 18), ("Poochyena", 19)], False, {}),
-    ("GLOAM_GRUNT_2",) + GRUNT_F + ([("Shuppet", 31), ("Golbat", 31)], False, {}),
-    ("VESPER_1",) + VESPER + ([("Golbat", 33), ("Misdreavus", 33), ("Mightyena", 35)], True, STRONG),
-    ("GLOAM_GRUNT_3",) + GRUNT_M + ([("Grimer", 36), ("Duskull", 36)], False, {}),
-    ("GLOAM_GRUNT_4",) + GRUNT_F + ([("Murkrow", 37), ("Houndour", 37)], False, {}),
-    ("CORVIN",) + CORVIN + ([("Muk", 39), ("Sableye", 39), ("Houndoom", 41)], True, STRONG),
-    ("GLOAM_GRUNT_5",) + GRUNT_F + ([("Golbat", 46), ("Mightyena", 46)], False, {}),
-    ("GLOAM_GRUNT_6",) + GRUNT_M + ([("Haunter", 47), ("Murkrow", 47)], False, {}),
-    ("VESPER_2",) + VESPER + ([("Crobat", 48), ("Liepard", 48), ("Mismagius", 50)], True, STRONG),
-    ("SELWYN",) + SELWYN + ([("Crobat", 50), ("Honchkrow", 50), ("Dusclops", 51), ("Absol", 51), ("Chandelure", 52)], True, STRONG),
+    ("GLOAM_GRUNT_1",) + GRUNT_M + ([("Zubat", 19), ("Poochyena", 20), ("Shuppet", 20)], False, {}),
+    ("GLOAM_GRUNT_2",) + GRUNT_F + ([("Shuppet", 29), ("Golbat", 29), ("Misdreavus", 29)], False, {}),
+    ("VESPER_1",) + VESPER + ([("Golbat", 29), ("Misdreavus", 29), ("Mightyena", 31)], True, STRONG),
+    ("GLOAM_GRUNT_3",) + GRUNT_M + ([("Grimer", 33), ("Duskull", 33), ("Zubat", 33)], False, {}),
+    ("GLOAM_GRUNT_4",) + GRUNT_F + ([("Murkrow", 33), ("Houndour", 33), ("Poochyena", 33)], False, {}),
+    ("CORVIN",) + CORVIN + ([("Grimer", 30), ("Sableye", 30), ("Houndoom", 32)], True, STRONG),
+    ("GLOAM_GRUNT_5",) + GRUNT_F + ([("Golbat", 38), ("Mightyena", 38), ("Sableye", 38)], False, {}),
+    ("GLOAM_GRUNT_6",) + GRUNT_M + ([("Haunter", 39), ("Murkrow", 39), ("Duskull", 39)], False, {}),
+    ("VESPER_2",) + VESPER + ([("Crobat", 35), ("Liepard", 35), ("Mismagius", 37)], True, STRONG),
+    ("SELWYN",) + SELWYN + ([("Crobat", 35), ("Murkrow", 35), ("Dusclops", 36), ("Absol", 36), ("Chandelure", 37)], True, STRONG),
 ]
-LUMBRAL_LEVEL = 50
+LUMBRAL_LEVEL = 42
 LEADER_GFX, M_GFX, F_GFX = "OBJ_EVENT_GFX_GLOAM_LEADER", "OBJ_EVENT_GFX_GLOAM_MEMBER_M", "OBJ_EVENT_GFX_GLOAM_MEMBER_F"
 CORVIN_GFX, VESPER_GFX = "OBJ_EVENT_GFX_GLOAM_ADMIN_M", "OBJ_EVENT_GFX_GLOAM_ADMIN_F"
 

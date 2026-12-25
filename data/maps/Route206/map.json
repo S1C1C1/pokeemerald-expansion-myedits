@@ -18,6 +18,11 @@
       "map": "MAP_STONEHAVEN_TOWN",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_HOLLOW_ROCK",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

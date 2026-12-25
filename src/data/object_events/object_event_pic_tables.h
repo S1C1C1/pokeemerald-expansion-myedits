@@ -509,6 +509,10 @@ static const struct SpriteFrameImage sPicTable_LighthouseLit[] = {
     overworld_frame(gObjectEventPic_LighthouseLit, 8, 8, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_TideStone[] = {
+    overworld_frame(gObjectEventPic_TideStone, 2, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_LetterBottle[] = {
     overworld_frame(gObjectEventPic_LetterBottle, 2, 2, 0),
 };

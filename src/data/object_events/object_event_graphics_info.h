@@ -7369,3 +7369,21 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LetterBottle = {
     .anims = sAnimTable_Inanimate,
     .images = sPicTable_LetterBottle,
 };
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TideStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_LUMARA_LIGHT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_TideStone,
+};

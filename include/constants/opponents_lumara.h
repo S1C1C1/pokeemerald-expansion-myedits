@@ -107,7 +107,27 @@
 #define TRAINER_LUMARA_SELWYN                1589
 #define TRAINER_LUMARA_VESPER_3              1590
 #define TRAINER_LUMARA_CORVIN_2              1591
+#define TRAINER_LUMARA_PETRA                 1592
+#define TRAINER_LUMARA_CALLUM                1593
+#define TRAINER_LUMARA_LINNEA                1594
+#define TRAINER_LUMARA_BRIAR                 1595
+#define TRAINER_LUMARA_ISLET                 1596
+#define TRAINER_LUMARA_RIPLEY                1597
+#define TRAINER_LUMARA_SANDRA                1598
+#define TRAINER_LUMARA_BRINE                 1599
+#define TRAINER_LUMARA_SLATE                 1600
+#define TRAINER_LUMARA_FLINT                 1601
+#define TRAINER_LUMARA_DELVE                 1602
+#define TRAINER_LUMARA_CRAG                  1603
+#define TRAINER_LUMARA_NEREID                1604
+#define TRAINER_LUMARA_BOSUN                 1605
+#define TRAINER_LUMARA_KEEL                  1606
+#define TRAINER_LUMARA_HAUNT                 1607
+#define TRAINER_LUMARA_SKYE                  1608
+#define TRAINER_LUMARA_TORRENT               1609
+#define TRAINER_LUMARA_ASTRA                 1610
+#define TRAINER_LUMARA_COMET                 1611
 
-#define TRAINERS_COUNT_LUMARA 104
+#define TRAINERS_COUNT_LUMARA 124
 
 #endif // GUARD_CONSTANTS_OPPONENTS_LUMARA_H

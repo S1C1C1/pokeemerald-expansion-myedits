@@ -18,6 +18,11 @@
       "map": "MAP_DUSKMOOR_TOWN",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_WRECK_REEF",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

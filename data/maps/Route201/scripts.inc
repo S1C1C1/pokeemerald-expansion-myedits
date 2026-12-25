@@ -1,6 +1,10 @@
 Route201_MapScripts::
 	.byte 0
 
+Route201_EventScript_ItemSandbank::
+	finditem ITEM_HEART_SCALE
+	end
+
 Route201_EventScript_Tobi::
 	trainerbattle_single TRAINER_TOBI, Route201_Text_TobiIntro, Route201_Text_TobiDefeat
 	msgbox Route201_Text_TobiPostBattle, MSGBOX_AUTOCLOSE

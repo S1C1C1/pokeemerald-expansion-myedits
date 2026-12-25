@@ -18,6 +18,11 @@
       "map": "MAP_MOSSGROVE_TOWN",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_BLOSSOM_ISLE",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

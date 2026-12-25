@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from autotile import AutoTiler, WATER, SAND, GRASS, TALL, TREE  # noqa: E402
 from mapdata import ROOT, LayoutRenderer, load_layout  # noqa: E402
+import seas  # noqa: E402
 
 PRIMARY = "gTileset_General"
 SECONDARY = "gTileset_Petalburg"
@@ -155,6 +156,7 @@ def route_201():
     m.fill(3, 27, 6, 6, TREE)
     m.fill(19, 12, 3, 6, TREE)
     m.stamp("sign", 13, 35)
+    seas.landing("ROUTE201", m)
     return m
 
 
@@ -170,6 +172,7 @@ def route_202():
     m.fill(18, 3, 9, 4, TALL).fill(34, 3, 10, 4, TALL).fill(20, 10, 9, 2, TALL)
     m.fill(28, 2, 4, 5, TREE).fill(3, 4, 6, 4, TALL)
     m.stamp("sign", 13, 10)
+    seas.landing("ROUTE202", m)
     return m
 
 
@@ -193,6 +196,7 @@ def coralport_city():
     m.stamp("sign", 3, 10)
     for fx, fy in ((3, 3), (4, 3), (3, 4), (16, 13), (17, 13), (20, 13)):
         m.stamp("flowers", fx, fy)
+    seas.landing("CORALPORT_CITY", m)
     m.door_ids = {"pc": pc, "mart": mart, "gym": gym, "house1": house1, "house2": house2}
     return m
 

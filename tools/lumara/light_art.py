@@ -136,6 +136,28 @@ def bottle():
     save(np.array([[key[c] for c in r] for r in rows]), OW, MISC, "letter_bottle.png")
 
 
-eclipse(), burst(), mote(), lighthouse(False), lighthouse(True), bottle()
+def tide_stone():
+    """A standing stone, worn smooth, with a glowing spiral."""
+    px = np.zeros((32, 16), int)
+    for y in range(8, 31):
+        half = min(6.5, 2.5 + (y - 8) * .9) + (1 if y > 27 else 0)
+        for x in range(16):
+            u = (x - 7.5) / half
+            if abs(u) <= 1:
+                px[y, x] = shaded([S4, S3, S3, S2, S1], u)
+            if abs(x - 7.5) > half - 1 and abs(u) <= 1:
+                px[y, x] = INK
+    px[8, 6:10] = px[30, 1:15] = INK
+    spiral = ["..ggg..", ".g...g.", "g..g..g", "g.g.g.g", "g.g..g.", ".g.....", "..gggg."]
+    for j, row in enumerate(spiral):
+        for i, c in enumerate(row):
+            if c == "g":
+                px[14 + j, 4 + i] = GLASS_L if j < 4 else GLASS
+    for x in (4, 6, 8, 10):
+        px[24, x] = px[26, x + 1 if x < 10 else 5] = S1
+    save(px, OW, MISC, "tide_stone.png")
+
+
+eclipse(), burst(), mote(), lighthouse(False), lighthouse(True), bottle(), tide_stone()
 with open(os.path.join(ROOT, "graphics/object_events/palettes/lumara_light.pal"), "w", newline="") as f:
     f.write("\r\n".join(["JASC-PAL", "0100", "16"] + ["%d %d %d" % c for c in OW]) + "\r\n")

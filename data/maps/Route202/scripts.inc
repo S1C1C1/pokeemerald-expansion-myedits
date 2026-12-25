@@ -1,6 +1,10 @@
 Route202_MapScripts::
 	.byte 0
 
+Route202_EventScript_ItemSandbank::
+	finditem ITEM_PEARL
+	end
+
 Route202_EventScript_Nia::
 	trainerbattle_single TRAINER_NIA, Route202_Text_NiaIntro, Route202_Text_NiaDefeat
 	msgbox Route202_Text_NiaPostBattle, MSGBOX_AUTOCLOSE

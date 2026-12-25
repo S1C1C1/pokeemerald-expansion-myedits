@@ -9545,6 +9545,61 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_BLOSSOM_ISLE",
+      "name": "BlossomIsle_Layout",
+      "width": 30,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/BlossomIsle/border.bin",
+      "blockdata_filepath": "data/layouts/BlossomIsle/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIDEPOOL_CAY",
+      "name": "TidepoolCay_Layout",
+      "width": 30,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/TidepoolCay/border.bin",
+      "blockdata_filepath": "data/layouts/TidepoolCay/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLLOW_ROCK",
+      "name": "HollowRock_Layout",
+      "width": 30,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/HollowRock/border.bin",
+      "blockdata_filepath": "data/layouts/HollowRock/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WRECK_REEF",
+      "name": "WreckReef_Layout",
+      "width": 30,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Slateport",
+      "border_filepath": "data/layouts/WreckReef/border.bin",
+      "blockdata_filepath": "data/layouts/WreckReef/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STARFALL_ISLE",
+      "name": "StarfallIsle_Layout",
+      "width": 30,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/StarfallIsle/border.bin",
+      "blockdata_filepath": "data/layouts/StarfallIsle/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_EMBERFALL_TOWN_GYM",
       "name": "EmberfallTown_Gym_Layout",
       "width": 17,

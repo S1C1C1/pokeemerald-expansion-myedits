@@ -18,9 +18,9 @@ FLAGS = ["FLAG_DUSKMOOR_LAMP_LIT", "FLAG_RECEIVED_LAMP_GIFT",
 RETIRED = dict(iv=24)
 TRAINERS = [    # Team Gloam is gone, so they no longer carry its class
     ("VESPER_3", "VESPER", "Cooltrainer", "Gloam Admin F", "Female", "Magma",
-     [("Crobat", 63), ("Liepard", 63), ("Mightyena", 64), ("Mismagius", 66)], True, RETIRED),
+     [("Crobat", 40), ("Liepard", 40), ("Mightyena", 41), ("Mismagius", 43)], True, RETIRED),
     ("CORVIN_2", "CORVIN", "Cooltrainer", "Gloam Admin M", "Male", "Magma",
-     [("Muk", 63), ("Sableye", 63), ("Houndoom", 65), ("Malamar", 66)], True, RETIRED),
+     [("Muk", 37), ("Sableye", 37), ("Houndoom", 39), ("Malamar", 40)], True, RETIRED),
 ]
 LIGHTHOUSE = (23, 35)       # Route 207: the tile its door stands on
 PHANTUMP = [(2, 22), (26, 12), (9, 31)]

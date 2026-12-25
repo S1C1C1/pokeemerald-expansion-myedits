@@ -42,6 +42,10 @@ Route205_EventScript_Bottle::
 	release
 	end
 
+Route205_EventScript_ItemSandbank::
+	finditem ITEM_RARE_CANDY
+	end
+
 Route205_Text_MarinaIntro:
 	.string "Race you to the next island! No? A\n"
 	.string "battle, then!$"

@@ -1,4 +1,5 @@
 """Events (warps, people, trainers, signs) of the Lumara Isles maps. Used by build_maps.py."""
+import seas
 from build_maps import conn, map_json, obj, sign, trigger, warp
 
 LAYOUTS = {
@@ -194,4 +195,8 @@ def maps(built):
         warps=[warp(3, 7, "MAP_CORALPORT_CITY", 4), warp(4, 7, "MAP_CORALPORT_CITY", 4)],
         show_name=False, cycling=False,
     )))
+    for name, data in out:      # sandbanks to surf to
+        const = data["id"][4:]
+        if const in seas.LANDINGS:
+            seas.landing_item(const, name, None, data["object_events"])
     return out
