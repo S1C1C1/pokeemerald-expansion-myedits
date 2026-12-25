@@ -2,9 +2,33 @@
 BlossomCottage_MapScripts::
 	.byte 0
 
+BlossomCottage_EventScript_Prize::
+	goto_if_set FLAG_DAILY_PRIZE_BLOSSOM_ISLE, BlossomCottage_EventScript_PrizeDone
+	goto_if_unset FLAG_DAILY_REMATCH_PETRA, BlossomCottage_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_CALLUM, BlossomCottage_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_LINNEA, BlossomCottage_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_BRIAR, BlossomCottage_EventScript_PrizeWaits
+	msgbox BlossomCottage_Text_PrizeWon, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP
+	goto_if_eq VAR_RESULT, FALSE, BlossomCottage_EventScript_PrizeFull
+	setflag FLAG_DAILY_PRIZE_BLOSSOM_ISLE
+	return
+
+BlossomCottage_EventScript_PrizeWaits::
+	msgbox BlossomCottage_Text_PrizeAsk, MSGBOX_DEFAULT
+	return
+
+BlossomCottage_EventScript_PrizeFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	return
+
+BlossomCottage_EventScript_PrizeDone::
+	return
+
 BlossomCottage_EventScript_Thistle::
 	lock
 	faceplayer
+	call_if_set FLAG_LUMARA_CHAMPION, BlossomCottage_EventScript_Prize
 	msgbox BlossomCottage_Text_Thistle, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -15,6 +39,18 @@ BlossomCottage_EventScript_Thistle::
 	msgbox BlossomCottage_Text_ThistleRested, MSGBOX_DEFAULT
 	release
 	end
+
+BlossomCottage_Text_PrizeAsk:
+	.string "THISTLE: Everyone out here wants a\n"
+	.string "rematch with the CHAMPION!\p"
+	.string "Beat all four of them today, and\n"
+	.string "I'll have something for you.$"
+
+BlossomCottage_Text_PrizeWon:
+	.string "THISTLE: All four in one day?\n"
+	.string "That's a CHAMPION for you!\p"
+	.string "Here, this is yours. Come back\n"
+	.string "tomorrow, won't you?$"
 
 BlossomCottage_Text_Thistle:
 	.string "THISTLE: Goodness, a visitor! Did\n"

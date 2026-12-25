@@ -4,23 +4,75 @@ BlossomIsle_MapScripts::
 
 BlossomIsle_EventScript_Petra::
 	trainerbattle_single TRAINER_LUMARA_PETRA, BlossomIsle_Text_PetraIntro, BlossomIsle_Text_PetraDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, BlossomIsle_EventScript_PetraAgain
 	msgbox BlossomIsle_Text_PetraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+BlossomIsle_EventScript_PetraAgain::
+	goto_if_set FLAG_DAILY_REMATCH_PETRA, BlossomIsle_EventScript_PetraNotNow
+	msgbox BlossomIsle_Text_PetraAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BlossomIsle_EventScript_PetraNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_PETRA_2, BlossomIsle_Text_PetraDefeat
+	setflag FLAG_DAILY_REMATCH_PETRA
+	return
+
+BlossomIsle_EventScript_PetraNotNow::
+	return
+
 BlossomIsle_EventScript_Callum::
 	trainerbattle_single TRAINER_LUMARA_CALLUM, BlossomIsle_Text_CallumIntro, BlossomIsle_Text_CallumDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, BlossomIsle_EventScript_CallumAgain
 	msgbox BlossomIsle_Text_CallumPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+BlossomIsle_EventScript_CallumAgain::
+	goto_if_set FLAG_DAILY_REMATCH_CALLUM, BlossomIsle_EventScript_CallumNotNow
+	msgbox BlossomIsle_Text_CallumAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BlossomIsle_EventScript_CallumNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_CALLUM_2, BlossomIsle_Text_CallumDefeat
+	setflag FLAG_DAILY_REMATCH_CALLUM
+	return
+
+BlossomIsle_EventScript_CallumNotNow::
+	return
+
 BlossomIsle_EventScript_Linnea::
 	trainerbattle_single TRAINER_LUMARA_LINNEA, BlossomIsle_Text_LinneaIntro, BlossomIsle_Text_LinneaDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, BlossomIsle_EventScript_LinneaAgain
 	msgbox BlossomIsle_Text_LinneaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+BlossomIsle_EventScript_LinneaAgain::
+	goto_if_set FLAG_DAILY_REMATCH_LINNEA, BlossomIsle_EventScript_LinneaNotNow
+	msgbox BlossomIsle_Text_LinneaAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BlossomIsle_EventScript_LinneaNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_LINNEA_2, BlossomIsle_Text_LinneaDefeat
+	setflag FLAG_DAILY_REMATCH_LINNEA
+	return
+
+BlossomIsle_EventScript_LinneaNotNow::
+	return
+
 BlossomIsle_EventScript_Briar::
 	trainerbattle_single TRAINER_LUMARA_BRIAR, BlossomIsle_Text_BriarIntro, BlossomIsle_Text_BriarDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, BlossomIsle_EventScript_BriarAgain
 	msgbox BlossomIsle_Text_BriarPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+BlossomIsle_EventScript_BriarAgain::
+	goto_if_set FLAG_DAILY_REMATCH_BRIAR, BlossomIsle_EventScript_BriarNotNow
+	msgbox BlossomIsle_Text_BriarAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BlossomIsle_EventScript_BriarNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_BRIAR_2, BlossomIsle_Text_BriarDefeat
+	setflag FLAG_DAILY_REMATCH_BRIAR
+	return
+
+BlossomIsle_EventScript_BriarNotNow::
+	return
 
 BlossomIsle_EventScript_Glade::
 	lockall
@@ -47,6 +99,10 @@ BlossomIsle_Text_PetraPostBattle:
 	.string "The lady there never turns anyone\l"
 	.string "away.$"
 
+BlossomIsle_Text_PetraAgain:
+	.string "You again! I've been practicing my\n"
+	.string "kick. Battle me?$"
+
 BlossomIsle_Text_CallumIntro:
 	.string "I'm swimming all the way around\n"
 	.string "LUMARA. You're lap three!$"
@@ -57,6 +113,10 @@ BlossomIsle_Text_CallumDefeat:
 BlossomIsle_Text_CallumPostBattle:
 	.string "HOLLOW ROCK is east of here. You\n"
 	.string "can swim right over.$"
+
+BlossomIsle_Text_CallumAgain:
+	.string "Lap forty! Want to race? No? Then\n"
+	.string "how about a battle?$"
 
 BlossomIsle_Text_LinneaIntro:
 	.string "Take a deep breath. Doesn't it\n"
@@ -69,6 +129,10 @@ BlossomIsle_Text_LinneaPostBattle:
 	.string "The trees behind the cottage hide\n"
 	.string "something. I can smell it.$"
 
+BlossomIsle_Text_LinneaAgain:
+	.string "My garden's in full bloom now!\n"
+	.string "Would you like to see?$"
+
 BlossomIsle_Text_BriarIntro:
 	.string "Rare bugs, rare battles! I knew\n"
 	.string "I'd find both here!$"
@@ -79,3 +143,7 @@ BlossomIsle_Text_BriarDefeat:
 BlossomIsle_Text_BriarPostBattle:
 	.string "It's so quiet here, you can hear a\n"
 	.string "SHELMET think.$"
+
+BlossomIsle_Text_BriarAgain:
+	.string "They grew up! All of them! Want to\n"
+	.string "meet them?$"

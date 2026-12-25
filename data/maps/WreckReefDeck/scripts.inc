@@ -4,8 +4,21 @@ WreckReefDeck_MapScripts::
 
 WreckReefDeck_EventScript_Keel::
 	trainerbattle_single TRAINER_LUMARA_KEEL, WreckReefDeck_Text_KeelIntro, WreckReefDeck_Text_KeelDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, WreckReefDeck_EventScript_KeelAgain
 	msgbox WreckReefDeck_Text_KeelPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+WreckReefDeck_EventScript_KeelAgain::
+	goto_if_set FLAG_DAILY_REMATCH_KEEL, WreckReefDeck_EventScript_KeelNotNow
+	msgbox WreckReefDeck_Text_KeelAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WreckReefDeck_EventScript_KeelNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_KEEL_2, WreckReefDeck_Text_KeelDefeat
+	setflag FLAG_DAILY_REMATCH_KEEL
+	return
+
+WreckReefDeck_EventScript_KeelNotNow::
+	return
 
 WreckReefDeck_Text_KeelIntro:
 	.string "Halt! I guard this deck! Nobody\n"
@@ -17,3 +30,7 @@ WreckReefDeck_Text_KeelDefeat:
 WreckReefDeck_Text_KeelPostBattle:
 	.string "The captain's office is up front.\n"
 	.string "I only go in to dust.$"
+
+WreckReefDeck_Text_KeelAgain:
+	.string "Halt! Again! I still guard this\n"
+	.string "deck! Have at you?$"

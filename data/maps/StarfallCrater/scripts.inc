@@ -4,8 +4,21 @@ StarfallCrater_MapScripts::
 
 StarfallCrater_EventScript_Comet::
 	trainerbattle_single TRAINER_LUMARA_COMET, StarfallCrater_Text_CometIntro, StarfallCrater_Text_CometDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, StarfallCrater_EventScript_CometAgain
 	msgbox StarfallCrater_Text_CometPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+StarfallCrater_EventScript_CometAgain::
+	goto_if_set FLAG_DAILY_REMATCH_COMET, StarfallCrater_EventScript_CometNotNow
+	msgbox StarfallCrater_Text_CometAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StarfallCrater_EventScript_CometNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_COMET_2, StarfallCrater_Text_CometDefeat
+	setflag FLAG_DAILY_REMATCH_COMET
+	return
+
+StarfallCrater_EventScript_CometNotNow::
+	return
 
 StarfallCrater_EventScript_TideStone::
 	lockall
@@ -33,6 +46,10 @@ StarfallCrater_Text_CometDefeat:
 StarfallCrater_Text_CometPostBattle:
 	.string "No, I'm not selling. A star's a\n"
 	.string "star.$"
+
+StarfallCrater_Text_CometAgain:
+	.string "Something new fell from the sky!\n"
+	.string "Want to battle it?$"
 
 StarfallCrater_Text_TideStone:
 	.string "An old stone, smoothed by the\n"

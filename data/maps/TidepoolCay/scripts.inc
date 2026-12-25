@@ -4,27 +4,103 @@ TidepoolCay_MapScripts::
 
 TidepoolCay_EventScript_Islet::
 	trainerbattle_single TRAINER_LUMARA_ISLET, TidepoolCay_Text_IsletIntro, TidepoolCay_Text_IsletDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, TidepoolCay_EventScript_IsletAgain
 	msgbox TidepoolCay_Text_IsletPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+TidepoolCay_EventScript_IsletAgain::
+	goto_if_set FLAG_DAILY_REMATCH_ISLET, TidepoolCay_EventScript_IsletNotNow
+	msgbox TidepoolCay_Text_IsletAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TidepoolCay_EventScript_IsletNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_ISLET_2, TidepoolCay_Text_IsletDefeat
+	setflag FLAG_DAILY_REMATCH_ISLET
+	return
+
+TidepoolCay_EventScript_IsletNotNow::
+	return
+
 TidepoolCay_EventScript_Ripley::
 	trainerbattle_single TRAINER_LUMARA_RIPLEY, TidepoolCay_Text_RipleyIntro, TidepoolCay_Text_RipleyDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, TidepoolCay_EventScript_RipleyAgain
 	msgbox TidepoolCay_Text_RipleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+TidepoolCay_EventScript_RipleyAgain::
+	goto_if_set FLAG_DAILY_REMATCH_RIPLEY, TidepoolCay_EventScript_RipleyNotNow
+	msgbox TidepoolCay_Text_RipleyAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TidepoolCay_EventScript_RipleyNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_RIPLEY_2, TidepoolCay_Text_RipleyDefeat
+	setflag FLAG_DAILY_REMATCH_RIPLEY
+	return
+
+TidepoolCay_EventScript_RipleyNotNow::
+	return
+
 TidepoolCay_EventScript_Sandra::
 	trainerbattle_single TRAINER_LUMARA_SANDRA, TidepoolCay_Text_SandraIntro, TidepoolCay_Text_SandraDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, TidepoolCay_EventScript_SandraAgain
 	msgbox TidepoolCay_Text_SandraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+TidepoolCay_EventScript_SandraAgain::
+	goto_if_set FLAG_DAILY_REMATCH_SANDRA, TidepoolCay_EventScript_SandraNotNow
+	msgbox TidepoolCay_Text_SandraAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TidepoolCay_EventScript_SandraNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_SANDRA_2, TidepoolCay_Text_SandraDefeat
+	setflag FLAG_DAILY_REMATCH_SANDRA
+	return
+
+TidepoolCay_EventScript_SandraNotNow::
+	return
+
 TidepoolCay_EventScript_Brine::
 	trainerbattle_single TRAINER_LUMARA_BRINE, TidepoolCay_Text_BrineIntro, TidepoolCay_Text_BrineDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, TidepoolCay_EventScript_BrineAgain
 	msgbox TidepoolCay_Text_BrinePostBattle, MSGBOX_AUTOCLOSE
 	end
+
+TidepoolCay_EventScript_BrineAgain::
+	goto_if_set FLAG_DAILY_REMATCH_BRINE, TidepoolCay_EventScript_BrineNotNow
+	msgbox TidepoolCay_Text_BrineAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TidepoolCay_EventScript_BrineNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_BRINE_2, TidepoolCay_Text_BrineDefeat
+	setflag FLAG_DAILY_REMATCH_BRINE
+	return
+
+TidepoolCay_EventScript_BrineNotNow::
+	return
+
+TidepoolCay_EventScript_Prize::
+	goto_if_set FLAG_DAILY_PRIZE_TIDEPOOL_CAY, TidepoolCay_EventScript_PrizeDone
+	goto_if_unset FLAG_DAILY_REMATCH_ISLET, TidepoolCay_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_RIPLEY, TidepoolCay_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_SANDRA, TidepoolCay_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_BRINE, TidepoolCay_EventScript_PrizeWaits
+	msgbox TidepoolCay_Text_PrizeWon, MSGBOX_DEFAULT
+	giveitem ITEM_PEARL_STRING
+	goto_if_eq VAR_RESULT, FALSE, TidepoolCay_EventScript_PrizeFull
+	setflag FLAG_DAILY_PRIZE_TIDEPOOL_CAY
+	return
+
+TidepoolCay_EventScript_PrizeWaits::
+	msgbox TidepoolCay_Text_PrizeAsk, MSGBOX_DEFAULT
+	return
+
+TidepoolCay_EventScript_PrizeFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	return
+
+TidepoolCay_EventScript_PrizeDone::
+	return
 
 TidepoolCay_EventScript_Collector::
 	lock
 	faceplayer
+	call_if_set FLAG_LUMARA_CHAMPION, TidepoolCay_EventScript_Prize
 	goto_if_set FLAG_RECEIVED_TIDEPOOL_GIFT, TidepoolCay_EventScript_CollectorAfter
 	msgbox TidepoolCay_Text_Collector, MSGBOX_DEFAULT
 	giveitem ITEM_EXPERT_BELT
@@ -52,6 +128,10 @@ TidepoolCay_Text_IsletPostBattle:
 	.string "Every pool is a tiny sea. I check\n"
 	.string "on them all.$"
 
+TidepoolCay_Text_IsletAgain:
+	.string "WISHIWASHI came back, and it\n"
+	.string "brought friends! Wanna play?$"
+
 TidepoolCay_Text_RipleyIntro:
 	.string "The current brought you here. Now\n"
 	.string "let's see it carry you off!$"
@@ -62,6 +142,10 @@ TidepoolCay_Text_RipleyDefeat:
 TidepoolCay_Text_RipleyPostBattle:
 	.string "Straight east there's a ship stuck\n"
 	.string "on a reef. Spooky.$"
+
+TidepoolCay_Text_RipleyAgain:
+	.string "The current's twice as strong\n"
+	.string "today! Ready to go under?$"
 
 TidepoolCay_Text_SandraIntro:
 	.string "I've been floating here since\n"
@@ -74,6 +158,10 @@ TidepoolCay_Text_SandraDefeat:
 TidepoolCay_Text_SandraPostBattle:
 	.string "Ahh. Back to floating.$"
 
+TidepoolCay_Text_SandraAgain:
+	.string "Mmm? Oh, it's you. One battle, and\n"
+	.string "then back to floating?$"
+
 TidepoolCay_Text_BrineIntro:
 	.string "Shh! You'll scare the fish! …Too\n"
 	.string "late. Battle, then.$"
@@ -85,6 +173,22 @@ TidepoolCay_Text_BrinePostBattle:
 	.string "The grotto has a pool inside. The\n"
 	.string "best spot's on the far side,\l"
 	.string "wouldn't you know it.$"
+
+TidepoolCay_Text_BrineAgain:
+	.string "I finally caught the big one! Care\n"
+	.string "to see how big?$"
+
+TidepoolCay_Text_PrizeAsk:
+	.string "Everyone out here wants a rematch\n"
+	.string "with the CHAMPION!\p"
+	.string "Beat all four of them today, and\n"
+	.string "I'll have something for you.$"
+
+TidepoolCay_Text_PrizeWon:
+	.string "All four in one day? That's a\n"
+	.string "CHAMPION for you!\p"
+	.string "Here, this is yours. Come back\n"
+	.string "tomorrow, won't you?$"
 
 TidepoolCay_Text_Collector:
 	.string "Everything the sea loses ends up\n"

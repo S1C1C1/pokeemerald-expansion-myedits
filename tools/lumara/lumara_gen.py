@@ -266,13 +266,21 @@ class Script:
         self.code("EventScript_" + label, "msgbox %s_Text_%s, MSGBOX_SIGN" % (self.name, label), "end")
         return "%s_EventScript_%s" % (self.name, label)
 
-    def trainer(self, key, intro, defeat, post):
+    def trainer(self, key, intro, defeat, post, again=None):
+        """again: what they ask a champion once a day, for a battle with TRAINER_LUMARA_<key>_2"""
         n = cap(key)
         self.say(n + "Intro", intro), self.say(n + "Defeat", defeat)
         p = self.say(n + "PostBattle", post)
         self.code("EventScript_" + n,
                   "trainerbattle_single TRAINER_LUMARA_%s, %s_Text_%sIntro, %s_Text_%sDefeat" % (key, self.name, n, self.name, n),
+                  *(["call_if_set FLAG_LUMARA_CHAMPION, %s_EventScript_%sAgain" % (self.name, n)] if again else []),
                   "msgbox %s, MSGBOX_AUTOCLOSE" % p, "end")
+        if again:
+            label, flag = "%s_EventScript_%sNotNow" % (self.name, n), "FLAG_DAILY_REMATCH_" + key
+            self.code("EventScript_%sAgain" % n, "goto_if_set %s, %s" % (flag, label),
+                      "msgbox %s, MSGBOX_YESNO" % self.say(n + "Again", [again]), "goto_if_eq VAR_RESULT, NO, " + label, "closemessage",
+                      "trainerbattle_no_intro TRAINER_LUMARA_%s_2, %s_Text_%sDefeat" % (key, self.name, n), "setflag " + flag, "return")
+            self.code("EventScript_%sNotNow" % n, "return")
         return "%s_EventScript_%s" % (self.name, n)
 
     def write(self):
@@ -717,7 +725,7 @@ def league_events(built):
            "msgbox %s, MSGBOX_DEFAULT" % t1, "closemessage", *both(name + "_Movement_Walk5", name + "_Movement_Walk5"),
            "delay 20", *both(fr, fl), "msgbox %s, MSGBOX_DEFAULT" % t2, "closemessage", *both(fu, fu), "delay 20",
            "dofieldeffect FLDEFF_HALL_OF_FAME_RECORD", "waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD", "delay 40",
-           "setvar VAR_TEMP_1, 1", "setflag FLAG_LUMARA_CHAMPION", "setrespawn HEAL_LOCATION_SEABRIGHT_TOWN",
+           "setvar VAR_TEMP_1, 1", "setflag FLAG_LUMARA_CHAMPION", *["clearflag " + f for f in seas.daily_flags()], "setrespawn HEAL_LOCATION_SEABRIGHT_TOWN",
            "fadescreenspeed FADE_TO_BLACK, 24", "special GameClear", "releaseall", "end")
     for k in (5, 6):
         s.parts.append("%s_Movement_Walk%d:\n%s\tstep_end\n" % (name, k, "\twalk_up\n" * k))

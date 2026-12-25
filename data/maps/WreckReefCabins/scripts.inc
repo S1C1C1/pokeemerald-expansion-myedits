@@ -4,8 +4,21 @@ WreckReefCabins_MapScripts::
 
 WreckReefCabins_EventScript_Haunt::
 	trainerbattle_single TRAINER_LUMARA_HAUNT, WreckReefCabins_Text_HauntIntro, WreckReefCabins_Text_HauntDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, WreckReefCabins_EventScript_HauntAgain
 	msgbox WreckReefCabins_Text_HauntPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+WreckReefCabins_EventScript_HauntAgain::
+	goto_if_set FLAG_DAILY_REMATCH_HAUNT, WreckReefCabins_EventScript_HauntNotNow
+	msgbox WreckReefCabins_Text_HauntAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WreckReefCabins_EventScript_HauntNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_HAUNT_2, WreckReefCabins_Text_HauntDefeat
+	setflag FLAG_DAILY_REMATCH_HAUNT
+	return
+
+WreckReefCabins_EventScript_HauntNotNow::
+	return
 
 WreckReefCabins_EventScript_ItemEther::
 	finditem ITEM_ETHER
@@ -25,3 +38,7 @@ WreckReefCabins_Text_HauntDefeat:
 WreckReefCabins_Text_HauntPostBattle:
 	.string "It was a PHANTUMP. It's always a\n"
 	.string "PHANTUMP.$"
+
+WreckReefCabins_Text_HauntAgain:
+	.string "Knock, knock. It's a rematch. Will\n"
+	.string "you let it in?$"

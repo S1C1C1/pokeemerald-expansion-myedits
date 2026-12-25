@@ -4,18 +4,57 @@ HollowRockCave_MapScripts::
 
 HollowRockCave_EventScript_Flint::
 	trainerbattle_single TRAINER_LUMARA_FLINT, HollowRockCave_Text_FlintIntro, HollowRockCave_Text_FlintDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, HollowRockCave_EventScript_FlintAgain
 	msgbox HollowRockCave_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+HollowRockCave_EventScript_FlintAgain::
+	goto_if_set FLAG_DAILY_REMATCH_FLINT, HollowRockCave_EventScript_FlintNotNow
+	msgbox HollowRockCave_Text_FlintAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowRockCave_EventScript_FlintNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_FLINT_2, HollowRockCave_Text_FlintDefeat
+	setflag FLAG_DAILY_REMATCH_FLINT
+	return
+
+HollowRockCave_EventScript_FlintNotNow::
+	return
+
 HollowRockCave_EventScript_Delve::
 	trainerbattle_single TRAINER_LUMARA_DELVE, HollowRockCave_Text_DelveIntro, HollowRockCave_Text_DelveDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, HollowRockCave_EventScript_DelveAgain
 	msgbox HollowRockCave_Text_DelvePostBattle, MSGBOX_AUTOCLOSE
 	end
 
+HollowRockCave_EventScript_DelveAgain::
+	goto_if_set FLAG_DAILY_REMATCH_DELVE, HollowRockCave_EventScript_DelveNotNow
+	msgbox HollowRockCave_Text_DelveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowRockCave_EventScript_DelveNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_DELVE_2, HollowRockCave_Text_DelveDefeat
+	setflag FLAG_DAILY_REMATCH_DELVE
+	return
+
+HollowRockCave_EventScript_DelveNotNow::
+	return
+
 HollowRockCave_EventScript_Crag::
 	trainerbattle_single TRAINER_LUMARA_CRAG, HollowRockCave_Text_CragIntro, HollowRockCave_Text_CragDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, HollowRockCave_EventScript_CragAgain
 	msgbox HollowRockCave_Text_CragPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+HollowRockCave_EventScript_CragAgain::
+	goto_if_set FLAG_DAILY_REMATCH_CRAG, HollowRockCave_EventScript_CragNotNow
+	msgbox HollowRockCave_Text_CragAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowRockCave_EventScript_CragNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_CRAG_2, HollowRockCave_Text_CragDefeat
+	setflag FLAG_DAILY_REMATCH_CRAG
+	return
+
+HollowRockCave_EventScript_CragNotNow::
+	return
 
 HollowRockCave_EventScript_TideStone::
 	lockall
@@ -43,6 +82,10 @@ HollowRockCave_Text_FlintPostBattle:
 	.string "The miner outside swears there's\n"
 	.string "treasure in here.$"
 
+HollowRockCave_Text_FlintAgain:
+	.string "I dug a deeper hole and found a\n"
+	.string "better team! Want a go?$"
+
 HollowRockCave_Text_DelveIntro:
 	.string "Those marks on the wall? They're\n"
 	.string "looking at us!$"
@@ -54,6 +97,10 @@ HollowRockCave_Text_DelvePostBattle:
 	.string "The old stone is up the steps. I\n"
 	.string "can't read a word of it.$"
 
+HollowRockCave_Text_DelveAgain:
+	.string "The marks told me you'd come back!\n"
+	.string "Shall we?$"
+
 HollowRockCave_Text_CragIntro:
 	.string "I came for the peace and quiet.\n"
 	.string "Then YOU came.$"
@@ -64,6 +111,9 @@ HollowRockCave_Text_CragDefeat:
 HollowRockCave_Text_CragPostBattle:
 	.string "Echo! …echo… See? Best company\n"
 	.string "there is.$"
+
+HollowRockCave_Text_CragAgain:
+	.string "Hmph. It got too quiet. Battle?$"
 
 HollowRockCave_Text_TideStone:
 	.string "An old stone, smoothed by the\n"

@@ -31,6 +31,12 @@ void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
+#if MERGED_REGIONS
+    // The game starts in Kanto, far from the wall clock in Hoenn that normally sets the time,
+    // so without this nothing daily would ever happen and no berries would grow.
+    if (!FlagGet(FLAG_SYS_CLOCK_SET))
+        InitTimeBasedEvents();
+#endif
     if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
     {
         RtcCalcLocalTime();

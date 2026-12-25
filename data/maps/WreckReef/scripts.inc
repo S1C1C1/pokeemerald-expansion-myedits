@@ -4,17 +4,67 @@ WreckReef_MapScripts::
 
 WreckReef_EventScript_Nereid::
 	trainerbattle_single TRAINER_LUMARA_NEREID, WreckReef_Text_NereidIntro, WreckReef_Text_NereidDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, WreckReef_EventScript_NereidAgain
 	msgbox WreckReef_Text_NereidPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+WreckReef_EventScript_NereidAgain::
+	goto_if_set FLAG_DAILY_REMATCH_NEREID, WreckReef_EventScript_NereidNotNow
+	msgbox WreckReef_Text_NereidAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WreckReef_EventScript_NereidNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_NEREID_2, WreckReef_Text_NereidDefeat
+	setflag FLAG_DAILY_REMATCH_NEREID
+	return
+
+WreckReef_EventScript_NereidNotNow::
+	return
+
 WreckReef_EventScript_Bosun::
 	trainerbattle_single TRAINER_LUMARA_BOSUN, WreckReef_Text_BosunIntro, WreckReef_Text_BosunDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, WreckReef_EventScript_BosunAgain
 	msgbox WreckReef_Text_BosunPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+WreckReef_EventScript_BosunAgain::
+	goto_if_set FLAG_DAILY_REMATCH_BOSUN, WreckReef_EventScript_BosunNotNow
+	msgbox WreckReef_Text_BosunAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WreckReef_EventScript_BosunNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_BOSUN_2, WreckReef_Text_BosunDefeat
+	setflag FLAG_DAILY_REMATCH_BOSUN
+	return
+
+WreckReef_EventScript_BosunNotNow::
+	return
+
+WreckReef_EventScript_Prize::
+	goto_if_set FLAG_DAILY_PRIZE_WRECK_REEF, WreckReef_EventScript_PrizeDone
+	goto_if_unset FLAG_DAILY_REMATCH_NEREID, WreckReef_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_BOSUN, WreckReef_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_KEEL, WreckReef_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_HAUNT, WreckReef_EventScript_PrizeWaits
+	msgbox WreckReef_Text_PrizeWon, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, WreckReef_EventScript_PrizeFull
+	setflag FLAG_DAILY_PRIZE_WRECK_REEF
+	return
+
+WreckReef_EventScript_PrizeWaits::
+	msgbox WreckReef_Text_PrizeAsk, MSGBOX_DEFAULT
+	return
+
+WreckReef_EventScript_PrizeFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	return
+
+WreckReef_EventScript_PrizeDone::
+	return
 
 WreckReef_EventScript_OldHand::
 	lock
 	faceplayer
+	call_if_set FLAG_LUMARA_CHAMPION, WreckReef_EventScript_Prize
 	goto_if_set FLAG_DUSKMOOR_LAMP_LIT, WreckReef_EventScript_OldHandLit
 	msgbox WreckReef_Text_OldHand, MSGBOX_DEFAULT
 	release
@@ -47,6 +97,10 @@ WreckReef_Text_NereidPostBattle:
 	.string "At low tide you can walk right up\n"
 	.string "to the wreck.$"
 
+WreckReef_Text_NereidAgain:
+	.string "The reef's still hungry! Are you\n"
+	.string "brave enough to go again?$"
+
 WreckReef_Text_BosunIntro:
 	.string "This wreck's taken! Finders\n"
 	.string "keepers!$"
@@ -58,6 +112,10 @@ WreckReef_Text_BosunPostBattle:
 	.string "Fine, look around. The good\n"
 	.string "stuff's in the captain's office\l"
 	.string "anyway.$"
+
+WreckReef_Text_BosunAgain:
+	.string "This wreck's still taken! Want to\n"
+	.string "fight me for it?$"
 
 WreckReef_Text_OldHand:
 	.string "I sailed on that ship. We ran onto\n"
@@ -76,6 +134,18 @@ WreckReef_Text_OldHandLit:
 	.string "about our ship. He didn't say a\l"
 	.string "word for a long time.\p"
 	.string "Then he thanked me.$"
+
+WreckReef_Text_PrizeAsk:
+	.string "Everyone out here wants a rematch\n"
+	.string "with the CHAMPION!\p"
+	.string "Beat all four of them today, and\n"
+	.string "I'll have something for you.$"
+
+WreckReef_Text_PrizeWon:
+	.string "All four in one day? That's a\n"
+	.string "CHAMPION for you!\p"
+	.string "Here, this is yours. Come back\n"
+	.string "tomorrow, won't you?$"
 
 WreckReef_Text_TideStone:
 	.string "An old stone, smoothed by the\n"

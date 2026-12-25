@@ -4,22 +4,85 @@ StarfallIsle_MapScripts::
 
 StarfallIsle_EventScript_Skye::
 	trainerbattle_single TRAINER_LUMARA_SKYE, StarfallIsle_Text_SkyeIntro, StarfallIsle_Text_SkyeDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, StarfallIsle_EventScript_SkyeAgain
 	msgbox StarfallIsle_Text_SkyePostBattle, MSGBOX_AUTOCLOSE
 	end
 
+StarfallIsle_EventScript_SkyeAgain::
+	goto_if_set FLAG_DAILY_REMATCH_SKYE, StarfallIsle_EventScript_SkyeNotNow
+	msgbox StarfallIsle_Text_SkyeAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StarfallIsle_EventScript_SkyeNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_SKYE_2, StarfallIsle_Text_SkyeDefeat
+	setflag FLAG_DAILY_REMATCH_SKYE
+	return
+
+StarfallIsle_EventScript_SkyeNotNow::
+	return
+
 StarfallIsle_EventScript_Torrent::
 	trainerbattle_single TRAINER_LUMARA_TORRENT, StarfallIsle_Text_TorrentIntro, StarfallIsle_Text_TorrentDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, StarfallIsle_EventScript_TorrentAgain
 	msgbox StarfallIsle_Text_TorrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+StarfallIsle_EventScript_TorrentAgain::
+	goto_if_set FLAG_DAILY_REMATCH_TORRENT, StarfallIsle_EventScript_TorrentNotNow
+	msgbox StarfallIsle_Text_TorrentAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StarfallIsle_EventScript_TorrentNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_TORRENT_2, StarfallIsle_Text_TorrentDefeat
+	setflag FLAG_DAILY_REMATCH_TORRENT
+	return
+
+StarfallIsle_EventScript_TorrentNotNow::
+	return
+
 StarfallIsle_EventScript_Astra::
 	trainerbattle_single TRAINER_LUMARA_ASTRA, StarfallIsle_Text_AstraIntro, StarfallIsle_Text_AstraDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, StarfallIsle_EventScript_AstraAgain
 	msgbox StarfallIsle_Text_AstraPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+StarfallIsle_EventScript_AstraAgain::
+	goto_if_set FLAG_DAILY_REMATCH_ASTRA, StarfallIsle_EventScript_AstraNotNow
+	msgbox StarfallIsle_Text_AstraAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StarfallIsle_EventScript_AstraNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_ASTRA_2, StarfallIsle_Text_AstraDefeat
+	setflag FLAG_DAILY_REMATCH_ASTRA
+	return
+
+StarfallIsle_EventScript_AstraNotNow::
+	return
+
+StarfallIsle_EventScript_Prize::
+	goto_if_set FLAG_DAILY_PRIZE_STARFALL_ISLE, StarfallIsle_EventScript_PrizeDone
+	goto_if_unset FLAG_DAILY_REMATCH_SKYE, StarfallIsle_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_TORRENT, StarfallIsle_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_ASTRA, StarfallIsle_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_COMET, StarfallIsle_EventScript_PrizeWaits
+	msgbox StarfallIsle_Text_PrizeWon, MSGBOX_DEFAULT
+	giveitem ITEM_COMET_SHARD
+	goto_if_eq VAR_RESULT, FALSE, StarfallIsle_EventScript_PrizeFull
+	setflag FLAG_DAILY_PRIZE_STARFALL_ISLE
+	return
+
+StarfallIsle_EventScript_PrizeWaits::
+	msgbox StarfallIsle_Text_PrizeAsk, MSGBOX_DEFAULT
+	return
+
+StarfallIsle_EventScript_PrizeFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	return
+
+StarfallIsle_EventScript_PrizeDone::
+	return
 
 StarfallIsle_EventScript_Stella::
 	lock
 	faceplayer
+	call_if_set FLAG_LUMARA_CHAMPION, StarfallIsle_EventScript_Prize
 	call_if_unset FLAG_RECEIVED_STARFALL_GIFT, StarfallIsle_EventScript_StellaMeets
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -62,6 +125,10 @@ StarfallIsle_Text_SkyePostBattle:
 	.string "They say something very big fell\n"
 	.string "on that island.$"
 
+StarfallIsle_Text_SkyeAgain:
+	.string "The stars are out in the water\n"
+	.string "again! One more battle under them?$"
+
 StarfallIsle_Text_TorrentIntro:
 	.string "Strong currents make strong\n"
 	.string "swimmers!$"
@@ -73,6 +140,10 @@ StarfallIsle_Text_TorrentPostBattle:
 	.string "Next stop, SUMMIT ISLE. The long\n"
 	.string "way around!$"
 
+StarfallIsle_Text_TorrentAgain:
+	.string "I swam against the current all\n"
+	.string "year! Want to test me?$"
+
 StarfallIsle_Text_AstraIntro:
 	.string "The crater hums. I tuned my team\n"
 	.string "to it.$"
@@ -83,6 +154,10 @@ StarfallIsle_Text_AstraDefeat:
 StarfallIsle_Text_AstraPostBattle:
 	.string "It's a sad note. It got a little\n"
 	.string "happier lately.$"
+
+StarfallIsle_Text_AstraAgain:
+	.string "I hear a new note in the crater.\n"
+	.string "Shall we play it together?$"
 
 StarfallIsle_Text_Stella:
 	.string "STELLA: Oh! Company! I study the\n"
@@ -103,3 +178,15 @@ StarfallIsle_Text_StellaCalm:
 	.string "glow the moment LUMBRAL calmed\l"
 	.string "down.\p"
 	.string "As if the star were saying hello.$"
+
+StarfallIsle_Text_PrizeAsk:
+	.string "STELLA: Everyone out here wants a\n"
+	.string "rematch with the CHAMPION!\p"
+	.string "Beat all four of them today, and\n"
+	.string "I'll have something for you.$"
+
+StarfallIsle_Text_PrizeWon:
+	.string "STELLA: All four in one day?\n"
+	.string "That's a CHAMPION for you!\p"
+	.string "Here, this is yours. Come back\n"
+	.string "tomorrow, won't you?$"

@@ -4,12 +4,49 @@ HollowRock_MapScripts::
 
 HollowRock_EventScript_Slate::
 	trainerbattle_single TRAINER_LUMARA_SLATE, HollowRock_Text_SlateIntro, HollowRock_Text_SlateDefeat
+	call_if_set FLAG_LUMARA_CHAMPION, HollowRock_EventScript_SlateAgain
 	msgbox HollowRock_Text_SlatePostBattle, MSGBOX_AUTOCLOSE
 	end
+
+HollowRock_EventScript_SlateAgain::
+	goto_if_set FLAG_DAILY_REMATCH_SLATE, HollowRock_EventScript_SlateNotNow
+	msgbox HollowRock_Text_SlateAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowRock_EventScript_SlateNotNow
+	closemessage
+	trainerbattle_no_intro TRAINER_LUMARA_SLATE_2, HollowRock_Text_SlateDefeat
+	setflag FLAG_DAILY_REMATCH_SLATE
+	return
+
+HollowRock_EventScript_SlateNotNow::
+	return
+
+HollowRock_EventScript_Prize::
+	goto_if_set FLAG_DAILY_PRIZE_HOLLOW_ROCK, HollowRock_EventScript_PrizeDone
+	goto_if_unset FLAG_DAILY_REMATCH_SLATE, HollowRock_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_FLINT, HollowRock_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_DELVE, HollowRock_EventScript_PrizeWaits
+	goto_if_unset FLAG_DAILY_REMATCH_CRAG, HollowRock_EventScript_PrizeWaits
+	msgbox HollowRock_Text_PrizeWon, MSGBOX_DEFAULT
+	giveitem ITEM_NUGGET
+	goto_if_eq VAR_RESULT, FALSE, HollowRock_EventScript_PrizeFull
+	setflag FLAG_DAILY_PRIZE_HOLLOW_ROCK
+	return
+
+HollowRock_EventScript_PrizeWaits::
+	msgbox HollowRock_Text_PrizeAsk, MSGBOX_DEFAULT
+	return
+
+HollowRock_EventScript_PrizeFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	return
+
+HollowRock_EventScript_PrizeDone::
+	return
 
 HollowRock_EventScript_Miner::
 	lock
 	faceplayer
+	call_if_set FLAG_LUMARA_CHAMPION, HollowRock_EventScript_Prize
 	goto_if_set FLAG_RECEIVED_HOLLOW_ROCK_GIFT, HollowRock_EventScript_MinerAfter
 	msgbox HollowRock_Text_Miner, MSGBOX_DEFAULT
 	giveitem ITEM_EVIOLITE
@@ -37,6 +74,22 @@ HollowRock_Text_SlateDefeat:
 HollowRock_Text_SlatePostBattle:
 	.string "Bring a light heart. The cave's\n"
 	.string "plenty dark.$"
+
+HollowRock_Text_SlateAgain:
+	.string "The rock's humming again! It wants\n"
+	.string "a battle! So do I!$"
+
+HollowRock_Text_PrizeAsk:
+	.string "Everyone out here wants a rematch\n"
+	.string "with the CHAMPION!\p"
+	.string "Beat all four of them today, and\n"
+	.string "I'll have something for you.$"
+
+HollowRock_Text_PrizeWon:
+	.string "All four in one day? That's a\n"
+	.string "CHAMPION for you!\p"
+	.string "Here, this is yours. Come back\n"
+	.string "tomorrow, won't you?$"
 
 HollowRock_Text_Miner:
 	.string "Forty years I've dug here. Know\n"

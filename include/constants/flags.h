@@ -1593,31 +1593,31 @@
 #define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
-#define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
-#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
-#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
-#define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag
-#define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
-#define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
-#define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Unused Flag
-#define FLAG_UNUSED_0x94C                           (DAILY_FLAGS_START + 0x2C) // Unused Flag
-#define FLAG_UNUSED_0x94D                           (DAILY_FLAGS_START + 0x2D) // Unused Flag
+#define FLAG_DAILY_REMATCH_PETRA                    (DAILY_FLAGS_START + 0x15)
+#define FLAG_DAILY_REMATCH_CALLUM                   (DAILY_FLAGS_START + 0x16)
+#define FLAG_DAILY_REMATCH_LINNEA                   (DAILY_FLAGS_START + 0x17)
+#define FLAG_DAILY_REMATCH_BRIAR                    (DAILY_FLAGS_START + 0x18)
+#define FLAG_DAILY_REMATCH_ISLET                    (DAILY_FLAGS_START + 0x19)
+#define FLAG_DAILY_REMATCH_RIPLEY                   (DAILY_FLAGS_START + 0x1A)
+#define FLAG_DAILY_REMATCH_SANDRA                   (DAILY_FLAGS_START + 0x1B)
+#define FLAG_DAILY_REMATCH_BRINE                    (DAILY_FLAGS_START + 0x1C)
+#define FLAG_DAILY_REMATCH_SLATE                    (DAILY_FLAGS_START + 0x1D)
+#define FLAG_DAILY_REMATCH_FLINT                    (DAILY_FLAGS_START + 0x1E)
+#define FLAG_DAILY_REMATCH_DELVE                    (DAILY_FLAGS_START + 0x1F)
+#define FLAG_DAILY_REMATCH_CRAG                     (DAILY_FLAGS_START + 0x20)
+#define FLAG_DAILY_REMATCH_NEREID                   (DAILY_FLAGS_START + 0x21)
+#define FLAG_DAILY_REMATCH_BOSUN                    (DAILY_FLAGS_START + 0x22)
+#define FLAG_DAILY_REMATCH_KEEL                     (DAILY_FLAGS_START + 0x23)
+#define FLAG_DAILY_REMATCH_HAUNT                    (DAILY_FLAGS_START + 0x24)
+#define FLAG_DAILY_REMATCH_SKYE                     (DAILY_FLAGS_START + 0x25)
+#define FLAG_DAILY_REMATCH_TORRENT                  (DAILY_FLAGS_START + 0x26)
+#define FLAG_DAILY_REMATCH_ASTRA                    (DAILY_FLAGS_START + 0x27)
+#define FLAG_DAILY_REMATCH_COMET                    (DAILY_FLAGS_START + 0x28)
+#define FLAG_DAILY_PRIZE_BLOSSOM_ISLE               (DAILY_FLAGS_START + 0x29)
+#define FLAG_DAILY_PRIZE_TIDEPOOL_CAY               (DAILY_FLAGS_START + 0x2A)
+#define FLAG_DAILY_PRIZE_HOLLOW_ROCK                (DAILY_FLAGS_START + 0x2B)
+#define FLAG_DAILY_PRIZE_WRECK_REEF                 (DAILY_FLAGS_START + 0x2C)
+#define FLAG_DAILY_PRIZE_STARFALL_ISLE              (DAILY_FLAGS_START + 0x2D)
 #define FLAG_UNUSED_0x94E                           (DAILY_FLAGS_START + 0x2E) // Unused Flag
 #define FLAG_UNUSED_0x94F                           (DAILY_FLAGS_START + 0x2F) // Unused Flag
 #define FLAG_UNUSED_0x950                           (DAILY_FLAGS_START + 0x30) // Unused Flag

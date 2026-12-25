@@ -87,9 +87,64 @@ LAND = {    # map constant -> (lowest level, highest level, twelve land slots or
     "STARFALL_CRATER": (33, 36, "CLEFAIRY UNOWN MUNNA CLEFAIRY UNOWN CLEFFA CETODDLE MUNNA CETODDLE DITTO SMEARGLE MILCERY", False),
 }
 
+# After the Lumara League every trainer out here wants one rematch a day. They fill the gap up to the leaders' rematches (Lv. 58+).
+# isle -> level of the strongest, today's prize, {trainer: (team, weakest first; what they ask)}
+REMATCHES = {
+    "BLOSSOM_ISLE": (46, "PP_UP", {
+        "PETRA": ("Luvdisc Lombre Lumineon Starmie", "You again! I've been practicing my kick. Battle me?"),
+        "CALLUM": ("Shellder Staryu Pelipper Lanturn", "Lap forty! Want to race? No? Then how about a battle?"),
+        "LINNEA": ("Cottonee Sunflora Bellossom Lilligant", "My garden's in full bloom now! Would you like to see?"),
+        "BRIAR": ("Shelmet Karrablast Exeggutor Accelgor", "They grew up! All of them! Want to meet them?")}),
+    "TIDEPOOL_CAY": (48, "PEARL_STRING", {
+        "ISLET": ("Clamperl Corsola Lombre Wishiwashi", "WISHIWASHI came back, and it brought friends! Wanna play?"),
+        "RIPLEY": ("Lombre Staryu Golduck Ludicolo", "The current's twice as strong today! Ready to go under?"),
+        "SANDRA": ("Luvdisc Pelipper Shellder Milotic", "Mmm? Oh, it's you. One battle, and then back to floating?"),
+        "BRINE": ("Shellder Whiscash Clamperl Cloyster", "I finally caught the big one! Care to see how big?")}),
+    "HOLLOW_ROCK": (50, "NUGGET", {
+        "SLATE": ("Lombre Staryu Lanturn Starmie", "The rock's humming again! It wants a battle! So do I!"),
+        "FLINT": ("Slugma Graveler Magcargo Camerupt", "I dug a deeper hole and found a better team! Want a go?"),
+        "DELVE": ("Unown Smeargle Baltoy Claydol", "The marks told me you'd come back! Shall we?"),
+        "CRAG": ("Roggenrola Magcargo Boldore Gigalith", "Hmph. It got too quiet. Battle?")}),
+    "WRECK_REEF": (52, "RARE_CANDY", {
+        "NEREID": ("Luvdisc Clamperl Gorebyss Milotic", "The reef's still hungry! Are you brave enough to go again?"),
+        "BOSUN": ("Lombre Staryu Pelipper Ludicolo", "This wreck's still taken! Want to fight me for it?"),
+        "KEEL": ("Shellder Pelipper Wishiwashi Walrein", "Halt! Again! I still guard this deck! Have at you?"),
+        "HAUNT": ("Phantump Sinistea Pumpkaboo Dusclops", "Knock, knock. It's a rematch. Will you let it in?")}),
+    "STARFALL_ISLE": (56, "COMET_SHARD", {
+        "SKYE": ("Luvdisc Staryu Lanturn Starmie", "The stars are out in the water again! One more battle under them?"),
+        "TORRENT": ("Lombre Wishiwashi Golduck Gyarados", "I swam against the current all year! Want to test me?"),
+        "ASTRA": ("Unown Clefairy Musharna Gardevoir", "I hear a new note in the crater. Shall we play it together?"),
+        "COMET": ("Minccino Ditto Clefable Metang", "Something new fell from the sky! Want to battle it?")}),
+}
+
 
 def trainers():
-    return [("LUMARA_" + t[0], t[0]) + t[1:] + (False, dict(iv=6)) for t in TRAINERS]
+    new = []
+    for ace, _, foes in REMATCHES.values():
+        for key, (team, _) in foes.items():
+            t = next(t for t in TRAINERS if t[0] == key)
+            new.append(("LUMARA_%s_2" % key, key) + t[1:5] + ([(m, ace - i) for m, i in zip(team.split(), (3, 2, 1, 0))], True, dict(iv=12, rematch=True)))
+    return [("LUMARA_" + t[0], t[0]) + t[1:] + (False, dict(iv=6)) for t in TRAINERS] + new
+
+
+def daily_flags():
+    return ["FLAG_DAILY_REMATCH_" + k for _, _, foes in REMATCHES.values() for k in foes] + ["FLAG_DAILY_PRIZE_" + c for c in REMATCHES]
+
+
+def prize(s, isle, name):
+    """What an isle's host says and gives a champion each day, before their usual business."""
+    _, item, foes = REMATCHES[isle]
+    E = s.name + "_EventScript_Prize"
+    who = name + ": " if name else ""
+    ask = s.say("PrizeAsk", [who + "Everyone out here wants a rematch with the CHAMPION!", "Beat all four of them today, and I'll have something for you."])
+    won = s.say("PrizeWon", [who + "All four in one day? That's a CHAMPION for you!", "Here, this is yours. Come back tomorrow, won't you?"])
+    s.code("EventScript_Prize", "goto_if_set FLAG_DAILY_PRIZE_%s, %sDone" % (isle, E),
+           *["goto_if_unset FLAG_DAILY_REMATCH_%s, %sWaits" % (k, E) for k in foes], box(won), "giveitem ITEM_" + item,
+           "goto_if_eq VAR_RESULT, FALSE, %sFull" % E, "setflag FLAG_DAILY_PRIZE_" + isle, "return")
+    s.code("EventScript_PrizeWaits", box(ask), "return")
+    s.code("EventScript_PrizeFull", "msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT", "return")
+    s.code("EventScript_PrizeDone", "return")
+    return "call_if_set FLAG_LUMARA_CHAMPION, " + E
 
 
 def camel(const):
@@ -311,18 +366,18 @@ def box(text):
     return "msgbox %s, MSGBOX_DEFAULT" % text
 
 
-def rest(s, label, before, after, also=()):
+def rest(s, label, before, after, first=()):
     """Somebody who lets the player's team rest."""
-    s.code("EventScript_" + label, "lock", "faceplayer", box(s.say(label, before)), "closemessage", "fadescreen FADE_TO_BLACK",
-           "special HealPlayerParty", "playfanfare MUS_HEAL", "waitfanfare", "fadescreen FADE_FROM_BLACK", *also,
+    s.code("EventScript_" + label, "lock", "faceplayer", *first, box(s.say(label, before)), "closemessage", "fadescreen FADE_TO_BLACK",
+           "special HealPlayerParty", "playfanfare MUS_HEAL", "waitfanfare", "fadescreen FADE_FROM_BLACK",
            box(s.say(label + "Rested", after)), "release", "end")
     return "%s_EventScript_%s" % (s.name, label)
 
 
-def giver(s, label, flag, item, before, after):
+def giver(s, label, flag, item, before, after, first=()):
     """Somebody with one gift; a full bag leaves it for later."""
     E = "%s_EventScript_%s" % (s.name, label)
-    s.code("EventScript_" + label, "lock", "faceplayer", "goto_if_set %s, %sAfter" % (flag, E), box(s.say(label, before)),
+    s.code("EventScript_" + label, "lock", "faceplayer", *first, "goto_if_set %s, %sAfter" % (flag, E), box(s.say(label, before)),
            "giveitem ITEM_" + item, "goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull", "setflag " + flag, "goto %sAfter" % E)
     s.code("EventScript_%sAfter" % label, box(s.say(label + "After", after)), "release", "end")
     return E
@@ -368,7 +423,7 @@ def maps(built, Script, fix_elevation):
         return Script(camel(const)), []
 
     def foe(s, objects, key, x, y, facing, sight=3):
-        objects.append(obj(GFX[key], x, y, s.trainer(key, *TALK[key]), facing, trainer_type="TRAINER_TYPE_NORMAL", sight=str(sight)))
+        objects.append(obj(GFX[key], x, y, s.trainer(key, *TALK[key], again=next(f[key][1] for _, _, f in REMATCHES.values() if key in f)), facing, trainer_type="TRAINER_TYPE_NORMAL", sight=str(sight)))
 
     def stone(s, objects, n, x, y):
         t = s.say("TideStone", ["An old stone, smoothed by the tide. There's writing on it.", "“%s”" % STONES[n]])
@@ -396,7 +451,8 @@ def maps(built, Script, fix_elevation):
     s, o = start("BLOSSOM_COTTAGE")
     o.append(obj("OBJ_EVENT_GFX_OLD_WOMAN", 7, 3, rest(s, "Thistle", [
         "THISTLE: Goodness, a visitor! Did you swim? You did, didn't you.", "Sit down, all of you. I'll put the kettle on."],
-        ["THISTLE: There. Nobody leaves my cottage tired.", "If you like flowers, go and look behind the trees. That's the oldest part of my garden."]), D))
+        ["THISTLE: There. Nobody leaves my cottage tired.", "If you like flowers, go and look behind the trees. That's the oldest part of my garden."],
+        [prize(s, "BLOSSOM_ISLE", "THISTLE")]), D))
     finish("BLOSSOM_COTTAGE", s, o, "LAYOUT_HOUSE3", "MUS_ROUTE119", "MAP_TYPE_INDOOR",
            [warp(3, 7, "MAP_BLOSSOM_ISLE", 0), warp(4, 7, "MAP_BLOSSOM_ISLE", 0)], sec="BLOSSOM_ISLE", show_name=False, cycling=False)
     s, o = start("BLOSSOM_GLADE")
@@ -415,7 +471,7 @@ def maps(built, Script, fix_elevation):
     foe(s, o, "ISLET", 11, 19, D, 2), foe(s, o, "RIPLEY", 11, 5, R), foe(s, o, "SANDRA", 18, 33, U), foe(s, o, "BRINE", 21, 25, L, 4)
     o.append(obj("OBJ_EVENT_GFX_GIRL_3", 25, 30, giver(s, "Collector", "FLAG_RECEIVED_TIDEPOOL_GIFT", "EXPERT_BELT", [
         "Everything the sea loses ends up on this beach.", "Shoes, hats, a whole piano once. And this belt! It's far too big for me."],
-        ["I put the piano back. The SHELLDER liked it."]), LOOK))
+        ["I put the piano back. The SHELLDER liked it."], [prize(s, "TIDEPOOL_CAY", None)]), LOOK))
     isle("TIDEPOOL_CAY", s, o, 205, [warp(*m.spots["cave"], "MAP_TIDEPOOL_GROTTO", 0)], "MUS_ROUTE118", ("WRECK_REEF", "right"))
     s, o = start("TIDEPOOL_GROTTO")
     stone(s, o, 2, 4, 3)
@@ -428,7 +484,8 @@ def maps(built, Script, fix_elevation):
     foe(s, o, "SLATE", 13, 7, L)
     o.append(obj("OBJ_EVENT_GFX_MAN_2", 17, 18, giver(s, "Miner", "FLAG_RECEIVED_HOLLOW_ROCK_GIFT", "EVIOLITE", [
         "Forty years I've dug here. Know what I found? Rock.", "And one of these. It makes POKéMON that aren't done growing yet a good deal tougher.",
-        "I'm done growing. You take it."], ["Listen. The rock hums when the tide turns. That's why it's hollow, see?", "Or maybe it's the other way around."]), LOOK))
+        "I'm done growing. You take it."], ["Listen. The rock hums when the tide turns. That's why it's hollow, see?", "Or maybe it's the other way around."],
+        [prize(s, "HOLLOW_ROCK", None)]), LOOK))
     isle("HOLLOW_ROCK", s, o, 206, [warp(*m.spots["cave"], "MAP_HOLLOW_ROCK_CAVE", 0)], "MUS_ROUTE110", ("BLOSSOM_ISLE", "left"))
     s, o = start("HOLLOW_ROCK_CAVE")
     foe(s, o, "FLINT", 17, 19, D, 3), foe(s, o, "DELVE", 24, 16, L, 4), foe(s, o, "CRAG", 14, 7, L, 3)
@@ -445,7 +502,7 @@ def maps(built, Script, fix_elevation):
                           "Everybody got off safely. But we could have used that light.", "Tell that to whoever says nobody needed it."])
     b = s.say("OldHandLit", ["You see that glow in the west at night? The lamp at DUSKMOOR is burning again!",
                              "I rowed over and told the keeper about our ship. He didn't say a word for a long time.", "Then he thanked me."])
-    s.code("EventScript_OldHand", "lock", "faceplayer", "goto_if_set FLAG_DUSKMOOR_LAMP_LIT, %sOldHandLit" % E, box(a), "release", "end")
+    s.code("EventScript_OldHand", "lock", "faceplayer", prize(s, "WRECK_REEF", None), "goto_if_set FLAG_DUSKMOOR_LAMP_LIT, %sOldHandLit" % E, box(a), "release", "end")
     s.code("EventScript_OldHandLit", box(b), "release", "end")
     o.append(obj("OBJ_EVENT_GFX_OLD_MAN", 20, 26, E + "OldHand", LOOK))
     stone(s, o, 4, 5, 29)
@@ -483,7 +540,7 @@ def maps(built, Script, fix_elevation):
     b = s.say("StellaRested", ["STELLA: The old stories say a great eel swallowed the star. All that's left is the hole it fell into."])
     c = s.say("StellaCalm", ["STELLA: Something wonderful happened! The crater started to glow the moment LUMBRAL calmed down.",
                              "As if the star were saying hello."])
-    s.code("EventScript_Stella", "lock", "faceplayer", "call_if_unset FLAG_RECEIVED_STARFALL_GIFT, %sStellaMeets" % E, "closemessage",
+    s.code("EventScript_Stella", "lock", "faceplayer", prize(s, "STARFALL_ISLE", "STELLA"), "call_if_unset FLAG_RECEIVED_STARFALL_GIFT, %sStellaMeets" % E, "closemessage",
            "fadescreen FADE_TO_BLACK", "special HealPlayerParty", "playfanfare MUS_HEAL", "waitfanfare", "fadescreen FADE_FROM_BLACK",
            "goto_if_set FLAG_LUMBRAL_CALMED, %sStellaCalm" % E, box(b), "release", "end")
     s.code("EventScript_StellaMeets", box(a), "giveitem ITEM_SCOPE_LENS", "goto_if_eq VAR_RESULT, FALSE, %sStellaKeeps" % E,
