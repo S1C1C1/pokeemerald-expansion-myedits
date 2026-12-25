@@ -77,7 +77,7 @@
 #define FLAG_LUMARA_BADGE08_GET    0x37
 #define FLAG_CHAMPIONS_CUP_PRIZE    0x38 // Received the prize for the first Champions Cup win
 #define FLAG_CHAMPIONS_ALL_LEADERS    0x39 // Received the bonus for beating all 24 leaders again
-#define FLAG_LUMARA_NO_CATCHING    0x3A // Set while battling Necrozma
+#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
@@ -714,7 +714,7 @@
 #define FLAG_RECEIVED_NECROZMA_GIFT    0x293 // Lumara Isles
 #define FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY    0x294 // Lumara Isles
 #define FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE    0x295 // Lumara Isles
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
+#define FLAG_CAUGHT_LUMARA_NECROZMA    0x296 // Lumara Isles
 #define FLAG_UNUSED_0x297  0x297 // Unused Flag
 #define FLAG_UNUSED_0x298  0x298 // Unused Flag
 #define FLAG_UNUSED_0x299  0x299 // Unused Flag

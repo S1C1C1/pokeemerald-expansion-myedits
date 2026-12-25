@@ -115,7 +115,7 @@
     },
     {
       "local_id": "LOCALID_ROUTE207_GLOAM_2",
-      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_F",
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_ADMIN_F",
       "x": 15,
       "y": 4,
       "elevation": 3,

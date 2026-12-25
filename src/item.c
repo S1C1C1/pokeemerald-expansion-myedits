@@ -63,32 +63,39 @@ const struct TmHmIndexKey gTMHMItemMoveIds[NUM_ALL_MACHINES + 1] =
 #undef UNPACK_TM_ITEM_ID
 #undef UNPACK_HM_ITEM_ID
 
+static inline struct ItemSlot *NONNULL BagPocket_GetSlotPtr(struct BagPocket *pocket, u32 pocketPos)
+{
+    if (pocket->extraSlots != NULL && pocketPos >= pocket->baseCapacity)
+        return &pocket->extraSlots[pocketPos - pocket->baseCapacity];
+    return &pocket->itemSlots[pocketPos];
+}
+
 static inline struct ItemSlot NONNULL BagPocket_GetSlotDataGeneric(struct BagPocket *pocket, u32 pocketPos)
 {
     return (struct ItemSlot) {
-        .itemId = pocket->itemSlots[pocketPos].itemId,
-        .quantity = pocket->itemSlots[pocketPos].quantity ^ gSaveBlock2Ptr->encryptionKey,
+        .itemId = BagPocket_GetSlotPtr(pocket, pocketPos)->itemId,
+        .quantity = BagPocket_GetSlotPtr(pocket, pocketPos)->quantity ^ gSaveBlock2Ptr->encryptionKey,
     };
 }
 
 static inline struct ItemSlot NONNULL BagPocket_GetSlotDataPC(struct BagPocket *pocket, u32 pocketPos)
 {
     return (struct ItemSlot) {
-        .itemId = pocket->itemSlots[pocketPos].itemId,
-        .quantity = pocket->itemSlots[pocketPos].quantity,
+        .itemId = BagPocket_GetSlotPtr(pocket, pocketPos)->itemId,
+        .quantity = BagPocket_GetSlotPtr(pocket, pocketPos)->quantity,
     };
 }
 
 static inline void NONNULL BagPocket_SetSlotDataGeneric(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
 {
-    pocket->itemSlots[pocketPos].itemId = newSlot.itemId;
-    pocket->itemSlots[pocketPos].quantity = newSlot.quantity ^ gSaveBlock2Ptr->encryptionKey;
+    BagPocket_GetSlotPtr(pocket, pocketPos)->itemId = newSlot.itemId;
+    BagPocket_GetSlotPtr(pocket, pocketPos)->quantity = newSlot.quantity ^ gSaveBlock2Ptr->encryptionKey;
 }
 
 static inline void NONNULL BagPocket_SetSlotDataPC(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
 {
-    pocket->itemSlots[pocketPos].itemId = newSlot.itemId;
-    pocket->itemSlots[pocketPos].quantity = newSlot.quantity;
+    BagPocket_GetSlotPtr(pocket, pocketPos)->itemId = newSlot.itemId;
+    BagPocket_GetSlotPtr(pocket, pocketPos)->quantity = newSlot.quantity;
 }
 
 struct ItemSlot NONNULL BagPocket_GetSlotData(struct BagPocket *pocket, u32 pocketPos)
@@ -138,29 +145,39 @@ void ApplyNewEncryptionKeyToBagItems(u32 newKey)
     for (pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
     {
         for (item = ITEM_NONE; item < gBagPockets[pocketId].capacity; item++)
-            ApplyNewEncryptionKeyToHword(&(gBagPockets[pocketId].itemSlots[item].quantity), newKey);
+            ApplyNewEncryptionKeyToHword(&BagPocket_GetSlotPtr(&gBagPockets[pocketId], item)->quantity, newKey);
     }
 }
 
 void SetBagItemsPointers(void)
 {
     gBagPockets[POCKET_ITEMS].itemSlots = gSaveBlock1Ptr->bag.items;
+    gBagPockets[POCKET_ITEMS].extraSlots = gSaveBlock3Ptr->bagExtra.items;
+    gBagPockets[POCKET_ITEMS].baseCapacity = BAG_ITEMS_BASE_COUNT;
     gBagPockets[POCKET_ITEMS].capacity = BAG_ITEMS_COUNT;
     gBagPockets[POCKET_ITEMS].id = POCKET_ITEMS;
 
     gBagPockets[POCKET_KEY_ITEMS].itemSlots = gSaveBlock1Ptr->bag.keyItems;
+    gBagPockets[POCKET_KEY_ITEMS].extraSlots = gSaveBlock3Ptr->bagExtra.keyItems;
+    gBagPockets[POCKET_KEY_ITEMS].baseCapacity = BAG_KEYITEMS_BASE_COUNT;
     gBagPockets[POCKET_KEY_ITEMS].capacity = BAG_KEYITEMS_COUNT;
     gBagPockets[POCKET_KEY_ITEMS].id = POCKET_KEY_ITEMS;
 
     gBagPockets[POCKET_POKE_BALLS].itemSlots = gSaveBlock1Ptr->bag.pokeBalls;
+    gBagPockets[POCKET_POKE_BALLS].extraSlots = gSaveBlock3Ptr->bagExtra.pokeBalls;
+    gBagPockets[POCKET_POKE_BALLS].baseCapacity = BAG_POKEBALLS_BASE_COUNT;
     gBagPockets[POCKET_POKE_BALLS].capacity = BAG_POKEBALLS_COUNT;
     gBagPockets[POCKET_POKE_BALLS].id = POCKET_POKE_BALLS;
 
     gBagPockets[POCKET_TM_HM].itemSlots = gSaveBlock1Ptr->bag.TMsHMs;
+    gBagPockets[POCKET_TM_HM].extraSlots = gSaveBlock3Ptr->bagExtra.TMsHMs;
+    gBagPockets[POCKET_TM_HM].baseCapacity = BAG_TMHM_BASE_COUNT;
     gBagPockets[POCKET_TM_HM].capacity = BAG_TMHM_COUNT;
     gBagPockets[POCKET_TM_HM].id = POCKET_TM_HM;
 
     gBagPockets[POCKET_BERRIES].itemSlots = gSaveBlock1Ptr->bag.berries;
+    gBagPockets[POCKET_BERRIES].extraSlots = gSaveBlock3Ptr->bagExtra.berries;
+    gBagPockets[POCKET_BERRIES].baseCapacity = BAG_BERRIES_BASE_COUNT;
     gBagPockets[POCKET_BERRIES].capacity = BAG_BERRIES_COUNT;
     gBagPockets[POCKET_BERRIES].id = POCKET_BERRIES;
 }
@@ -560,6 +577,7 @@ void MoveItemSlotInPC(struct ItemSlot *itemSlots, u32 from, u32 to)
 void ClearBag(void)
 {
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    memset(&gSaveBlock3Ptr->bagExtra, 0, sizeof(struct BagExtra));
 }
 
 static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)

@@ -7241,7 +7241,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamMemberM = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_MagmaMemberM,
+    .images = sPicTable_GloamMemberM,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamMemberF = {
@@ -7259,12 +7259,12 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamMemberF = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_MagmaMemberF,
+    .images = sPicTable_GloamMemberF,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamLeader = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_GLOAM_LEADER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GLOAM,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
@@ -7277,5 +7277,41 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamLeader = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_Drake,
+    .images = sPicTable_GloamLeader,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamAdminM = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GLOAM,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_GloamAdminM,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GloamAdminF = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GLOAM,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_GloamAdminF,
 };

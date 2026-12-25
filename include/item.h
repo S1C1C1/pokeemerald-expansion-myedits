@@ -92,6 +92,8 @@ struct ItemInfo
 struct ALIGNED(2) BagPocket
 {
     struct ItemSlot *itemSlots;
+    struct ItemSlot *extraSlots; // Slots from baseCapacity on. NULL if the pocket is a single array
+    u16 baseCapacity;
     u16 capacity:10;
     enum Pocket id:6;
 };

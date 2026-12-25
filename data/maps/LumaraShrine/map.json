@@ -59,7 +59,7 @@
     },
     {
       "local_id": "LOCALID_SHRINE_VESPER",
-      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_F",
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_ADMIN_F",
       "x": 9,
       "y": 7,
       "elevation": 3,

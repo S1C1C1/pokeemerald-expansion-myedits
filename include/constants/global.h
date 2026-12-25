@@ -114,11 +114,19 @@ enum Language
 #define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
 
 // Bag constants
-#define BAG_ITEMS_COUNT 30
-#define BAG_KEYITEMS_COUNT 30
-#define BAG_POKEBALLS_COUNT 16
-#define BAG_TMHM_COUNT 64
-#define BAG_BERRIES_COUNT 46
+// Slots stored in SaveBlock1, where old saves have them
+#define BAG_ITEMS_BASE_COUNT 30
+#define BAG_KEYITEMS_BASE_COUNT 30
+#define BAG_POKEBALLS_BASE_COUNT 16
+#define BAG_TMHM_BASE_COUNT 64
+#define BAG_BERRIES_BASE_COUNT 46
+// Total slots. The ones past the base count are stored in SaveBlock3 (struct BagExtra)
+#define BAG_SIZE_MULTIPLIER 3
+#define BAG_ITEMS_COUNT (BAG_ITEMS_BASE_COUNT * BAG_SIZE_MULTIPLIER)
+#define BAG_KEYITEMS_COUNT (BAG_KEYITEMS_BASE_COUNT * BAG_SIZE_MULTIPLIER)
+#define BAG_POKEBALLS_COUNT (BAG_POKEBALLS_BASE_COUNT * BAG_SIZE_MULTIPLIER)
+#define BAG_TMHM_COUNT (BAG_TMHM_BASE_COUNT * BAG_SIZE_MULTIPLIER)
+#define BAG_BERRIES_COUNT (BAG_BERRIES_BASE_COUNT * BAG_SIZE_MULTIPLIER)
 
 // Number of facilities for Ranking Hall.
 // 7 facilities for single mode + tower double mode + tower multi mode.

@@ -481,6 +481,26 @@ static const struct SpriteFrameImage sPicTable_AquaMemberF[] = {
     overworld_ascending_frames(gObjectEventPic_AquaMemberF, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_GloamMemberM[] = {
+    overworld_ascending_frames(gObjectEventPic_GloamMemberM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_GloamMemberF[] = {
+    overworld_ascending_frames(gObjectEventPic_GloamMemberF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_GloamLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_GloamLeader, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_GloamAdminM[] = {
+    overworld_ascending_frames(gObjectEventPic_GloamAdminM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_GloamAdminF[] = {
+    overworld_ascending_frames(gObjectEventPic_GloamAdminF, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_MagmaMemberM[] = {
     overworld_ascending_frames(gObjectEventPic_MagmaMemberM, 2, 4),
 };

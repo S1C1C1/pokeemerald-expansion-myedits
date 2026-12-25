@@ -254,6 +254,21 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+struct ItemSlot
+{
+    enum Item itemId;
+    u16 quantity;
+};
+
+struct BagExtra
+{
+    struct ItemSlot items[BAG_ITEMS_COUNT - BAG_ITEMS_BASE_COUNT];
+    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT - BAG_KEYITEMS_BASE_COUNT];
+    struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT - BAG_POKEBALLS_BASE_COUNT];
+    struct ItemSlot TMsHMs[BAG_TMHM_COUNT - BAG_TMHM_BASE_COUNT];
+    struct ItemSlot berries[BAG_BERRIES_COUNT - BAG_BERRIES_BASE_COUNT];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -272,6 +287,7 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    struct BagExtra bagExtra;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -673,11 +689,6 @@ struct WarpData
     s16 x, y;
 };
 
-struct ItemSlot
-{
-    enum Item itemId;
-    u16 quantity;
-};
 
 struct Pokeblock
 {
@@ -1085,11 +1096,11 @@ struct ExternalEventFlags
 
 struct Bag
 {
-    struct ItemSlot items[BAG_ITEMS_COUNT];
-    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
-    struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
-    struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
-    struct ItemSlot berries[BAG_BERRIES_COUNT];
+    struct ItemSlot items[BAG_ITEMS_BASE_COUNT];
+    struct ItemSlot keyItems[BAG_KEYITEMS_BASE_COUNT];
+    struct ItemSlot pokeBalls[BAG_POKEBALLS_BASE_COUNT];
+    struct ItemSlot TMsHMs[BAG_TMHM_BASE_COUNT];
+    struct ItemSlot berries[BAG_BERRIES_BASE_COUNT];
 };
 
 struct SaveBlock1

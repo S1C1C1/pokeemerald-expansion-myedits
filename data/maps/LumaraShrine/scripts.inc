@@ -85,9 +85,9 @@ LumaraShrine_Text_MarenHealed:
 	.string "MAREN: There. All better. You can\n"
 	.string "come back to me as often as you\l"
 	.string "need.\p"
-	.string "And {PLAYER}? POKé BALLS won't work\n"
-	.string "on it. No ball can hold a being\l"
-	.string "like that.$"
+	.string "And {PLAYER}? If it trusts you, it\n"
+	.string "may even come with you. Bring\l"
+	.string "plenty of POKé BALLS.$"
 
 LumaraShrine_Text_Gloam_grunt_5Intro:
 	.string "Dark, isn't it? Get used to it!$"

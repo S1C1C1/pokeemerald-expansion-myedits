@@ -15,8 +15,9 @@ LumaraShrine_Chamber_EventScript_Calmed::
 	return
 
 LumaraShrine_Chamber_OnTransition:
-	clearflag FLAG_LUMARA_NO_CATCHING
 	setvar VAR_TEMP_2, 1
+	setflag FLAG_TEMP_4
+	call_if_set FLAG_CAUGHT_LUMARA_NECROZMA, LumaraShrine_Chamber_EventScript_LeftGift
 	checktrainerflag TRAINER_LUMARA_SELWYN
 	call_if TRUE, LumaraShrine_Chamber_EventScript_SelwynBeaten
 	call_if_set FLAG_LUMARA_NECROZMA_CALMED, LumaraShrine_Chamber_EventScript_Calmed
@@ -63,13 +64,12 @@ LumaraShrine_Chamber_EventScript_Necrozma::
 	waitmoncry
 	msgbox LumaraShrine_Chamber_Text_Hungry, MSGBOX_DEFAULT
 	closemessage
-	setflag FLAG_LUMARA_NO_CATCHING
 	setwildbattle SPECIES_NECROZMA, 50
 	special BattleSetup_StartLegendaryBattle
 	waitstate
-	clearflag FLAG_LUMARA_NO_CATCHING
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, LumaraShrine_Chamber_EventScript_Calm
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, LumaraShrine_Chamber_EventScript_Caught
 	msgbox LumaraShrine_Chamber_Text_StillHungry, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -78,13 +78,45 @@ LumaraShrine_Chamber_EventScript_Calm::
 	msgbox LumaraShrine_Chamber_Text_Calm, MSGBOX_DEFAULT
 	closemessage
 	special HealPlayerParty
+	call LumaraShrine_Chamber_EventScript_LightReturns
+	goto LumaraShrine_Chamber_EventScript_Gift
+
+LumaraShrine_Chamber_EventScript_Caught::
+	setflag FLAG_CAUGHT_LUMARA_NECROZMA
+	removeobject LOCALID_CHAMBER_NECROZMA
+	msgbox LumaraShrine_Chamber_Text_Caught, MSGBOX_DEFAULT
+	closemessage
+	special HealPlayerParty
+	call LumaraShrine_Chamber_EventScript_LightReturns
+	clearflag FLAG_TEMP_4
+	addobject LOCALID_CHAMBER_GIFT
+	msgbox LumaraShrine_Chamber_Text_Dropped, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LumaraShrine_Chamber_EventScript_LeftGift::
+	goto_if_set FLAG_RECEIVED_NECROZMA_GIFT, LumaraShrine_Chamber_EventScript_NoGift
+	clearflag FLAG_TEMP_4
+	return
+
+LumaraShrine_Chamber_EventScript_NoGift::
+	return
+
+LumaraShrine_Chamber_EventScript_PickUpGift::
+	lockall
+	giveitem ITEM_LIFE_ORB
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_NECROZMA_GIFT
+	removeobject LOCALID_CHAMBER_GIFT
+	releaseall
+	end
+
+LumaraShrine_Chamber_EventScript_LightReturns::
 	fadescreen FADE_TO_WHITE
 	setflag FLAG_LUMARA_NECROZMA_CALMED
 	playfanfare MUS_HEAL
 	waitfanfare
 	fadescreen FADE_FROM_WHITE
-	playmoncry SPECIES_NECROZMA, CRY_MODE_NORMAL
-	waitmoncry
 	msgbox LumaraShrine_Chamber_Text_LightReturns, MSGBOX_DEFAULT
 	msgbox LumaraShrine_Chamber_Text_SelwynSorry, MSGBOX_DEFAULT
 	closemessage
@@ -94,7 +126,7 @@ LumaraShrine_Chamber_EventScript_Calm::
 	playse SE_EXIT
 	delay 30
 	fadescreen FADE_FROM_BLACK
-	goto LumaraShrine_Chamber_EventScript_Gift
+	return
 
 LumaraShrine_Chamber_EventScript_Gift::
 	msgbox LumaraShrine_Chamber_Text_Gift, MSGBOX_DEFAULT
@@ -112,8 +144,27 @@ LumaraShrine_Chamber_EventScript_GiftLater::
 LumaraShrine_Chamber_EventScript_Rests::
 	goto_if_unset FLAG_RECEIVED_NECROZMA_GIFT, LumaraShrine_Chamber_EventScript_Gift
 	playmoncry SPECIES_NECROZMA, CRY_MODE_NORMAL
+	msgbox LumaraShrine_Chamber_Text_Again, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LumaraShrine_Chamber_EventScript_LetRest
+	closemessage
+	setwildbattle SPECIES_NECROZMA, 50
+	special BattleSetup_StartLegendaryBattle
+	waitstate
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, LumaraShrine_Chamber_EventScript_CaughtLater
+	msgbox LumaraShrine_Chamber_Text_RestsAgain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LumaraShrine_Chamber_EventScript_LetRest::
 	msgbox LumaraShrine_Chamber_Text_Rests, MSGBOX_DEFAULT
-	waitmoncry
+	releaseall
+	end
+
+LumaraShrine_Chamber_EventScript_CaughtLater::
+	setflag FLAG_CAUGHT_LUMARA_NECROZMA
+	removeobject LOCALID_CHAMBER_NECROZMA
+	msgbox LumaraShrine_Chamber_Text_Caught, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -186,6 +237,24 @@ LumaraShrine_Chamber_Text_Gift:
 LumaraShrine_Chamber_Text_Rests:
 	.string "NECROZMA is resting. It glows\n"
 	.string "softly, like a lamp in a window.$"
+
+LumaraShrine_Chamber_Text_Caught:
+	.string "NECROZMA's BALL glows softly in\n"
+	.string "your hand. It isn't hungry\l"
+	.string "anymore.$"
+
+LumaraShrine_Chamber_Text_Dropped:
+	.string "NECROZMA left something behind.\n"
+	.string "It's warm.$"
+
+LumaraShrine_Chamber_Text_Again:
+	.string "NECROZMA is resting. It opens one\n"
+	.string "eye and looks at you.\p"
+	.string "Battle NECROZMA?$"
+
+LumaraShrine_Chamber_Text_RestsAgain:
+	.string "NECROZMA settled down to rest\n"
+	.string "again.$"
 
 LumaraShrine_Chamber_Text_GiftLater:
 	.string "Your BAG is full! NECROZMA keeps\n"

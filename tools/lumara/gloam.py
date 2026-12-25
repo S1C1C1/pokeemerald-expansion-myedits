@@ -9,7 +9,7 @@ Scenes are remembered through the trainers' own defeat flags. In every map VAR_T
 triggers and FLAG_TEMP_2 hides Team Gloam once it is over.
 """
 FLAGS = ["FLAG_LUMARA_NECROZMA_CALMED", "FLAG_RECEIVED_NECROZMA_GIFT", "FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY",
-         "FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE"]
+         "FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE", "FLAG_CAUGHT_LUMARA_NECROZMA"]
 
 GRUNT_M = ("GRUNT", "Team Gloam", "Gloam Grunt M", "Male", "Magma")
 GRUNT_F = ("GRUNT", "Team Gloam", "Gloam Grunt F", "Female", "Magma")
@@ -31,6 +31,7 @@ TRAINERS = [
 ]
 NECROZMA_LEVEL = 50
 LEADER_GFX, M_GFX, F_GFX = "OBJ_EVENT_GFX_GLOAM_LEADER", "OBJ_EVENT_GFX_GLOAM_MEMBER_M", "OBJ_EVENT_GFX_GLOAM_MEMBER_F"
+CORVIN_GFX, VESPER_GFX = "OBJ_EVENT_GFX_GLOAM_ADMIN_M", "OBJ_EVENT_GFX_GLOAM_ADMIN_F"
 
 # Places on generated routes: stamp name, corner
 BUILDINGS = {208: ("small_house", 10, 27), 210: ("cave_mound", 18, 19)}
@@ -60,7 +61,7 @@ def route(n, name, s, sp, objects, coords, transition):
         kx, ky = sp["kai"]
         ids = ["LOCALID_ROUTE%d_GLOAM_%d" % (n, i) for i in (1, 2)][:1 if n == 204 else 2]
         for i, lid in enumerate(ids):
-            objects.append(obj(M_GFX if n == 204 else F_GFX, kx + i, ky, "%s_EventScript_Gloam" % name, DOWN,
+            objects.append(obj(M_GFX if n == 204 else (F_GFX, VESPER_GFX)[i], kx + i, ky, "%s_EventScript_Gloam" % name, DOWN,
                                local_id=lid, flag="FLAG_TEMP_2"))
         coords += [trigger(x, ky + 1, "VAR_TEMP_2", 1, "%s_EventScript_Gloam" % name) for x in (kx, kx + 1)]
         transition += once(s, name, "GLOAM_GRUNT_1" if n == 204 else "VESPER_1")
@@ -108,7 +109,7 @@ def route(n, name, s, sp, objects, coords, transition):
         transition += ["call_if_set FLAG_LUMARA_NECROZMA_CALMED, %s_EventScript_HideGloam" % name,
                        "call_if_unset FLAG_LUMARA_NECROZMA_CALMED, %s_EventScript_Dark" % name]
         guard = s.npc("LeagueGuard", ["Every light on SUMMIT ISLE just went out! Even the doors of the LEAGUE won't open.",
-                                      "People in violet coats went into the old shrine, the rocky hill south of here.",
+                                      "People in tall pointed hats went into the old shrine, the rocky hill south of here.",
                                       "Prof. MAREN went after them. Could you help?"])
         objects.append(obj("OBJ_EVENT_GFX_MAN_3", x, y + 1, guard, DOWN, flag="FLAG_TEMP_2"))
         return [sp["gloam"] + ("MAP_LUMARA_SHRINE",)]
@@ -123,7 +124,7 @@ def town(n, name, s, doors, objects):
     x, y = doors["gym"]
     s.code("EventScript_HideGloam", "setflag FLAG_TEMP_2", "return")
     who = s.npc("GymShut", ["The GYM is shut. LEADER ORIN is gone!",
-                            "People in violet coats took him away. TEAM GLOAM, they called themselves.",
+                            "People in tall pointed hats took him away. TEAM GLOAM, they called themselves.",
                             "I saw them go into the old lamp store on ROUTE 208, just south of the city."])
     objects.append(obj("OBJ_EVENT_GFX_PSYCHIC_M", x, y + 1, who, "MOVEMENT_TYPE_FACE_DOWN", flag="FLAG_TEMP_2"))
     return ["checktrainerflag TRAINER_LUMARA_CORVIN", "call_if TRUE, %s_EventScript_HideGloam" % name,
@@ -178,7 +179,7 @@ def maps(Script, fix_elevation):
     out.append((name, map_json(
         "MAP_GLOAM_HIDEOUT", name, layout, "MAPSEC_ROUTE_208", "MUS_AQUA_MAGMA_HIDEOUT", "MAP_TYPE_UNDERGROUND",
         objects=fix_elevation(layout, [
-            obj(M_GFX, 13, 5, E + "Corvin", D, local_id="LOCALID_GLOAM_CORVIN", flag="FLAG_TEMP_2"), orin,
+            obj(CORVIN_GFX, 13, 5, E + "Corvin", D, local_id="LOCALID_GLOAM_CORVIN", flag="FLAG_TEMP_2"), orin,
             dict(foe(M_GFX, 8, 9, g1, D, 3), local_id="LOCALID_GLOAM_HIDEOUT_1"),
             dict(foe(F_GFX, 18, 8, g2, D, 3), local_id="LOCALID_GLOAM_HIDEOUT_2"),
             obj("OBJ_EVENT_GFX_ITEM_BALL", 3, 11, E + "ItemRareCandy", flag="FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY")]),
@@ -196,7 +197,7 @@ def maps(Script, fix_elevation):
                         "The old stories say NECROZMA isn't evil. It's starving. It needs light to live.",
                         "Someone has to calm it down. Here, let me look after your POKéMON first."])
     t2 = s.say("MarenHealed", ["MAREN: There. All better. You can come back to me as often as you need.",
-                               "And {PLAYER}? POKé BALLS won't work on it. No ball can hold a being like that."])
+                               "And {PLAYER}? If it trusts you, it may even come with you. Bring plenty of POKé BALLS."])
     s.code("EventScript_Maren", "lock", "faceplayer", "msgbox %s, MSGBOX_DEFAULT" % t, "closemessage", "fadescreen FADE_TO_BLACK",
            "special HealPlayerParty", "playfanfare MUS_HEAL", "waitfanfare", "fadescreen FADE_FROM_BLACK",
            "msgbox %s, MSGBOX_DEFAULT" % t2, "release", "end")
@@ -222,7 +223,7 @@ def maps(Script, fix_elevation):
             obj("OBJ_EVENT_GFX_SCIENTIST_1", 7, 18, E + "Maren", R, local_id="LOCALID_SHRINE_MAREN", flag="FLAG_TEMP_3"),
             dict(foe(F_GFX, 7, 15, g1, R, 4), local_id="LOCALID_SHRINE_GRUNT_1"),
             dict(foe(M_GFX, 11, 12, g2, L, 4), local_id="LOCALID_SHRINE_GRUNT_2"),
-            obj(F_GFX, 9, 7, E + "Vesper", D, local_id="LOCALID_SHRINE_VESPER", flag="FLAG_TEMP_2"),
+            obj(VESPER_GFX, 9, 7, E + "Vesper", D, local_id="LOCALID_SHRINE_VESPER", flag="FLAG_TEMP_2"),
             obj("OBJ_EVENT_GFX_ITEM_BALL", 11, 6, E + "ItemMaxRevive", flag="FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE")]),
         warps=[warp(9, 20, "MAP_ROUTE210", 1), warp(9, 5, "MAP_LUMARA_SHRINE_CHAMBER", 0)],
         coords=[trigger(x, 8, "VAR_TEMP_2", 1, E + "Vesper") for x in range(7, 12)], **kw)))
@@ -234,7 +235,7 @@ def maps(Script, fix_elevation):
     s.code("EventScript_SelwynBeaten", "setvar VAR_TEMP_2, 0", "setobjectxyperm LOCALID_CHAMBER_SELWYN, 8, 10",
            "setobjectmovementtype LOCALID_CHAMBER_SELWYN, " + R, "return")
     s.code("EventScript_Calmed", "setvar VAR_TEMP_2, 0", "setflag FLAG_TEMP_2", "return")
-    s.on("ON_TRANSITION", "OnTransition", "clearflag FLAG_LUMARA_NO_CATCHING", "setvar VAR_TEMP_2, 1",
+    s.on("ON_TRANSITION", "OnTransition", "setvar VAR_TEMP_2, 1", "setflag FLAG_TEMP_4", "call_if_set FLAG_CAUGHT_LUMARA_NECROZMA, %sLeftGift" % E,
          "checktrainerflag TRAINER_LUMARA_SELWYN", "call_if TRUE, %sSelwynBeaten" % E,
          "call_if_set FLAG_LUMARA_NECROZMA_CALMED, %sCalmed" % E, "end")
     a = s.say("SelwynIntro", ["SELWYN: Forty years I lit the lamp at DUSKMOOR. Forty years, every night.",
@@ -267,28 +268,45 @@ def maps(Script, fix_elevation):
                                "Thank you, {PLAYER}. The LEAGUE's doors will be open now. Go on."])
     n6 = s.say("Gift", ["NECROZMA holds something out to you. It's warm."])
     n7 = s.say("Rests", ["NECROZMA is resting. It glows softly, like a lamp in a window."])
+    n9 = s.say("Caught", ["NECROZMA's BALL glows softly in your hand. It isn't hungry anymore."])
+    n10 = s.say("Dropped", ["NECROZMA left something behind. It's warm."])
+    n11 = s.say("Again", ["NECROZMA is resting. It opens one eye and looks at you.", "Battle NECROZMA?"])
+    n12 = s.say("RestsAgain", ["NECROZMA settled down to rest again."])
     n8 = s.say("GiftLater", ["Your BAG is full! NECROZMA keeps it safe for you."])
+    battle = ["setwildbattle SPECIES_NECROZMA, %d" % NECROZMA_LEVEL, "special BattleSetup_StartLegendaryBattle", "waitstate",
+              "specialvar VAR_RESULT, GetBattleOutcome"]
     s.code("EventScript_Necrozma", "lockall", "goto_if_set FLAG_LUMARA_NECROZMA_CALMED, %sRests" % E,
            "playmoncry SPECIES_NECROZMA, CRY_MODE_ENCOUNTER", "waitmoncry", "msgbox %s, MSGBOX_DEFAULT" % n1, "closemessage",
-           "setflag FLAG_LUMARA_NO_CATCHING", "setwildbattle SPECIES_NECROZMA, %d" % NECROZMA_LEVEL,
-           "special BattleSetup_StartLegendaryBattle", "waitstate", "clearflag FLAG_LUMARA_NO_CATCHING",
-           "specialvar VAR_RESULT, GetBattleOutcome", "goto_if_eq VAR_RESULT, B_OUTCOME_WON, %sCalm" % E,
+           *battle, "goto_if_eq VAR_RESULT, B_OUTCOME_WON, %sCalm" % E, "goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, %sCaught" % E,
            "msgbox %s, MSGBOX_DEFAULT" % n2, "releaseall", "end")
     s.code("EventScript_Calm", "msgbox %s, MSGBOX_DEFAULT" % n3, "closemessage", "special HealPlayerParty",
-           "fadescreen FADE_TO_WHITE", "setflag FLAG_LUMARA_NECROZMA_CALMED", "playfanfare MUS_HEAL", "waitfanfare", "fadescreen FADE_FROM_WHITE",
-           "playmoncry SPECIES_NECROZMA, CRY_MODE_NORMAL", "waitmoncry", "msgbox %s, MSGBOX_DEFAULT" % n4,
+           "call %sLightReturns" % E, "goto %sGift" % E)
+    s.code("EventScript_Caught", "setflag FLAG_CAUGHT_LUMARA_NECROZMA", "removeobject LOCALID_CHAMBER_NECROZMA",
+           "msgbox %s, MSGBOX_DEFAULT" % n9, "closemessage", "special HealPlayerParty", "call %sLightReturns" % E,
+           "clearflag FLAG_TEMP_4", "addobject LOCALID_CHAMBER_GIFT", "msgbox %s, MSGBOX_DEFAULT" % n10, "releaseall", "end")
+    s.code("EventScript_LeftGift", "goto_if_set FLAG_RECEIVED_NECROZMA_GIFT, %sNoGift" % E, "clearflag FLAG_TEMP_4", "return")
+    s.code("EventScript_NoGift", "return")
+    s.code("EventScript_PickUpGift", "lockall", "giveitem ITEM_LIFE_ORB", "goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull",
+           "setflag FLAG_RECEIVED_NECROZMA_GIFT", "removeobject LOCALID_CHAMBER_GIFT", "releaseall", "end")
+    s.code("EventScript_LightReturns", "fadescreen FADE_TO_WHITE", "setflag FLAG_LUMARA_NECROZMA_CALMED", "playfanfare MUS_HEAL", "waitfanfare", "fadescreen FADE_FROM_WHITE",
+           "msgbox %s, MSGBOX_DEFAULT" % n4,
            "msgbox %s, MSGBOX_DEFAULT" % n5, "closemessage", "fadescreen FADE_TO_BLACK", "setflag FLAG_TEMP_2",
-           "removeobject LOCALID_CHAMBER_SELWYN", "playse SE_EXIT", "delay 30", "fadescreen FADE_FROM_BLACK", "goto %sGift" % E)
+           "removeobject LOCALID_CHAMBER_SELWYN", "playse SE_EXIT", "delay 30", "fadescreen FADE_FROM_BLACK", "return")
     s.code("EventScript_Gift", "msgbox %s, MSGBOX_DEFAULT" % n6, "giveitem ITEM_LIFE_ORB",
            "goto_if_eq VAR_RESULT, FALSE, %sGiftLater" % E, "setflag FLAG_RECEIVED_NECROZMA_GIFT", "releaseall", "end")
     s.code("EventScript_GiftLater", "msgbox %s, MSGBOX_DEFAULT" % n8, "releaseall", "end")
     s.code("EventScript_Rests", "goto_if_unset FLAG_RECEIVED_NECROZMA_GIFT, %sGift" % E,
-           "playmoncry SPECIES_NECROZMA, CRY_MODE_NORMAL", "msgbox %s, MSGBOX_DEFAULT" % n7, "waitmoncry", "releaseall", "end")
+           "playmoncry SPECIES_NECROZMA, CRY_MODE_NORMAL", "msgbox %s, MSGBOX_YESNO" % n11, "goto_if_eq VAR_RESULT, NO, %sLetRest" % E,
+           "closemessage", *battle, "goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, %sCaughtLater" % E, "msgbox %s, MSGBOX_DEFAULT" % n12, "releaseall", "end")
+    s.code("EventScript_LetRest", "msgbox %s, MSGBOX_DEFAULT" % n7, "releaseall", "end")
+    s.code("EventScript_CaughtLater", "setflag FLAG_CAUGHT_LUMARA_NECROZMA", "removeobject LOCALID_CHAMBER_NECROZMA",
+           "msgbox %s, MSGBOX_DEFAULT" % n9, "releaseall", "end")
     s.write()
     out.append((name, map_json(
         "MAP_LUMARA_SHRINE_CHAMBER", name, layout, "MAPSEC_ROUTE_210", "MUS_SEALED_CHAMBER", "MAP_TYPE_UNDERGROUND",
         objects=fix_elevation(layout, [
-            obj("OBJ_EVENT_GFX_SPECIES(NECROZMA)", 10, 8, E + "Necrozma", D, local_id="LOCALID_CHAMBER_NECROZMA"),
+            obj("OBJ_EVENT_GFX_SPECIES(NECROZMA)", 10, 8, E + "Necrozma", D, local_id="LOCALID_CHAMBER_NECROZMA", flag="FLAG_CAUGHT_LUMARA_NECROZMA"),
+            obj("OBJ_EVENT_GFX_ITEM_BALL", 10, 8, E + "PickUpGift", local_id="LOCALID_CHAMBER_GIFT", flag="FLAG_TEMP_4"),
             obj(LEADER_GFX, 10, 10, E + "SelwynWaits", D, local_id="LOCALID_CHAMBER_SELWYN", flag="FLAG_TEMP_2")]),
         warps=[warp(10, 19, "MAP_LUMARA_SHRINE", 1)],
         coords=[trigger(x, 12, "VAR_TEMP_2", 1, E + "Selwyn") for x in range(6, 15)], **kw)))

@@ -37,8 +37,8 @@ LumenCity_EventScript_GymSign::
 LumenCity_Text_GymShut:
 	.string "The GYM is shut. LEADER ORIN is\n"
 	.string "gone!\p"
-	.string "People in violet coats took him\n"
-	.string "away. TEAM GLOAM, they called\l"
+	.string "People in tall pointed hats took\n"
+	.string "him away. TEAM GLOAM, they called\l"
 	.string "themselves.\p"
 	.string "I saw them go into the old lamp\n"
 	.string "store on ROUTE 208, just south of\l"
