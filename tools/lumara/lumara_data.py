@@ -70,7 +70,7 @@ TRAINERS = [
     ("NYX", "NYX", "Elite Four", "Hex Maniac", "Female", "Elite Four",
      [("Sableye", 45), ("Mightyena", 45), ("Cacturne", 46), ("Crawdaunt", 46), ("Absol", 47)]),
     ("CALDER", "CALDER", "Champion", "Gentleman", "Male", "Elite Four",
-     [("Lanturn", 40), ("Ninetales", 41), ("Bellossom", 41), ("Starmie", 42), ("Clefable", 42), ("Altaria", 43)]),
+     [("Lanturn", 39), ("Ninetales", 40), ("Bellossom", 40), ("Starmie", 41), ("Clefable", 41), ("Altaria", 42)]),
 ]
 
 LEADERS = {"FEN", "BRANN", "NERISSA", "GARROW", "MORWEN", "ORIN", "TAVIA",
