@@ -327,4 +327,6 @@ SeabrightTown_Lab_Text_MarenChampion:
 	.string "Three regions, {PLAYER}, and your\n"
 	.string "partners were there for all of it.\p"
 	.string "Your old friends are free to leave\n"
-	.string "the PC vault, too. Go say hello!$"
+	.string "the PC vault, too. Go say hello!\p"
+	.string "And talk to any sailor. The ferries\n"
+	.string "now run to KANTO and HOENN!$"

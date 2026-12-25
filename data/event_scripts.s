@@ -187,6 +187,7 @@ gStdScripts_End::
 	.include "data/maps/MossgroveTown/scripts.inc"
 	.include "data/maps/Route203/scripts.inc"
 	.include "data/scripts/lumara_travel.inc"
+	.include "data/scripts/region_ferry.inc"
 	.include "data/maps/CoralportCity_House2/scripts.inc"
 	.include "data/maps/CoralportCity_House1/scripts.inc"
 	.include "data/maps/CoralportCity_Gym/scripts.inc"

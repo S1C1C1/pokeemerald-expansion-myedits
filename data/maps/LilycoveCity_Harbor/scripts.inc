@@ -425,6 +425,9 @@ LilycoveCity_Harbor_Movement_UnusedBoardFerry:
 	step_end
 
 LilycoveCity_Harbor_EventScript_Sailor::
+.if MERGED_REGIONS
+	goto_if_set FLAG_LUMARA_CHAMPION, RegionFerry_EventScript_LilycoveSailor
+.endif
 	lock
 	faceplayer
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_SailorFerryAvailable

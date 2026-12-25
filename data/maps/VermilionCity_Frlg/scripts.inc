@@ -214,6 +214,9 @@ VermilionCity_EventScript_CheckSeagallopPresentTrigger::
 	end
 
 VermilionCity_EventScript_Sailor::
+.if MERGED_REGIONS
+	goto_if_set FLAG_LUMARA_CHAMPION, RegionFerry_EventScript_VermilionSailor
+.endif
 	msgbox VermilionCity_Text_SSAnneVisitsOnceAYear, MSGBOX_NPC
 	end
 

@@ -36,6 +36,12 @@ Lumara_EventScript_PushDestinations::
 	call Lumara_EventScript_Push_LUMEN_CITY
 	call Lumara_EventScript_Push_SKYREACH_TOWN
 	call Lumara_EventScript_Push_SUMMIT
+	goto_if_set FLAG_LUMARA_CHAMPION, Lumara_EventScript_Push_Regions
+	return
+
+Lumara_EventScript_Push_Regions::
+	dynmultipush RegionFerry_Text_Kanto, 10
+	dynmultipush RegionFerry_Text_Hoenn, 11
 	return
 
 Lumara_EventScript_Push_SEABRIGHT::
@@ -134,6 +140,8 @@ Lumara_EventScript_Travel::
 	case 7, Lumara_EventScript_Go_LUMEN_CITY
 	case 8, Lumara_EventScript_Go_SKYREACH_TOWN
 	case 9, Lumara_EventScript_Go_SUMMIT
+	case 10, RegionFerry_EventScript_GoKanto
+	case 11, RegionFerry_EventScript_GoHoenn
 	releaseall
 	end
 

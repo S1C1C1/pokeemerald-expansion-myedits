@@ -723,7 +723,10 @@ def write_travel(built):
          "closemessage", "goto %sTravel" % E)
     code("NoFerry", "msgbox Lumara_Text_NoFerry, MSGBOX_DEFAULT", "release", "end")
     code("CancelFerry", "msgbox Lumara_Text_CancelFerry, MSGBOX_DEFAULT", "release", "end")
-    code("PushDestinations", *["call %sPush_%s" % (E, d[0]) for d in dests], "return")
+    code("PushDestinations", *["call %sPush_%s" % (E, d[0]) for d in dests],
+         "goto_if_set FLAG_LUMARA_CHAMPION, %sPush_Regions" % E, "return")
+    kanto, hoenn = len(dests), len(dests) + 1
+    code("Push_Regions", "dynmultipush RegionFerry_Text_Kanto, %d" % kanto, "dynmultipush RegionFerry_Text_Hoenn, %d" % hoenn, "return")
     for i, (c, _, visited, badge, _, _) in enumerate(dests):
         lines = []
         if visited:
@@ -735,7 +738,8 @@ def write_travel(built):
             code("Add_" + c, "dynmultipush Lumara_Text_%s, %d" % (c, i), "return")
         else:
             code("Push_" + c, "dynmultipush Lumara_Text_%s, %d" % (c, i), "return")
-    code("Travel", "switch VAR_0x8006", *["case %d, %sGo_%s" % (i, E, d[0]) for i, d in enumerate(dests)], "releaseall", "end")
+    code("Travel", "switch VAR_0x8006", *["case %d, %sGo_%s" % (i, E, d[0]) for i, d in enumerate(dests)],
+         "case %d, RegionFerry_EventScript_GoKanto" % kanto, "case %d, RegionFerry_EventScript_GoHoenn" % hoenn, "releaseall", "end")
     for c, _, visited, badge, town, dock in dests:
         lines = ["goto_if_unset %s, %sDock_%s" % (visited, E, c)] if dock and dock != town else []
         code("Go_" + c, *lines, "warp %s, %d, %d" % town, "waitstate", "releaseall", "end")
