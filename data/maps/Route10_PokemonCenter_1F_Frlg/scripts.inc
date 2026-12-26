@@ -1,4 +1,4 @@
-.equ REQUIRED_OWNED_MONS, 20
+.equ REQUIRED_OWNED_MONS, 15
 
 Route10_PokemonCenter_1F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route10_PokemonCenter_1F_OnTransition
@@ -34,7 +34,7 @@ Route10_PokemonCenter_1F_EventScript_Aide::
 	faceplayer
 	call Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE, Route10_PokemonCenter_1F_EventScript_AlreadyGotEverstone
-	msgbox Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons, MSGBOX_YESNO
+	msgbox Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaughtEnoughMons, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetFrlgPokedexCount
@@ -74,19 +74,19 @@ Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender::
 	.string "I heard that ghosts haunt\n"
 	.string "LAVENDER TOWN.$"
 
-Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons::
+Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaughtEnoughMons::
 	.string "Oh… {PLAYER}!\n"
 	.string "I've been looking for you!\p"
 	.string "It's me, one of the ever-present\n"
 	.string "AIDES to PROF. OAK.\p"
 	.string "If your POKéDEX has complete data\n"
-	.string "on twenty species, I'm supposed to\l"
+	.string "on {STR_VAR_1} species, I'm supposed to\l"
 	.string "give you a reward from PROF. OAK.\p"
 	.string "He entrusted me with this\n"
 	.string "EVERSTONE.\p"
 	.string "So, {PLAYER}, let me ask you.\p"
 	.string "Have you gathered data on at least\n"
-	.string "twenty kinds of POKéMON?$"
+	.string "{STR_VAR_1} kinds of POKéMON?$"
 
 Route10_PokemonCenter_1F_Text_GreatHereYouGo::
 	.string "Great! You have caught or owned\n"

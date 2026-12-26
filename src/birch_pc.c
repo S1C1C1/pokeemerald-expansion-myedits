@@ -91,7 +91,9 @@ extern const u8 PokedexRating_Text_Complete[];
 
 u16 GetFrlgPokedexCount(void)
 {
-    if (gSpecialVar_0x8004 == 0)
+    // Only 8 of the Pokémon that can be caught in this hack are in the Kanto dex,
+    // so Prof. Oak and his aides count every kind the player has caught.
+    if (gSpecialVar_0x8004 == 0 && !P_RESTRICT_OBTAINABLE_SPECIES)
     {
         gSpecialVar_0x8005 = GetKantoPokedexCount(FLAG_GET_SEEN);
         gSpecialVar_0x8006 = GetKantoPokedexCount(FLAG_GET_CAUGHT);

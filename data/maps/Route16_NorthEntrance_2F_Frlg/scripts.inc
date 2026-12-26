@@ -1,4 +1,4 @@
-.equ REQUIRED_CAUGHT_MONS, 40
+.equ REQUIRED_CAUGHT_MONS, 25
 
 Route16_NorthEntrance_2F_Frlg_MapScripts::
 	.byte 0
@@ -24,7 +24,7 @@ Route16_NorthEntrance_2F_EventScript_Aide::
 	faceplayer
 	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE, Route16_NorthEntrance_2F_EventScript_AlreadyGotAmuletCoin
-	msgbox Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40, MSGBOX_YESNO
+	msgbox Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaughtEnough, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetFrlgPokedexCount
@@ -69,17 +69,17 @@ Route16_NorthEntrance_2F_Text_LongPathOverWater::
 	.string "There's a long path over water far\n"
 	.string "away.$"
 
-Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40::
+Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaughtEnough::
 	.string "Hi! Remember me?\n"
 	.string "I'm one of PROF. OAK's AIDES.\p"
 	.string "If your POKéDEX has complete data\n"
-	.string "on 40 species, I'm supposed to\l"
+	.string "on {STR_VAR_1} species, I'm supposed to\l"
 	.string "give you a reward.\p"
 	.string "PROF. OAK entrusted me with an\n"
 	.string "AMULET COIN for you.\p"
 	.string "So, {PLAYER}, let me ask you.\p"
 	.string "Have you gathered data on at least\n"
-	.string "40 kinds of POKéMON?$"
+	.string "{STR_VAR_1} kinds of POKéMON?$"
 
 Route16_NorthEntrance_2F_Text_GreatHereYouGo::
 	.string "Great! You have caught or owned\n"

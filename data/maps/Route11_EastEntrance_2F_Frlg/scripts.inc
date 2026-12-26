@@ -1,4 +1,4 @@
-.equ REQUIRED_CAUGHT_MONS, 30
+.equ REQUIRED_CAUGHT_MONS, 20
 
 Route11_EastEntrance_2F_Frlg_MapScripts::
 	.byte 0
@@ -58,7 +58,7 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	faceplayer
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_ITEMFINDER, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
-	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, MSGBOX_YESNO
+	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaughtEnough, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetFrlgPokedexCount
@@ -84,7 +84,7 @@ Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
 	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
 	return
 
-Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30::
+Route11_EastEntrance_2F_Text_GiveItemfinderIfCaughtEnough::
 	.string "Hi! Remember me?\n"
 	.string "I'm one of PROF. OAK's AIDES.\p"
 	.string "If your POKéDEX has complete data\n"
