@@ -2126,7 +2126,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 }
 
 #if MERGED_REGIONS
-#define LUMARA_MAPS_VERSION 2
+#define LUMARA_MAPS_VERSION 3
 
 static void StartHoennJourney(void);
 static void StartLumaraJourney(void);
@@ -4077,10 +4077,16 @@ bool32 IsPlayerInKanto(void)
 }
 #endif
 
-// Script special: VAR_RESULT = TRUE if the player is on a Kanto map.
-void Special_IsPlayerInKanto(void)
+// Script specials: VAR_RESULT = TRUE if the player is on a Kanto map, or in the Lumara Isles.
+// They also return it, because `specialvar` stores what a special returns.
+u32 Special_IsPlayerInKanto(void)
 {
-    gSpecialVar_Result = IN_KANTO();
+    return gSpecialVar_Result = IN_KANTO();
+}
+
+u32 Special_IsPlayerInLumara(void)
+{
+    return gSpecialVar_Result = IN_LUMARA();
 }
 
 #if MERGED_REGIONS

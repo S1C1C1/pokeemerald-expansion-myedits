@@ -43,8 +43,13 @@ EchoTunnel_2F_EventScript_Grover::
 	msgbox EchoTunnel_2F_Text_GroverPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+EchoTunnel_2F_EventScript_MavisPartner::
+	trainerbattle_double TRAINER_LUMARA_MAVIS, EchoTunnel_2F_Text_MavisPartnerIntro, EchoTunnel_2F_Text_MavisDefeat, EchoTunnel_2F_Text_MavisNotEnough
+	msgbox EchoTunnel_2F_Text_MavisPartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 EchoTunnel_2F_EventScript_Mavis::
-	trainerbattle_single TRAINER_LUMARA_MAVIS, EchoTunnel_2F_Text_MavisIntro, EchoTunnel_2F_Text_MavisDefeat
+	trainerbattle_double TRAINER_LUMARA_MAVIS, EchoTunnel_2F_Text_MavisIntro, EchoTunnel_2F_Text_MavisDefeat, EchoTunnel_2F_Text_MavisNotEnough
 	msgbox EchoTunnel_2F_Text_MavisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -141,17 +146,28 @@ EchoTunnel_2F_Text_GroverPostBattle:
 	.string "MACHOKE lifts me, I lift MACHOKE.\n"
 	.string "Nobody's sure how.$"
 
+EchoTunnel_2F_Text_MavisPartnerIntro:
+	.string "We've been in here since our\n"
+	.string "honeymoon. We like the quiet.$"
+
+EchoTunnel_2F_Text_MavisPartnerPost:
+	.string "…quiet… quiet… Lovely, isn't it?$"
+
 EchoTunnel_2F_Text_MavisIntro:
-	.string "In my day we had no ladders. We\n"
+	.string "In our day we had no ladders. We\n"
 	.string "had cousins with strong shoulders.$"
 
 EchoTunnel_2F_Text_MavisDefeat:
-	.string "My shoulders aren't what they\n"
+	.string "Our shoulders aren't what they\n"
 	.string "were.$"
 
 EchoTunnel_2F_Text_MavisPostBattle:
 	.string "Say hello to my cousin on the way\n"
 	.string "out. He's the ladder.$"
+
+EchoTunnel_2F_Text_MavisNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 EchoTunnel_2F_Text_DustyIntro:
 	.string "One more dig and I'm retiring!\n"

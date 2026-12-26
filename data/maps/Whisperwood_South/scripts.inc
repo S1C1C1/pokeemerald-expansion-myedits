@@ -109,8 +109,13 @@ Whisperwood_South_EventScript_Reed::
 	msgbox Whisperwood_South_Text_ReedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Whisperwood_South_EventScript_TansyPartner::
+	trainerbattle_double TRAINER_LUMARA_TANSY, Whisperwood_South_Text_TansyPartnerIntro, Whisperwood_South_Text_TansyDefeat, Whisperwood_South_Text_TansyNotEnough
+	msgbox Whisperwood_South_Text_TansyPartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Whisperwood_South_EventScript_Tansy::
-	trainerbattle_single TRAINER_LUMARA_TANSY, Whisperwood_South_Text_TansyIntro, Whisperwood_South_Text_TansyDefeat
+	trainerbattle_double TRAINER_LUMARA_TANSY, Whisperwood_South_Text_TansyIntro, Whisperwood_South_Text_TansyDefeat, Whisperwood_South_Text_TansyNotEnough
 	msgbox Whisperwood_South_Text_TansyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -290,16 +295,28 @@ Whisperwood_South_Text_ReedPostBattle:
 	.string "I threw back the little ones. They\n"
 	.string "were all little ones.$"
 
+Whisperwood_South_Text_TansyPartnerIntro:
+	.string "Two against one! Well, two against\n"
+	.string "two!$"
+
+Whisperwood_South_Text_TansyPartnerPost:
+	.string "MIA cries when we lose. I don't.\n"
+	.string "My eyes are just wet.$"
+
 Whisperwood_South_Text_TansyIntro:
-	.string "You stepped on a twig! I heard it!\n"
-	.string "The whole wood heard it!$"
+	.string "You stepped on a twig! We heard\n"
+	.string "it! The whole wood heard it!$"
 
 Whisperwood_South_Text_TansyDefeat:
-	.string "I should have tiptoed.$"
+	.string "We should have tiptoed.$"
 
 Whisperwood_South_Text_TansyPostBattle:
 	.string "The trees remember footsteps.\n"
 	.string "Yours are nice and light.$"
+
+Whisperwood_South_Text_TansyNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Whisperwood_South_Text_GrubbIntro:
 	.string "I trade bugs. I trade stories\n"

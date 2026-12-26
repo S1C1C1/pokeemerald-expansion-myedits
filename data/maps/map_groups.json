@@ -75,7 +75,8 @@
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
-    "gMapGroup_Lumara"
+    "gMapGroup_Lumara",
+    "gMapGroup_Lumara2"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1281,5 +1282,26 @@
     "LumenTower_3F",
     "LumenTower_4F",
     "LumenTower_5F"
+  ],
+  "gMapGroup_Lumara2": [
+    "LumenDepartmentStore_1F",
+    "LumenDepartmentStore_2F",
+    "LumenDepartmentStore_3F",
+    "LumenDepartmentStore_4F",
+    "LumenDepartmentStore_5F",
+    "LumenDepartmentStore_Rooftop",
+    "LumenGameCorner",
+    "StonehavenMuseum_1F",
+    "StonehavenMuseum_2F",
+    "DriftwoodCity_DayCare",
+    "CoralportCity_NameRater",
+    "EmberfallTown_MoveDeleter",
+    "SkyreachTown_MoveReminder",
+    "SafariIsle",
+    "SafariIsle_Gatehouse",
+    "SafariMeadow",
+    "SafariMarsh",
+    "SafariRocks",
+    "SafariForest"
   ]
 }

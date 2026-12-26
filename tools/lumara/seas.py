@@ -24,30 +24,30 @@ SWIM_M, SWIM_F = "OBJ_EVENT_GFX_SWIMMER_M", "OBJ_EVENT_GFX_SWIMMER_F"
 # (key, class, pic, gender, music, team)
 TRAINERS = [
     # Blossom Isle
-    ("PETRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Luvdisc", 32), ("Lombre", 33)]),
-    ("CALLUM", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Staryu", 33), ("Shellder", 33)]),
-    ("LINNEA", "Aroma Lady", "Aroma Lady", "Female", "Female", [("Petilil", 33), ("Cottonee", 33), ("Sunflora", 34)]),
-    ("BRIAR", "Bug Catcher", "Bug Catcher", "Male", "Male", [("Karrablast", 33), ("Shelmet", 33), ("Exeggcute", 33)]),
+    ("PETRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Goldeen", 32), ("Clauncher", 32), ("Mantyke", 33)]),
+    ("CALLUM", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Psyduck", 32), ("Prinplup", 33)]),
+    ("LINNEA", "Aroma Lady", "Aroma Lady", "Female", "Female", [("Pansage", 33), ("Spritzee", 33), ("Skiddo", 33), ("Slurpuff", 34)]),
+    ("BRIAR", "Bug Catcher", "Bug Catcher", "Male", "Male", [("Shelmet", 32), ("Whirlipede", 32), ("Ledian", 32), ("Volbeat", 33)]),
     # Tidepool Cay
-    ("ISLET", "Tuber F", "Tuber F", "Female", "Girl", [("Wishiwashi", 32), ("Clamperl", 33)]),
-    ("RIPLEY", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Lombre", 34), ("Staryu", 34)]),
-    ("SANDRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Shellder", 34), ("Luvdisc", 34)]),
-    ("BRINE", "Fisherman", "Fisherman", "Male", "Hiker", [("Clamperl", 33), ("Shellder", 34), ("Wishiwashi", 34)]),
+    ("ISLET", "Tuber F", "Tuber F", "Female", "Girl", [("Wishiwashi", 32), ("Lumineon", 33)]),
+    ("RIPLEY", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Octillery", 33), ("Barraskewda", 34)]),
+    ("SANDRA", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Omanyte", 33), ("Pelipper", 33), ("Kingler", 34)]),
+    ("BRINE", "Fisherman", "Fisherman", "Male", "Hiker", [("Finneon", 33), ("Tirtouga", 33), ("Ludicolo", 34)]),
     # Hollow Rock
-    ("SLATE", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Staryu", 34), ("Lombre", 35)]),
-    ("FLINT", "Hiker", "Hiker", "Male", "Hiker", [("Slugma", 35), ("Geodude", 35), ("Numel", 35)]),
-    ("DELVE", "Ruin Maniac", "Ruin Maniac", "Male", "Hiker", [("Unown", 35), ("Smeargle", 36)]),
-    ("CRAG", "Hiker", "Hiker", "Male", "Hiker", [("Roggenrola", 36), ("Magcargo", 36)]),
+    ("SLATE", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Luvdisc", 34), ("Swanna", 35)]),
+    ("FLINT", "Hiker", "Hiker", "Male", "Hiker", [("Hippopotas", 34), ("Dugtrio", 34), ("Gligar", 34), ("Crustle", 35)]),
+    ("DELVE", "Ruin Maniac", "Ruin Maniac", "Male", "Hiker", [("Cufant", 35), ("Forretress", 35), ("Orthworm", 36)]),
+    ("CRAG", "Hiker", "Hiker", "Male", "Hiker", [("Glimmet", 35), ("Marowak", 35), ("Camerupt", 36)]),
     # Wreck Reef
-    ("NEREID", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Luvdisc", 36), ("Clamperl", 36)]),
-    ("BOSUN", "Sailor", "Sailor", "Male", "Male", [("Lombre", 36), ("Staryu", 37)]),
-    ("KEEL", "Sailor", "Sailor", "Male", "Male", [("Wishiwashi", 37), ("Shellder", 37)]),
-    ("HAUNT", "Hex Maniac", "Hex Maniac", "Female", "Suspicious", [("Phantump", 37), ("Sinistea", 37), ("Pumpkaboo", 38)]),
+    ("NEREID", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Whiscash", 35), ("Mantine", 36)]),
+    ("BOSUN", "Sailor", "Sailor", "Male", "Male", [("Primeape", 36), ("Breloom", 36), ("Crabominable", 37)]),
+    ("KEEL", "Sailor", "Sailor", "Male", "Male", [("Crabrawler", 36), ("Pawmo", 36), ("Hitmontop", 37)]),
+    ("HAUNT", "Hex Maniac", "Hex Maniac", "Female", "Suspicious", [("Phantump", 37), ("Sandygast", 37), ("Rotom", 38)]),
     # Starfall Isle
-    ("SKYE", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Staryu", 36), ("Luvdisc", 36)]),
-    ("TORRENT", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Wishiwashi", 36), ("Lombre", 37)]),
-    ("ASTRA", "Psychic", "Psychic F", "Female", "Intense", [("Munna", 37), ("Clefairy", 37), ("Unown", 37)]),
-    ("COMET", "Pokemaniac", "Pokemaniac", "Male", "Suspicious", [("Clefairy", 38), ("Ditto", 38), ("Minccino", 38)]),
+    ("SKYE", "Swimmer F", "Swimmer F", "Female", "Swimmer", [("Seel", 35), ("Seaking", 36)]),
+    ("TORRENT", "Swimmer M", "Swimmer M", "Male", "Swimmer", [("Pyukumuku", 36), ("Corsola", 36), ("Cramorant", 37)]),
+    ("ASTRA", "Psychic", "Psychic F", "Female", "Intense", [("Rabsca", 36), ("Bruxish", 36), ("Oranguru", 37)]),
+    ("COMET", "Pokemaniac", "Pokemaniac", "Male", "Suspicious", [("Graveler", 37), ("Magcargo", 37), ("Piloswine", 38)]),
 ]
 
 ISLES = ["BLOSSOM_ISLE", "TIDEPOOL_CAY", "HOLLOW_ROCK", "WRECK_REEF", "STARFALL_ISLE"]

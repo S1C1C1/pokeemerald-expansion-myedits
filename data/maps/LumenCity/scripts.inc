@@ -31,6 +31,18 @@ LumenCity_EventScript_Local5::
 	msgbox LumenCity_Text_Local5, MSGBOX_NPC
 	end
 
+LumenCity_EventScript_Local6::
+	msgbox LumenCity_Text_Local6, MSGBOX_NPC
+	end
+
+LumenCity_EventScript_Local7::
+	msgbox LumenCity_Text_Local7, MSGBOX_NPC
+	end
+
+LumenCity_EventScript_Local8::
+	msgbox LumenCity_Text_Local8, MSGBOX_NPC
+	end
+
 LumenCity_EventScript_Engineer::
 	lock
 	faceplayer
@@ -137,6 +149,14 @@ LumenCity_Vendor2Goods:
 	.2byte ITEM_CARBOS
 	pokemartlistend
 
+LumenCity_EventScript_SignStoreSign::
+	msgbox LumenCity_Text_SignStoreSign, MSGBOX_SIGN
+	end
+
+LumenCity_EventScript_SignCornerSign::
+	msgbox LumenCity_Text_SignCornerSign, MSGBOX_SIGN
+	end
+
 LumenCity_Text_GymShut:
 	.string "The GYM is shut. LEADER ORIN is\n"
 	.string "gone!\p"
@@ -170,6 +190,20 @@ LumenCity_Text_Local5:
 	.string "ROUTE 208's garden starts right\n"
 	.string "behind those trees. I go every\l"
 	.string "day.$"
+
+LumenCity_Text_Local6:
+	.string "Five floors of shopping and a\n"
+	.string "roof! My feet have filed a\l"
+	.string "complaint.$"
+
+LumenCity_Text_Local7:
+	.string "The GAME CORNER gives you a COIN\n"
+	.string "CASE on your first visit. That's\l"
+	.string "how they get you.$"
+
+LumenCity_Text_Local8:
+	.string "Two fountains. That's how you know\n"
+	.string "it's a real city.$"
 
 LumenCity_Text_TadbulbEats:
 	.string "You open the crate. TADBULB dives\n"
@@ -224,3 +258,11 @@ LumenCity_Text_Vendor1Greeting:
 LumenCity_Text_Vendor2Greeting:
 	.string "Vitamins! Bright lights need\n"
 	.string "strong POKéMON!$"
+
+LumenCity_Text_SignStoreSign:
+	.string "LUMEN DEPARTMENT STORE\n"
+	.string "“Five floors, and not one bored!”$"
+
+LumenCity_Text_SignCornerSign:
+	.string "LUMEN GAME CORNER\n"
+	.string "“The lights never go out!”$"

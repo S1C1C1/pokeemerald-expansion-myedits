@@ -2,8 +2,13 @@
 LumenTower_3F_MapScripts::
 	.byte 0
 
+LumenTower_3F_EventScript_LorrainePartner::
+	trainerbattle_double TRAINER_LUMARA_LORRAINE, LumenTower_3F_Text_LorrainePartnerIntro, LumenTower_3F_Text_LorraineDefeat, LumenTower_3F_Text_LorraineNotEnough
+	msgbox LumenTower_3F_Text_LorrainePartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 LumenTower_3F_EventScript_Lorraine::
-	trainerbattle_single TRAINER_LUMARA_LORRAINE, LumenTower_3F_Text_LorraineIntro, LumenTower_3F_Text_LorraineDefeat
+	trainerbattle_double TRAINER_LUMARA_LORRAINE, LumenTower_3F_Text_LorraineIntro, LumenTower_3F_Text_LorraineDefeat, LumenTower_3F_Text_LorraineNotEnough
 	msgbox LumenTower_3F_Text_LorrainePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -27,6 +32,13 @@ LumenTower_3F_EventScript_Mortimer::
 	msgbox LumenTower_3F_Text_MortimerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+LumenTower_3F_Text_LorrainePartnerIntro:
+	.string "Quick, battle us, before she finds\n"
+	.string "another hat!$"
+
+LumenTower_3F_Text_LorrainePartnerPost:
+	.string "She found another hat.$"
+
 LumenTower_3F_Text_LorraineIntro:
 	.string "Third floor: gifts, hats and\n"
 	.string "heartbreak!$"
@@ -37,6 +49,10 @@ LumenTower_3F_Text_LorraineDefeat:
 LumenTower_3F_Text_LorrainePostBattle:
 	.string "Try the hats. Everybody tries the\n"
 	.string "hats.$"
+
+LumenTower_3F_Text_LorraineNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 LumenTower_3F_Text_BasketIntro:
 	.string "I carry the bags. I've been\n"

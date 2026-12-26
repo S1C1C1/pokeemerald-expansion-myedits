@@ -44,13 +44,14 @@ Lumara_EventScript_PushDestinations::
 	call Lumara_EventScript_Push_LUMEN_CITY
 	call Lumara_EventScript_Push_SKYREACH_TOWN
 	call Lumara_EventScript_Push_SUMMIT
+	call Lumara_EventScript_Push_SAFARI
 	goto_if_set FLAG_LUMARA_CHAMPION, Lumara_EventScript_Push_Regions
 	return
 
 Lumara_EventScript_Push_Regions::
-	dynmultipush RegionFerry_Text_Kanto, 10
-	dynmultipush RegionFerry_Text_Hoenn, 11
-	dynmultipush RegionFerry_Text_Frontier, 12
+	dynmultipush RegionFerry_Text_Kanto, 11
+	dynmultipush RegionFerry_Text_Hoenn, 12
+	dynmultipush RegionFerry_Text_Frontier, 13
 	return
 
 Lumara_EventScript_Push_SEABRIGHT::
@@ -137,6 +138,15 @@ Lumara_EventScript_Add_SUMMIT::
 	dynmultipush Lumara_Text_SUMMIT, 9
 	return
 
+Lumara_EventScript_Push_SAFARI::
+	goto_if_set FLAG_VISITED_SAFARI_ISLE, Lumara_EventScript_Add_SAFARI
+	goto_if_set FLAG_LUMARA_BADGE04_GET, Lumara_EventScript_Add_SAFARI
+	return
+
+Lumara_EventScript_Add_SAFARI::
+	dynmultipush Lumara_Text_SAFARI, 10
+	return
+
 Lumara_EventScript_Travel::
 	switch VAR_0x8006
 	case 0, Lumara_EventScript_Go_SEABRIGHT
@@ -149,9 +159,10 @@ Lumara_EventScript_Travel::
 	case 7, Lumara_EventScript_Go_LUMEN_CITY
 	case 8, Lumara_EventScript_Go_SKYREACH_TOWN
 	case 9, Lumara_EventScript_Go_SUMMIT
-	case 10, RegionFerry_EventScript_GoKanto
-	case 11, RegionFerry_EventScript_GoHoenn
-	case 12, RegionFerry_EventScript_GoFrontier
+	case 10, Lumara_EventScript_Go_SAFARI
+	case 11, RegionFerry_EventScript_GoKanto
+	case 12, RegionFerry_EventScript_GoHoenn
+	case 13, RegionFerry_EventScript_GoFrontier
 	releaseall
 	end
 
@@ -314,6 +325,13 @@ Lumara_EventScript_Go_SUMMIT::
 	releaseall
 	end
 
+Lumara_EventScript_Go_SAFARI::
+	closemessage
+	warp MAP_SAFARI_ISLE, 15, 18
+	waitstate
+	releaseall
+	end
+
 Lumara_Text_WhereTo:
 	.string "Ahoy! Where would you like to\n"
 	.string "sail?$"
@@ -367,6 +385,9 @@ Lumara_Text_SKYREACH_TOWN:
 
 Lumara_Text_SUMMIT:
 	.string "SUMMIT ISLE$"
+
+Lumara_Text_SAFARI:
+	.string "SAFARI ISLE$"
 
 CoralportMarket_EventScript_Vendor1::
 	lock
@@ -448,6 +469,41 @@ CoralportMarket_Text_Npc3:
 CoralportMarket_Text_Npc4:
 	.string "The market used to be one man with\n"
 	.string "one berry. Look at it now.$"
+
+Lumara_EventScript_GiveMon::
+	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_TEMP_6
+	givemon VAR_TEMP_6, VAR_TEMP_7
+	copyvar VAR_TEMP_5, VAR_RESULT
+	goto_if_eq VAR_TEMP_5, MON_CANT_GIVE, Lumara_EventScript_GiveMonFull
+	bufferspeciesname STR_VAR_2, VAR_TEMP_6
+	playfanfare MUS_OBTAIN_ITEM
+	message Lumara_Text_ReceivedMon
+	waitmessage
+	waitfanfare
+	bufferspeciesname STR_VAR_1, VAR_TEMP_6
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lumara_EventScript_GiveMonNamed
+	goto_if_eq VAR_TEMP_5, MON_GIVEN_TO_PC, Lumara_EventScript_GiveMonNameBox
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Lumara_EventScript_GiveMonNamed
+
+Lumara_EventScript_GiveMonNameBox::
+	call Common_EventScript_NameReceivedBoxMon
+	goto Lumara_EventScript_GiveMonNamed
+
+Lumara_EventScript_GiveMonNamed::
+	call_if_eq VAR_TEMP_5, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	setvar VAR_RESULT, MON_GIVEN_TO_PARTY
+	return
+
+Lumara_EventScript_GiveMonFull::
+	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT
+	setvar VAR_RESULT, MON_CANT_GIVE
+	return
+
+Lumara_Text_ReceivedMon:
+	.string "{PLAYER} received {STR_VAR_2}!$"
 
 Route201Folk_EventScript_Pip::
 	trainerbattle_single TRAINER_LUMARA_PIP, Route201Folk_Text_PipIntro, Route201Folk_Text_PipDefeat

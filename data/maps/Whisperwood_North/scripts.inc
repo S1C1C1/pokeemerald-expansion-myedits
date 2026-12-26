@@ -22,8 +22,8 @@ Whisperwood_North_EventScript_ItemBigMushroom::
 	finditem ITEM_BIG_MUSHROOM
 	end
 
-Whisperwood_North_EventScript_ItemLeafStone::
-	finditem ITEM_LEAF_STONE
+Whisperwood_North_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
 	end
 
 Whisperwood_North_EventScript_ItemEther::
@@ -62,8 +62,13 @@ Whisperwood_North_EventScript_Root::
 	msgbox Whisperwood_North_Text_RootPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Whisperwood_North_EventScript_DapplePartner::
+	trainerbattle_double TRAINER_LUMARA_DAPPLE, Whisperwood_North_Text_DapplePartnerIntro, Whisperwood_North_Text_DappleDefeat, Whisperwood_North_Text_DappleNotEnough
+	msgbox Whisperwood_North_Text_DapplePartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Whisperwood_North_EventScript_Dapple::
-	trainerbattle_single TRAINER_LUMARA_DAPPLE, Whisperwood_North_Text_DappleIntro, Whisperwood_North_Text_DappleDefeat
+	trainerbattle_double TRAINER_LUMARA_DAPPLE, Whisperwood_North_Text_DappleIntro, Whisperwood_North_Text_DappleDefeat, Whisperwood_North_Text_DappleNotEnough
 	msgbox Whisperwood_North_Text_DapplePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -174,16 +179,28 @@ Whisperwood_North_Text_RootPostBattle:
 	.string "It's not lost if you like where\n"
 	.string "you are.$"
 
+Whisperwood_North_Text_DapplePartnerIntro:
+	.string "It's our first date, and you\n"
+	.string "walked right into it!$"
+
+Whisperwood_North_Text_DapplePartnerPost:
+	.string "He got us lost on purpose. I'm\n"
+	.string "sure of it. It's sweet.$"
+
 Whisperwood_North_Text_DappleIntro:
 	.string "Light through the leaves, and a\n"
 	.string "battle under them!$"
 
 Whisperwood_North_Text_DappleDefeat:
-	.string "A shadow fell over me!$"
+	.string "A shadow fell over us!$"
 
 Whisperwood_North_Text_DapplePostBattle:
 	.string "I'm drawing a map. So far it's a\n"
 	.string "very nice tree.$"
+
+Whisperwood_North_Text_DappleNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Whisperwood_North_Text_CricketIntro:
 	.string "Chirp chirp! That's bug for\n"

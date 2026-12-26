@@ -1870,6 +1870,14 @@
       "y": 3,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SAFARI_ISLE",
+      "name": "SAFARI ISLE",
+      "x": 26,
+      "y": 2,
+      "width": 1,
+      "height": 1
     }
   ]
 }

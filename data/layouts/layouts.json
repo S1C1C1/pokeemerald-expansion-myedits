@@ -9503,7 +9503,7 @@
     {
       "id": "LAYOUT_LUMEN_CITY",
       "name": "LumenCity_Layout",
-      "width": 50,
+      "width": 64,
       "height": 44,
       "primary_tileset": "gTileset_General_Lumen",
       "secondary_tileset": "gTileset_Rustboro_Lumen",
@@ -9773,6 +9773,61 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/FrostveinCave_B2F/border.bin",
       "blockdata_filepath": "data/layouts/FrostveinCave_B2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ISLE",
+      "name": "SafariIsle_Layout",
+      "width": 30,
+      "height": 26,
+      "primary_tileset": "gTileset_General_Lumen",
+      "secondary_tileset": "gTileset_Rustboro_Lumen",
+      "border_filepath": "data/layouts/SafariIsle/border.bin",
+      "blockdata_filepath": "data/layouts/SafariIsle/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_MEADOW",
+      "name": "SafariMeadow_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General_Gold",
+      "secondary_tileset": "gTileset_Petalburg_Gold",
+      "border_filepath": "data/layouts/SafariMeadow/border.bin",
+      "blockdata_filepath": "data/layouts/SafariMeadow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_MARSH",
+      "name": "SafariMarsh_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General_Drift",
+      "secondary_tileset": "gTileset_Dewford_Drift",
+      "border_filepath": "data/layouts/SafariMarsh/border.bin",
+      "blockdata_filepath": "data/layouts/SafariMarsh/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ROCKS",
+      "name": "SafariRocks_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General_Stone",
+      "secondary_tileset": "gTileset_Rustboro_Stone",
+      "border_filepath": "data/layouts/SafariRocks/border.bin",
+      "blockdata_filepath": "data/layouts/SafariRocks/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_FOREST",
+      "name": "SafariForest_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General_Moss",
+      "secondary_tileset": "gTileset_Petalburg_Moss",
+      "border_filepath": "data/layouts/SafariForest/border.bin",
+      "blockdata_filepath": "data/layouts/SafariForest/map.bin",
       "layout_version": "emerald"
     },
     {

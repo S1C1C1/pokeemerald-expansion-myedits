@@ -12,6 +12,8 @@ A dungeon's maps lie in a row: warp 0 leads back towards the dock, warp 1 on tow
 doors, so triggers in the gaps between the trees do the same. Nothing leads past a dungeon (see check()).
 """
 import caverns
+import city
+import safari
 from caverns import Cave, Maze, wood
 from folk import AREAS
 
@@ -44,6 +46,10 @@ KINDS = {
     "swimm": ("Swimmer M", "Swimmer M", "Male", "Swimmer", "SWIMMER_M"), "runf": ("Triathlete", "Running Triathlete F", "Female", "Female", "RUNNING_TRIATHLETE_F"),
     "runm": ("Triathlete", "Running Triathlete M", "Male", "Male", "RUNNING_TRIATHLETE_M"), "tubef": ("Tuber F", "Tuber F", "Female", "Girl", "TUBER_F"),
     "tubem": ("Tuber M", "Tuber M", "Male", "Girl", "TUBER_M"), "young": ("Youngster", "Youngster", "Male", "Male", "YOUNGSTER"),
+    # pairs: one look each
+    "twins": ("Twins", "Twins", "Female", "Twins", "TWIN+TWIN"), "couple": ("Young Couple", "Young Couple", "Female", "Girl", "LASS+YOUNGSTER"),
+    "oldies": ("Old Couple", "Old Couple", "Female", "Intense", "EXPERT_F+EXPERT_M"), "sibs": ("Sis And Bro", "Sis And Bro", "Female", "Swimmer", "TUBER_F+TUBER_M"),
+    "gloamduo": ("Team Gloam", "Gloam Grunt F", "Female", "Magma", "GLOAM_MEMBER_F+GLOAM_MEMBER_M"),
     "gloamm": ("Team Gloam", "Gloam Grunt M", "Male", "Magma", "GLOAM_MEMBER_M"), "gloamf": ("Team Gloam", "Gloam Grunt F", "Female", "Magma", "GLOAM_MEMBER_F"),
 }
 SWIMS = ("swimf", "swimm")
@@ -62,6 +68,7 @@ LEVELS = {
     "BLOSSOM_ISLE": (32, 33), "TIDEPOOL_CAY": (33, 34), "TIDEPOOL_GROTTO": (33, 34), "HOLLOW_ROCK": (34, 34), "HOLLOW_ROCK_CAVE": (34, 35),
     "WRECK_REEF": (35, 35), "WRECK_REEF_CABINS": (35, 36), "STARFALL_ISLE": (40, 40), "STARFALL_CRATER": (40, 41),
 }
+PARTNERS = {}       # key -> what the second one of a pair says before and after
 CORVIN = ("LUMARA_CORVIN_3", "CORVIN", "Gloam Admin", "Gloam Admin M", "Male", "Magma",
           [("Golbat", 41), ("Sableye", 41), ("Muk", 42), ("Houndoom", 43)], True, dict(iv=12))
 CAPTAIN = ("LUMARA_GLOAM_LANTERNS", "GRUNT", "Team Gloam", "Gloam Grunt M", "Male", "Magma",
@@ -75,8 +82,9 @@ def cast():
         rows = [[p.strip() for p in line.split("|")] for line in lines.strip().split("\n")]
         lo, hi = LEVELS[area]
         out[area] = []
-        for i, (who, before, beaten, after) in enumerate(rows):
+        for i, (who, before, beaten, after, *partner) in enumerate(rows):
             name, kind, *team = who.split(None, 2)
+            name, _, shown = name.partition("=")
             if name == "GRUNT":
                 grunts += 1
                 key = "GLOAM_GRUNT_%d" % grunts
@@ -84,7 +92,9 @@ def cast():
                 key = name
             top = round(lo + (hi - lo) * i / max(1, len(rows) - 1))
             mons = [t.strip() for t in team[0].split(",")]
-            out[area].append((key, name, kind, [(m, top - (1 if len(mons) > 1 and k < len(mons) - 1 else 0)) for k, m in enumerate(mons)], before, beaten, after))
+            if partner:
+                PARTNERS[key] = [p.split(" / ") for p in partner]
+            out[area].append((key, shown.replace("&", " & ") or name, kind, [(m, top - (1 if len(mons) > 1 and k < len(mons) - 1 else 0)) for k, m in enumerate(mons)], before, beaten, after))
     return out
 
 
@@ -92,7 +102,7 @@ CAST = cast()
 
 
 def trainers():
-    out = [("LUMARA_" + key, name) + KINDS[kind][:4] + (team, False, {}) for rows in CAST.values() for key, name, kind, team, *_ in rows]
+    out = [("LUMARA_" + key, name) + KINDS[kind][:4] + (team, False, dict(double=True) if key in PARTNERS else {}) for rows in CAST.values() for key, name, kind, team, *_ in rows]
     return out + [CORVIN, CAPTAIN]
 
 
@@ -119,7 +129,16 @@ def folk(s, area, layout, objects, starts, avoid=(), seed=1, flag="0", crowd=11,
             print("%s: room for %d of %d" % (area, len(spots), len(some)))
         for (x, y, facing, sight), (key, name, kind, team, before, beaten, after) in zip(spots, some):
             e = words[y * l["width"] + x] >> 12
-            o = obj(G + KINDS[kind][4], x, y, s.trainer(key, before.split(" / "), [beaten], after.split(" / ")), facing,
+            look, _, look2 = KINDS[kind][4].partition("+")
+            if look2:
+                w = l["width"]
+                sides = [(x + 1, y), (x - 1, y)] if facing in (DOWN, UP) else [(x, y + 1), (x, y - 1)]
+                room = [(i, j) for i, j in sides if 0 <= i < w and not (words[j * w + i] >> 10) & 3 and words[j * w + i] >> 12 == e and (i, j) not in {(o["x"], o["y"]) for o in objects} | {p[:2] for p in spots}
+                        and (i, j) not in set(avoid)]
+                assert room, "%s: no room for the second one of %s" % (area, key)
+                objects.append(dict(obj(G + look2, *room[0], s.partner(key, *PARTNERS[key]), facing, trainer_type="TRAINER_TYPE_NORMAL", sight=str(sight),
+                                        flag="FLAG_TEMP_2" if kind.startswith("gloam") else flag), elevation=3 if e in (0, 15) else e))
+            o = obj(G + look, x, y, s.trainer(key, before.split(" / "), [beaten], after.split(" / "), double=bool(look2)), facing,
                     trainer_type="TRAINER_TYPE_NORMAL", sight=str(sight), flag="FLAG_TEMP_2" if kind.startswith("gloam") else flag)
             o["elevation"] = 3 if e in (0, 15) else e
             if lid:
@@ -173,7 +192,7 @@ def paint():
 SECS = {203: "WHISPERWOOD", 204: "CINDER CAVE", 206: "ECHO TUNNEL", 207: "GLOOMWOOD", 209: "FROSTVEIN CAVE"}
 MUSIC = {203: "MUS_RG_VIRIDIAN_FOREST", 204: "MUS_MT_CHIMNEY", 206: "MUS_RG_MT_MOON", 207: "MUS_MT_PYRE", 208: "MUS_AQUA_MAGMA_HIDEOUT", 209: "MUS_RG_SEVII_CAVE"}
 ITEMS = {
-    "WHISPERWOOD_SOUTH": "SUPER_POTION TINY_MUSHROOM SILVER_POWDER GREAT_BALL", "WHISPERWOOD_NORTH": "BIG_MUSHROOM LEAF_STONE ETHER SUPER_REPEL MENTAL_HERB",
+    "WHISPERWOOD_SOUTH": "SUPER_POTION TINY_MUSHROOM SILVER_POWDER GREAT_BALL", "WHISPERWOOD_NORTH": "BIG_MUSHROOM FULL_RESTORE ETHER SUPER_REPEL MENTAL_HERB",
     "CINDER_CAVE_1F": "BURN_HEAL ROCK_INCENSE REVIVE", "CINDER_CAVE_B1F": "HEAT_ROCK HYPER_POTION STAR_PIECE GREAT_BALL", "CINDER_CAVE_B2F": "FLAME_PLATE ELIXIR EXP_CANDY_S NUGGET",
     "ECHO_TUNNEL_1F": "SMOOTH_ROCK ULTRA_BALL HYPER_POTION", "ECHO_TUNNEL_B1F": "STARDUST STAR_PIECE FLOAT_STONE REVIVE", "ECHO_TUNNEL_2F": "ROCKY_HELMET MAX_REPEL EXP_CANDY_M ULTRA_BALL",
     "GLOOMWOOD_EDGE": "DUSK_BALL SPELL_TAG HYPER_POTION", "GLOOMWOOD_DEPTHS": "BLACK_SLUDGE BIG_MUSHROOM MAX_ETHER DUSK_BALL", "GLOOMWOOD_HEART": "REAPER_CLOTH EXP_CANDY_M REVIVE BLACK_GLASSES",
@@ -221,7 +240,7 @@ def const_of(name):
 def flags():
     """These live in their own part of the save (see GetFlagPointer), from LUMARA_OTHER_FLAGS on. New ones go at the end."""
     return ["FLAG_GLOOMWOOD_LIT", "FLAG_RECEIVED_GLOOMWOOD_GIFT", "FLAG_RECEIVED_LUMEN_TOWER_GIFT"] + [
-        "FLAG_ITEM_%s_%s" % (c, i) for c, items in ITEMS.items() for i in items.split()]
+        "FLAG_ITEM_%s_%s" % (c, i) for c, items in ITEMS.items() for i in items.split()] + city.FLAGS + safari.flags()
 
 
 def write_flags(root):

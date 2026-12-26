@@ -84,8 +84,13 @@ Gloomwood_Edge_EventScript_Casper::
 	msgbox Gloomwood_Edge_Text_CasperPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Gloomwood_Edge_EventScript_Gloam_grunt_10Partner::
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_10, Gloomwood_Edge_Text_Gloam_grunt_10PartnerIntro, Gloomwood_Edge_Text_Gloam_grunt_10Defeat, Gloomwood_Edge_Text_Gloam_grunt_10NotEnough
+	msgbox Gloomwood_Edge_Text_Gloam_grunt_10PartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Gloomwood_Edge_EventScript_Gloam_grunt_10::
-	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_10, Gloomwood_Edge_Text_Gloam_grunt_10Intro, Gloomwood_Edge_Text_Gloam_grunt_10Defeat
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_10, Gloomwood_Edge_Text_Gloam_grunt_10Intro, Gloomwood_Edge_Text_Gloam_grunt_10Defeat, Gloomwood_Edge_Text_Gloam_grunt_10NotEnough
 	msgbox Gloomwood_Edge_Text_Gloam_grunt_10PostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -221,6 +226,13 @@ Gloomwood_Edge_Text_CasperDefeat:
 Gloomwood_Edge_Text_CasperPostBattle:
 	.string "Don't turn around. It's shy.$"
 
+Gloomwood_Edge_Text_Gloam_grunt_10PartnerIntro:
+	.string "Tiptoe, tiptoe! That's the TEAM\n"
+	.string "GLOAM way!$"
+
+Gloomwood_Edge_Text_Gloam_grunt_10PartnerPost:
+	.string "They fell on me. Twice.$"
+
 Gloomwood_Edge_Text_Gloam_grunt_10Intro:
 	.string "We walk softly, we wear black and\n"
 	.string "we never, ever trip over roots!$"
@@ -231,6 +243,10 @@ Gloomwood_Edge_Text_Gloam_grunt_10Defeat:
 Gloomwood_Edge_Text_Gloam_grunt_10PostBattle:
 	.string "That wasn't a root. That was a\n"
 	.string "PHANTUMP. I said sorry.$"
+
+Gloomwood_Edge_Text_Gloam_grunt_10NotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Gloomwood_Edge_Text_MercyIntro:
 	.string "PUMPKABOO light up at night, dear.\n"

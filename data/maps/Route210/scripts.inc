@@ -115,8 +115,13 @@ Route210_EventScript_Aurelia::
 	msgbox Route210_Text_AureliaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route210_EventScript_MaximusPartner::
+	trainerbattle_double TRAINER_LUMARA_MAXIMUS, Route210_Text_MaximusPartnerIntro, Route210_Text_MaximusDefeat, Route210_Text_MaximusNotEnough
+	msgbox Route210_Text_MaximusPartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Route210_EventScript_Maximus::
-	trainerbattle_single TRAINER_LUMARA_MAXIMUS, Route210_Text_MaximusIntro, Route210_Text_MaximusDefeat
+	trainerbattle_double TRAINER_LUMARA_MAXIMUS, Route210_Text_MaximusIntro, Route210_Text_MaximusDefeat, Route210_Text_MaximusNotEnough
 	msgbox Route210_Text_MaximusPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -255,8 +260,16 @@ Route210_Text_AureliaPostBattle:
 	.string "The LEAGUE has five doors. They\n"
 	.string "only open one way.$"
 
+Route210_Text_MaximusPartnerIntro:
+	.string "He lifts the rocks. I tell them\n"
+	.string "where to go.$"
+
+Route210_Text_MaximusPartnerPost:
+	.string "Ten years, and he still can't fold\n"
+	.string "a towel.$"
+
 Route210_Text_MaximusIntro:
-	.string "I trained for ten years to stand\n"
+	.string "We trained for ten years to stand\n"
 	.string "on this road!$"
 
 Route210_Text_MaximusDefeat:
@@ -265,6 +278,10 @@ Route210_Text_MaximusDefeat:
 Route210_Text_MaximusPostBattle:
 	.string "It's a good road. I don't mind\n"
 	.string "staying.$"
+
+Route210_Text_MaximusNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Route210_Text_BellonaIntro:
 	.string "No stairs, no wind, no luck! Only\n"

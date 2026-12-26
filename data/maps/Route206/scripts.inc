@@ -132,8 +132,13 @@ Route206_EventScript_Monty::
 	msgbox Route206_Text_MontyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route206_EventScript_ClairePartner::
+	trainerbattle_double TRAINER_LUMARA_CLAIRE, Route206_Text_ClairePartnerIntro, Route206_Text_ClaireDefeat, Route206_Text_ClaireNotEnough
+	msgbox Route206_Text_ClairePartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Route206_EventScript_Claire::
-	trainerbattle_single TRAINER_LUMARA_CLAIRE, Route206_Text_ClaireIntro, Route206_Text_ClaireDefeat
+	trainerbattle_double TRAINER_LUMARA_CLAIRE, Route206_Text_ClaireIntro, Route206_Text_ClaireDefeat, Route206_Text_ClaireNotEnough
 	msgbox Route206_Text_ClairePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -300,9 +305,16 @@ Route206_Text_MontyPostBattle:
 	.string "I'll try again higher up. For the\n"
 	.string "view.$"
 
+Route206_Text_ClairePartnerIntro:
+	.string "I'm the plus! She's the minus!$"
+
+Route206_Text_ClairePartnerPost:
+	.string "Together we make zero. That's how\n"
+	.string "many battles we won today.$"
+
 Route206_Text_ClaireIntro:
-	.string "The wind up here did my hair. What\n"
-	.string "do you think?$"
+	.string "The wind up here did our hair.\n"
+	.string "What do you think?$"
 
 Route206_Text_ClaireDefeat:
 	.string "Blown away!$"
@@ -310,3 +322,7 @@ Route206_Text_ClaireDefeat:
 Route206_Text_ClairePostBattle:
 	.string "It took the wind three hours.\n"
 	.string "Don't touch it.$"
+
+Route206_Text_ClaireNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"

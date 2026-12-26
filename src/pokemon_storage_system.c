@@ -9558,6 +9558,22 @@ u32 GetNextUnlockedBox(u32 boxId, s32 direction)
     return boxId;
 }
 
+#if MERGED_REGIONS
+// A Pokemon left at a day care goes into the vault too: every region has a day care that could hand it back.
+static u32 MoveDaycareMonToKantoVault(struct DaycareMon *daycareMon, u32 count)
+{
+    if (count < TOTAL_BOXES_COUNT * IN_BOX_COUNT && GetBoxMonData(&daycareMon->mon, MON_DATA_SPECIES) != SPECIES_NONE)
+    {
+        *GetBoxedMonPtr(count / IN_BOX_COUNT, count % IN_BOX_COUNT) = daycareMon->mon;
+        ZeroBoxMonData(&daycareMon->mon);
+        ClearMail(&daycareMon->mail.message);
+        daycareMon->steps = 0;
+        count++;
+    }
+    return count;
+}
+#endif
+
 void MoveAllPokemonToKantoVault(void)
 {
 #if MERGED_REGIONS
@@ -9580,6 +9596,14 @@ void MoveAllPokemonToKantoVault(void)
             count++;
         }
     }
+
+    // Then add the ones at the day care, and forget an egg that is waiting there.
+    for (i = 0; i < DAYCARE_MON_COUNT; i++)
+        count = MoveDaycareMonToKantoVault(&gSaveBlock1Ptr->daycare.mons[i], count);
+    count = MoveDaycareMonToKantoVault(&gSaveBlock1Ptr->route5DayCareMon, count);
+    gSaveBlock1Ptr->daycare.offspringPersonality = 0;
+    gSaveBlock1Ptr->daycare.stepCounter = 0;
+    FlagClear(FLAG_PENDING_DAYCARE_EGG);
 
     // Then add the party behind them.
     for (i = 0; i < PARTY_SIZE && count < TOTAL_BOXES_COUNT * IN_BOX_COUNT; i++)

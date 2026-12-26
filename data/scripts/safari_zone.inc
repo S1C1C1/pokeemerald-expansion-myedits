@@ -1,4 +1,8 @@
 SafariZone_EventScript_OutOfBallsMidBattle::
+.if MERGED_REGIONS
+	specialvar VAR_RESULT, Special_IsPlayerInLumara
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_EventScript_OutOfBallsMidBattle_Lumara
+.endif
 	specialvar VAR_RESULT, Special_IsPlayerInKanto
 	goto_if_eq VAR_RESULT, TRUE, SafariZone_EventScript_OutOfBallsMidBattle_Kanto
 	setvar VAR_SAFARI_ZONE_STATE, 1
@@ -12,7 +16,26 @@ SafariZone_EventScript_OutOfBallsMidBattle_Kanto::
 	setwarp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 1
 	end
 
+.if MERGED_REGIONS
+SafariZone_EventScript_OutOfBallsMidBattle_Lumara::
+	setvar VAR_SAFARI_ZONE_STATE, 1
+	special ExitSafariMode
+	setwarp MAP_SAFARI_ISLE_GATEHOUSE, 2, 5
+	end
+
+SafariZone_EventScript_Exit_Lumara::
+	setvar VAR_SAFARI_ZONE_STATE, 1
+	special ExitSafariMode
+	warp MAP_SAFARI_ISLE_GATEHOUSE, 2, 5
+	waitstate
+	end
+.endif
+
 SafariZone_EventScript_Exit::
+.if MERGED_REGIONS
+	specialvar VAR_RESULT, Special_IsPlayerInLumara
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_EventScript_Exit_Lumara
+.endif
 	specialvar VAR_RESULT, Special_IsPlayerInKanto
 	goto_if_eq VAR_RESULT, TRUE, SafariZone_EventScript_Exit_Kanto
 	setvar VAR_SAFARI_ZONE_STATE, 1

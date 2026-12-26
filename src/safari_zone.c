@@ -58,7 +58,7 @@ void EnterSafariMode(void)
     SetSafariZoneFlag();
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 30;
-    if (IN_KANTO())
+    if (IN_KANTO() || IN_LUMARA())
         gSafariZoneStepCounter = 600;
     else
         gSafariZoneStepCounter = 500;

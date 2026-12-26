@@ -70,8 +70,13 @@ Route205_EventScript_ItemSandbank::
 	finditem ITEM_RARE_CANDY
 	end
 
+Route205_EventScript_MarisolPartner::
+	trainerbattle_double TRAINER_LUMARA_MARISOL, Route205_Text_MarisolPartnerIntro, Route205_Text_MarisolDefeat, Route205_Text_MarisolNotEnough
+	msgbox Route205_Text_MarisolPartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Route205_EventScript_Marisol::
-	trainerbattle_single TRAINER_LUMARA_MARISOL, Route205_Text_MarisolIntro, Route205_Text_MarisolDefeat
+	trainerbattle_double TRAINER_LUMARA_MARISOL, Route205_Text_MarisolIntro, Route205_Text_MarisolDefeat, Route205_Text_MarisolNotEnough
 	msgbox Route205_Text_MarisolPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -192,16 +197,27 @@ Route205_Text_GotBottle:
 	.string "{PLAYER} picked up the bottle with\n"
 	.string "the letter.$"
 
+Route205_Text_MarisolPartnerIntro:
+	.string "My sister's the strong one! I'm\n"
+	.string "the loud one!$"
+
+Route205_Text_MarisolPartnerPost:
+	.string "I'M STILL THE LOUD ONE!$"
+
 Route205_Text_MarisolIntro:
-	.string "The tide washed me here! Or maybe\n"
-	.string "I walked.$"
+	.string "The tide washed us here! Or maybe\n"
+	.string "we walked.$"
 
 Route205_Text_MarisolDefeat:
 	.string "Washed away again!$"
 
 Route205_Text_MarisolPostBattle:
-	.string "I dig holes and the sea fills\n"
+	.string "We dig holes and the sea fills\n"
 	.string "them. We're a good team.$"
+
+Route205_Text_MarisolNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Route205_Text_CaperIntro:
 	.string "Last one to the palm tree is a\n"

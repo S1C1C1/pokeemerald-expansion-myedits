@@ -82,8 +82,13 @@ FrostveinCave_B2F_EventScript_Ragna::
 	msgbox FrostveinCave_B2F_Text_RagnaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+FrostveinCave_B2F_EventScript_Gloam_grunt_54Partner::
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_54, FrostveinCave_B2F_Text_Gloam_grunt_54PartnerIntro, FrostveinCave_B2F_Text_Gloam_grunt_54Defeat, FrostveinCave_B2F_Text_Gloam_grunt_54NotEnough
+	msgbox FrostveinCave_B2F_Text_Gloam_grunt_54PartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 FrostveinCave_B2F_EventScript_Gloam_grunt_54::
-	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_54, FrostveinCave_B2F_Text_Gloam_grunt_54Intro, FrostveinCave_B2F_Text_Gloam_grunt_54Defeat
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_54, FrostveinCave_B2F_Text_Gloam_grunt_54Intro, FrostveinCave_B2F_Text_Gloam_grunt_54Defeat, FrostveinCave_B2F_Text_Gloam_grunt_54NotEnough
 	msgbox FrostveinCave_B2F_Text_Gloam_grunt_54PostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -218,6 +223,13 @@ FrostveinCave_B2F_Text_RagnaPostBattle:
 	.string "It's good for the reflexes. And\n"
 	.string "for the ears. Ting!$"
 
+FrostveinCave_B2F_Text_Gloam_grunt_54PartnerIntro:
+	.string "If we lose, we get to go home! I\n"
+	.string "mean, we won't lose!$"
+
+FrostveinCave_B2F_Text_Gloam_grunt_54PartnerPost:
+	.string "My mom made soup. Let's go.$"
+
 FrostveinCave_B2F_Text_Gloam_grunt_54Intro:
 	.string "We're the last guards! It's just\n"
 	.string "us and ADMIN CORVIN from here!$"
@@ -228,6 +240,10 @@ FrostveinCave_B2F_Text_Gloam_grunt_54Defeat:
 FrostveinCave_B2F_Text_Gloam_grunt_54PostBattle:
 	.string "He told us to go home. He didn't\n"
 	.string "even look up.$"
+
+FrostveinCave_B2F_Text_Gloam_grunt_54NotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 FrostveinCave_B2F_Text_ValdisIntro:
 	.string "A dragon sleeps in every glacier.\n"

@@ -62,8 +62,13 @@ Route208_EventScript_Quentin::
 	msgbox Route208_Text_QuentinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route208_EventScript_RosettaPartner::
+	trainerbattle_double TRAINER_LUMARA_ROSETTA, Route208_Text_RosettaPartnerIntro, Route208_Text_RosettaDefeat, Route208_Text_RosettaNotEnough
+	msgbox Route208_Text_RosettaPartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Route208_EventScript_Rosetta::
-	trainerbattle_single TRAINER_LUMARA_ROSETTA, Route208_Text_RosettaIntro, Route208_Text_RosettaDefeat
+	trainerbattle_double TRAINER_LUMARA_ROSETTA, Route208_Text_RosettaIntro, Route208_Text_RosettaDefeat, Route208_Text_RosettaNotEnough
 	msgbox Route208_Text_RosettaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -185,8 +190,15 @@ Route208_Text_QuentinPostBattle:
 	.string "One does feel better for it. Good\n"
 	.string "day!$"
 
+Route208_Text_RosettaPartnerIntro:
+	.string "She picked my hat, my shirt and my\n"
+	.string "POKéMON!$"
+
+Route208_Text_RosettaPartnerPost:
+	.string "I do look good in pink, though.$"
+
 Route208_Text_RosettaIntro:
-	.string "I match my POKéMON to the\n"
+	.string "We match our POKéMON to the\n"
 	.string "blossoms!$"
 
 Route208_Text_RosettaDefeat:
@@ -195,6 +207,10 @@ Route208_Text_RosettaDefeat:
 Route208_Text_RosettaPostBattle:
 	.string "Next spring we're all wearing\n"
 	.string "yellow.$"
+
+Route208_Text_RosettaNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Route208_Text_JulesIntro:
 	.string "I'm cutting class! It's a\n"

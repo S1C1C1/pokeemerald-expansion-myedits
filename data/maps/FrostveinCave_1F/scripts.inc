@@ -44,8 +44,13 @@ FrostveinCave_1F_EventScript_Gloam_grunt_43::
 	msgbox FrostveinCave_1F_Text_Gloam_grunt_43PostBattle, MSGBOX_AUTOCLOSE
 	end
 
+FrostveinCave_1F_EventScript_PearlPartner::
+	trainerbattle_double TRAINER_LUMARA_PEARL, FrostveinCave_1F_Text_PearlPartnerIntro, FrostveinCave_1F_Text_PearlDefeat, FrostveinCave_1F_Text_PearlNotEnough
+	msgbox FrostveinCave_1F_Text_PearlPartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 FrostveinCave_1F_EventScript_Pearl::
-	trainerbattle_single TRAINER_LUMARA_PEARL, FrostveinCave_1F_Text_PearlIntro, FrostveinCave_1F_Text_PearlDefeat
+	trainerbattle_double TRAINER_LUMARA_PEARL, FrostveinCave_1F_Text_PearlIntro, FrostveinCave_1F_Text_PearlDefeat, FrostveinCave_1F_Text_PearlNotEnough
 	msgbox FrostveinCave_1F_Text_PearlPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -149,16 +154,27 @@ FrostveinCave_1F_Text_Gloam_grunt_43PostBattle:
 	.string "ADMIN CORVIN isn't even cold. I\n"
 	.string "don't think he noticed.$"
 
+FrostveinCave_1F_Text_PearlPartnerIntro:
+	.string "Which one of us is real? Guess!\n"
+	.string "Quick!$"
+
+FrostveinCave_1F_Text_PearlPartnerPost:
+	.string "I'm not sure anymore, either.$"
+
 FrostveinCave_1F_Text_PearlIntro:
-	.string "My reflection's in the wall! There\n"
-	.string "are nine of me!$"
+	.string "Our reflection's in the wall!\n"
+	.string "There are eighteen of us!$"
 
 FrostveinCave_1F_Text_PearlDefeat:
-	.string "Nine of me lost!$"
+	.string "Eighteen of us lost!$"
 
 FrostveinCave_1F_Text_PearlPostBattle:
 	.string "Hi! Hi! Hi! They're all very\n"
 	.string "friendly.$"
+
+FrostveinCave_1F_Text_PearlNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 FrostveinCave_1F_Text_OlafIntro:
 	.string "I can stand on one leg on ice!\n"

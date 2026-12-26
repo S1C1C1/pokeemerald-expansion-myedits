@@ -209,6 +209,9 @@ def finish(m, sign, gymsign, dock, sailor, npcs, **more):
         m.stamp("sign", *p)
         m.spots[name] = p
     m.spots.update(dock=dock, sailor=sailor, **more)
+    for name, p in more.items():
+        if name.endswith("_sign"):
+            m.stamp("sign", *p)
     for i, p in enumerate(npcs, 1):
         m.spot("npc%d" % i, *p)
     return m
@@ -230,11 +233,12 @@ def emberfall_town():
     m.paint(WATER, (0, 0, 6, 32)).paint(SAND, (6, 0, 2, 32))
     m.mountain(1, (6, 0, 30, 3), (31, 0, 5, 32), (6, 28, 8, 4), (16, 28, 20, 4)).mountain(2, (12, 0, 24, 2), (33, 0, 3, 32))
     m.paint(SAND, (6, 9, 25, 2), (14, 9, 2, 23), (12, 8, 1, 1), (21, 8, 1, 1), (12, 18, 16, 2), (24, 4, 7, 7))
-    build(m, pc=("pokemon_center", 11, 4), gym=("gym", 17, 3), house=("lavaridge_house", 10, 14), mart=("mart", 18, 14), house2=("lavaridge_house", 25, 14))
+    build(m, pc=("pokemon_center", 11, 4), gym=("gym", 17, 3), house=("lavaridge_house", 10, 14), mart=("mart", 18, 14), house2=("lavaridge_house", 25, 14),
+          deleter=("lavaridge_house", 27, 22))
     m.stamp("hot_spring", 25, 4)
     m.paint(TALL, (18, 22, 6, 4))
-    m.paint(THIN, (8, 4, 1, 3), (9, 20, 1, 3), (10, 21, 1, 3), (23, 13, 1, 3), (29, 20, 1, 3), (27, 24, 1, 3), (17, 24, 1, 2))
-    m.boulder((8, 24), (25, 22)).stones((12, 24), (30, 12), (22, 12), (9, 12), (28, 27))
+    m.paint(THIN, (8, 4, 1, 3), (9, 20, 1, 3), (10, 21, 1, 3), (23, 13, 1, 3), (17, 24, 1, 2))
+    m.boulder((8, 24), (24, 25)).stones((12, 24), (30, 12), (22, 12), (9, 12), (28, 27))
     return finish(m, (12, 12), (23, 8), (7, 13), (6, 12), [(17, 12), (28, 11, UP), (20, 20, UP)])
 
 
@@ -246,7 +250,7 @@ def driftwood_city():
         m.paint(GRASS, (x, y, w, h))
     m.paint(PAVE, (27, 15, 5, 3))
     build(m, pc=("dewford_center", 4, 5), gym=("dewford_gym", 26, 5), house=("dewford_house", 4, 13), mart=("mart", 11, 5),
-          house2=("dewford_house", 12, 13), house3=("dewford_house", 4, 22), house4=("dewford_house", 26, 22), house5=("dewford_house", 33, 23))
+          house2=("dewford_house", 12, 13), house3=("dewford_house", 4, 22), house4=("dewford_house", 26, 22), house5=("dewford_house", 33, 23), daycare=("dewford_house", 13, 22))
     m.paint(GRASS, (11, 5, 4, 5))
     for y in (11, 19, 28):
         for x in (20, 21, 22):
@@ -255,7 +259,7 @@ def driftwood_city():
     m.paint(THIN, (18, 4, 1, 3), (24, 4, 1, 3), (18, 14, 1, 3), (24, 23, 1, 3), (31, 26, 1, 3), (11, 21, 1, 3), (9, 6, 1, 3), (36, 4, 1, 3), (37, 9, 1, 3), (18, 24, 1, 3),
             (38, 20, 1, 3), (10, 14, 1, 3))
     m.flowers((3, 10, 14, 1), (25, 13, 9, 1), (25, 19, 9, 1), (4, 28, 7, 1), (4, 30, 7, 1), (34, 4, 2, 2))
-    return finish(m, (13, 20), (33, 9), (38, 16), (39, 15), [(8, 19), (24, 17, RIGHT), (29, 16, DOWN), (36, 19, RIGHT), (9, 26, DOWN)], vendor=(16, 19))
+    return finish(m, (13, 20), (33, 9), (38, 16), (39, 15), [(8, 19), (24, 17, RIGHT), (29, 16, DOWN), (36, 19, RIGHT), (9, 26, DOWN)], vendor=(16, 19), daycare_sign=(12, 25))
 
 
 def stonehaven_town():
@@ -264,12 +268,13 @@ def stonehaven_town():
     m.mountain(1, (6, 0, 36, 3), (37, 0, 5, 40), (6, 0, 3, 26), (6, 38, 8, 2), (16, 36, 21, 4)).mountain(2, (6, 0, 36, 2), (39, 0, 3, 40))
     m.cliffs(13, (20,), 6, 31, 2).cliffs(26, (14,), 6, 31, 2)
     m.paint(PAVE, (20, 10, 2, 3), (20, 15, 2, 7), (10, 22, 25, 2), (14, 24, 2, 2), (14, 28, 2, 12), (14, 34, 16, 2), (12, 11, 20, 2))
-    build(m, pc=("pokemon_center", 11, 18), gym=("gym", 18, 5), house=("stone_house", 27, 17), mart=("mart", 16, 18), house2=("stone_house", 26, 29), house3=("stone_house", 28, 6))
+    build(m, pc=("pokemon_center", 11, 18), gym=("gym", 18, 5), house=("stone_house", 27, 17), mart=("mart", 16, 18), house2=("stone_house", 26, 29), house3=("stone_house", 28, 6),
+          museum=("long_hall", 9, 4))
     m.paint(PAVE, (12, 22, 1, 1))
-    m.paint(TREE, (10, 4, 4, 4), (32, 30, 4, 4), (10, 30, 2, 4))
-    m.boulder((24, 17), (34, 18), (18, 30), (26, 4), (34, 9)).stones((15, 6), (24, 30), (33, 24), (9, 16), (22, 33))
-    m.flowers((29, 23, 1, 1), (17, 9, 1, 2), (24, 9, 2, 2), (33, 21, 3, 1), (18, 33, 4, 1))
-    return finish(m, (12, 30), (24, 8), (7, 32), (6, 31), [(17, 25), (24, 20, DOWN), (14, 9, DOWN)], quest=[(17, 32)])
+    m.paint(TREE, (32, 30, 4, 4), (10, 30, 2, 4))
+    m.boulder((24, 17), (34, 18), (18, 30), (26, 4), (34, 9)).stones((24, 30), (33, 24), (9, 16), (22, 33))
+    m.flowers((29, 23, 1, 1), (24, 9, 2, 2), (33, 21, 3, 1), (18, 33, 4, 1))
+    return finish(m, (12, 30), (24, 8), (7, 32), (6, 31), [(17, 25), (24, 20, DOWN), (15, 11, DOWN)], quest=[(17, 32)], museum_sign=(18, 10))
 
 
 def duskmoor_town():
@@ -284,21 +289,23 @@ def duskmoor_town():
 
 
 def lumen_city():
-    m = town("LumenCity", 50, 44, pave=CREAM)
-    m.paint(WATER, (0, 0, 6, 44)).paint(TREE, (6, 0, 44, 4), (46, 0, 4, 44), (0, 40, 14, 4), (16, 40, 34, 4))
-    m.paint(PAVE, (6, 4, 39, 35), (14, 39, 2, 5))
-    for r in ((25, 29, 9, 3),):
+    m = town("LumenCity", 64, 44, pave=CREAM)
+    m.paint(WATER, (0, 0, 6, 44)).paint(TREE, (6, 0, 58, 4), (60, 0, 4, 44), (0, 40, 14, 4), (16, 40, 48, 4))
+    m.paint(PAVE, (6, 4, 53, 35), (14, 39, 2, 5))
+    for r in ((25, 29, 9, 3), (47, 30, 11, 8)):
         m.paint(GRASS, r)
-    m.road((6, 14, 38, 2), (14, 14, 2, 30), (14, 27, 30, 2), (33, 14, 2, 15))
+    m.road((6, 14, 52, 2), (14, 14, 2, 30), (14, 27, 44, 2), (33, 14, 2, 15), (45, 14, 2, 15))
     build(m, pc=("rustboro_center", 9, 9), gym=("rustboro_gym", 36, 8), house=("rustboro_house", 8, 20), mart=("rustboro_mart", 16, 9),
-          house2=("tower", 23, 5), house3=("rustboro_house", 38, 20), house4=("tan_house", 18, 32), house5=("tan_shop", 27, 33), house6=("rustboro_house", 38, 32))
+          house2=("tower", 23, 5), house3=("rustboro_house", 38, 20), house4=("tan_house", 18, 32), house5=("tan_shop", 27, 33), house6=("rustboro_house", 38, 32),
+          store=("devon", 48, 5), corner=("long_hall", 49, 19))
     m.stamp("fountain", 23, 20)
-    m.paint(TREE, (8, 32, 4, 4), (36, 36, 2, 2))
-    for x, y in ((12, 17), (17, 17), (31, 17), (36, 17), (17, 24), (31, 24), (36, 24), (12, 29), (17, 29), (34, 11), (21, 11), (7, 11), (24, 29), (35, 30), (43, 17), (43, 24)):
+    m.paint(TREE, (8, 32, 4, 4), (36, 36, 2, 2), (48, 32, 2, 4), (56, 32, 2, 4))
+    m.stamp("fountain", 51, 32)
+    for x, y in ((12, 17), (17, 17), (31, 17), (36, 17), (17, 24), (31, 24), (36, 24), (12, 29), (17, 29), (34, 11), (21, 11), (7, 11), (24, 29), (35, 30), (43, 17), (43, 24), (47, 17), (58, 11), (47, 11), (58, 17), (48, 25), (58, 25)):
         m.stamp("lamp", x, y)
-    m.flowers((26, 30, 7, 1), (8, 36, 4, 1), (8, 31, 4, 1))
-    return finish(m, (16, 20), (43, 13), (7, 17), (6, 16), [(11, 16), (28, 22, LEFT), (22, 24, UP), (30, 16, DOWN), (15, 36, UP)],
-                  quest=[(19, 21), (20, 21)], vendor=(20, 17), vendor2=(28, 18))
+    m.flowers((26, 30, 7, 1), (8, 36, 4, 1), (8, 31, 4, 1), (51, 30, 3, 1), (51, 36, 3, 2))
+    return finish(m, (16, 20), (43, 13), (7, 17), (6, 16), [(11, 16), (28, 22, LEFT), (22, 24, UP), (30, 16, DOWN), (15, 36, UP), (52, 17, UP), (55, 26, UP), (52, 35, DOWN)],
+                  quest=[(19, 21), (20, 21)], vendor=(20, 17), vendor2=(28, 18), store_sign=(50, 16), corner_sign=(55, 25))
 
 
 def skyreach_town():
@@ -307,10 +314,9 @@ def skyreach_town():
     m.paint(SAND, (32, 26, 2, 8)).paint(WATER, (34, 0, 6, 34)).cliffs(12, (10,), 4, 27, 2).cliffs(24, (24,), 4, 28, 2)
     m.mountain(1, (31, 0, 3, 26))
     m.paint(PALE, (10, 10, 2, 2), (10, 10, 17, 2), (10, 14, 2, 8), (6, 21, 24, 2), (24, 23, 2, 1), (24, 26, 2, 7), (14, 32, 19, 2), (14, 32, 2, 6))
-    build(m, pc=("pokemon_center", 5, 17), gym=("gym", 22, 5), house=("mauville_house", 24, 16), mart=("mart", 13, 17), house2=("mauville_house", 6, 5), house3=("mauville_house", 18, 27))
-    m.paint(THIN, (5, 14, 1, 3), (20, 15, 1, 3), (21, 16, 1, 3), (30, 15, 1, 3), (13, 4, 1, 3), (14, 5, 1, 3), (18, 5, 1, 3), (29, 5, 1, 3), (5, 27, 1, 3), (7, 28, 1, 3), (28, 28, 1, 3),
-            (10, 31, 1, 3), (29, 26, 1, 3))
-    m.boulder((8, 15), (28, 9), (10, 26)).stones((16, 15), (12, 32), (5, 10), (27, 26))
+    build(m, pc=("pokemon_center", 5, 17), gym=("gym", 22, 5), house=("mauville_house", 24, 16), mart=("mart", 13, 17), house2=("mauville_house", 6, 5), house3=("mauville_house", 18, 27), reminder=("mauville_house", 26, 27))
+    m.paint(THIN, (5, 14, 1, 3), (20, 15, 1, 3), (21, 16, 1, 3), (30, 15, 1, 3), (13, 4, 1, 3), (14, 5, 1, 3), (18, 5, 1, 3), (29, 5, 1, 3), (5, 27, 1, 3), (7, 28, 1, 3), (10, 31, 1, 3))
+    m.boulder((8, 15), (28, 9), (10, 26)).stones((16, 15), (12, 32), (5, 10))
     m.flowers((17, 21, 1, 1), (4, 23, 4, 1), (18, 23, 4, 1), (7, 9, 3, 1))
     return finish(m, (12, 28), (29, 8), (32, 32), (33, 31), [(16, 14), (22, 31, DOWN), (15, 8, RIGHT)])
 

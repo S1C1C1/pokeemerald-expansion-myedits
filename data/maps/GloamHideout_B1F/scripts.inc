@@ -45,8 +45,13 @@ GloamHideout_B1F_EventScript_Gloam_grunt_32::
 	msgbox GloamHideout_B1F_Text_Gloam_grunt_32PostBattle, MSGBOX_AUTOCLOSE
 	end
 
+GloamHideout_B1F_EventScript_Gloam_grunt_33Partner::
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_33, GloamHideout_B1F_Text_Gloam_grunt_33PartnerIntro, GloamHideout_B1F_Text_Gloam_grunt_33Defeat, GloamHideout_B1F_Text_Gloam_grunt_33NotEnough
+	msgbox GloamHideout_B1F_Text_Gloam_grunt_33PartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 GloamHideout_B1F_EventScript_Gloam_grunt_33::
-	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_33, GloamHideout_B1F_Text_Gloam_grunt_33Intro, GloamHideout_B1F_Text_Gloam_grunt_33Defeat
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_33, GloamHideout_B1F_Text_Gloam_grunt_33Intro, GloamHideout_B1F_Text_Gloam_grunt_33Defeat, GloamHideout_B1F_Text_Gloam_grunt_33NotEnough
 	msgbox GloamHideout_B1F_Text_Gloam_grunt_33PostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -115,6 +120,13 @@ GloamHideout_B1F_Text_Gloam_grunt_32PostBattle:
 	.string "He's in the deepest room. He told\n"
 	.string "me you'd ask.$"
 
+GloamHideout_B1F_Text_Gloam_grunt_33PartnerIntro:
+	.string "Hush! Some of us are on the night\n"
+	.string "shift!$"
+
+GloamHideout_B1F_Text_Gloam_grunt_33PartnerPost:
+	.string "It's always the night shift.$"
+
 GloamHideout_B1F_Text_Gloam_grunt_33Intro:
 	.string "Down here it's always bedtime!$"
 
@@ -124,6 +136,10 @@ GloamHideout_B1F_Text_Gloam_grunt_33Defeat:
 GloamHideout_B1F_Text_Gloam_grunt_33PostBattle:
 	.string "We've got forty beds and one\n"
 	.string "blanket.$"
+
+GloamHideout_B1F_Text_Gloam_grunt_33NotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 GloamHideout_B1F_Text_Gloam_grunt_34Intro:
 	.string "I guard the ladder! Nobody asked\n"

@@ -51,6 +51,10 @@ StonehavenTown_EventScript_GymSign::
 	msgbox StonehavenTown_Text_GymSign, MSGBOX_SIGN
 	end
 
+StonehavenTown_EventScript_SignMuseumSign::
+	msgbox StonehavenTown_Text_SignMuseumSign, MSGBOX_SIGN
+	end
+
 StonehavenTown_Text_Local1:
 	.string "LEADER GARROW once held a\n"
 	.string "landslide back with his bare\l"
@@ -96,3 +100,7 @@ StonehavenTown_Text_GymSign:
 	.string "STONEHAVEN TOWN POKéMON GYM\n"
 	.string "LEADER: GARROW\l"
 	.string "The ROCK-type GYM!$"
+
+StonehavenTown_Text_SignMuseumSign:
+	.string "STONEHAVEN MUSEUM\n"
+	.string "“Older than your grandmother!”$"

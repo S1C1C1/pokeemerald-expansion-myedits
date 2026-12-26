@@ -109,6 +109,13 @@
       "elevation": 0,
       "dest_map": "MAP_EMBERFALL_TOWN_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_EMBERFALL_TOWN_MOVE_DELETER",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

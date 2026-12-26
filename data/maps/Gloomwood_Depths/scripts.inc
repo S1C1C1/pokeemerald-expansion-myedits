@@ -122,8 +122,13 @@ Gloomwood_Depths_EventScript_Grimwald::
 	msgbox Gloomwood_Depths_Text_GrimwaldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Gloomwood_Depths_EventScript_Gloam_grunt_17Partner::
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_17, Gloomwood_Depths_Text_Gloam_grunt_17PartnerIntro, Gloomwood_Depths_Text_Gloam_grunt_17Defeat, Gloomwood_Depths_Text_Gloam_grunt_17NotEnough
+	msgbox Gloomwood_Depths_Text_Gloam_grunt_17PartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 Gloomwood_Depths_EventScript_Gloam_grunt_17::
-	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_17, Gloomwood_Depths_Text_Gloam_grunt_17Intro, Gloomwood_Depths_Text_Gloam_grunt_17Defeat
+	trainerbattle_double TRAINER_LUMARA_GLOAM_GRUNT_17, Gloomwood_Depths_Text_Gloam_grunt_17Intro, Gloomwood_Depths_Text_Gloam_grunt_17Defeat, Gloomwood_Depths_Text_Gloam_grunt_17NotEnough
 	msgbox Gloomwood_Depths_Text_Gloam_grunt_17PostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -284,6 +289,13 @@ Gloomwood_Depths_Text_GrimwaldPostBattle:
 	.string "It says goodbye. It says it\n"
 	.string "slowly.$"
 
+Gloomwood_Depths_Text_Gloam_grunt_17PartnerIntro:
+	.string "I did the other hundred and\n"
+	.string "ninety-four! All by myself!$"
+
+Gloomwood_Depths_Text_Gloam_grunt_17PartnerPost:
+	.string "I'm still a little dizzy.$"
+
 Gloomwood_Depths_Text_Gloam_grunt_17Intro:
 	.string "We blew out two hundred lanterns!\n"
 	.string "I did six!$"
@@ -293,6 +305,10 @@ Gloomwood_Depths_Text_Gloam_grunt_17Defeat:
 
 Gloomwood_Depths_Text_Gloam_grunt_17PostBattle:
 	.string "I only have small lungs.$"
+
+Gloomwood_Depths_Text_Gloam_grunt_17NotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 Gloomwood_Depths_Text_ThaddeusIntro:
 	.string "One simply must take tea at\n"

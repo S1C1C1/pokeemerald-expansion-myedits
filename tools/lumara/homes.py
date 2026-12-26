@@ -126,7 +126,10 @@ NPCS = {    # island -> people for the spots npc3 and up
     6: [(G + "BOY_1", ["Our house faces the trees. The trees face our house. Nobody blinks."])],
     7: [(G + "BEAUTY", ["Meet me at the fountain, they said. They didn't say when."]),
         (G + "MAN_3", ["The shops are up here, the homes are down there, and the lights are everywhere."]),
-        (G + "LASS", ["ROUTE 208's garden starts right behind those trees. I go every day."])],
+        (G + "LASS", ["ROUTE 208's garden starts right behind those trees. I go every day."]),
+        (G + "WOMAN_2", ["Five floors of shopping and a roof! My feet have filed a complaint."]),
+        (G + "ROCKER", ["The GAME CORNER gives you a COIN CASE on your first visit. That's how they get you."]),
+        (G + "OLD_MAN", ["Two fountains. That's how you know it's a real city."])],
     8: [(G + "HIKER", ["This is as high as LUMARA gets. After this, it's just weather."])],
 }
 

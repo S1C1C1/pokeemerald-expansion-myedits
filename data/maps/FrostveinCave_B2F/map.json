@@ -162,6 +162,19 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_M",
       "x": 45,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "FrostveinCave_B2F_EventScript_Gloam_grunt_54Partner",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_F",
+      "x": 45,
       "y": 24,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",

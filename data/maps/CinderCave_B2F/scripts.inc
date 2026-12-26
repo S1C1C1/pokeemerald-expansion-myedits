@@ -58,8 +58,13 @@ CinderCave_B2F_EventScript_Rockwell::
 	msgbox CinderCave_B2F_Text_RockwellPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+CinderCave_B2F_EventScript_ColettePartner::
+	trainerbattle_double TRAINER_LUMARA_COLETTE, CinderCave_B2F_Text_ColettePartnerIntro, CinderCave_B2F_Text_ColetteDefeat, CinderCave_B2F_Text_ColetteNotEnough
+	msgbox CinderCave_B2F_Text_ColettePartnerPost, MSGBOX_AUTOCLOSE
+	end
+
 CinderCave_B2F_EventScript_Colette::
-	trainerbattle_single TRAINER_LUMARA_COLETTE, CinderCave_B2F_Text_ColetteIntro, CinderCave_B2F_Text_ColetteDefeat
+	trainerbattle_double TRAINER_LUMARA_COLETTE, CinderCave_B2F_Text_ColetteIntro, CinderCave_B2F_Text_ColetteDefeat, CinderCave_B2F_Text_ColetteNotEnough
 	msgbox CinderCave_B2F_Text_ColettePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -176,16 +181,28 @@ CinderCave_B2F_Text_RockwellPostBattle:
 	.string "He had to be stubborn. Mom still\n"
 	.string "has the spoon.$"
 
+CinderCave_B2F_Text_ColettePartnerIntro:
+	.string "I told her it was a surprise.\n"
+	.string "Surprise!$"
+
+CinderCave_B2F_Text_ColettePartnerPost:
+	.string "Forty years married, and she still\n"
+	.string "lets me plan the holidays.$"
+
 CinderCave_B2F_Text_ColetteIntro:
 	.string "I was promised a spa. This is NOT\n"
 	.string "a spa!$"
 
 CinderCave_B2F_Text_ColetteDefeat:
-	.string "I demand a refund!$"
+	.string "We demand a refund!$"
 
 CinderCave_B2F_Text_ColettePostBattle:
 	.string "It IS doing wonders for my\n"
 	.string "shoulders, though.$"
+
+CinderCave_B2F_Text_ColetteNotEnough:
+	.string "We battle two against two. Come\n"
+	.string "back with one more POKéMON!$"
 
 CinderCave_B2F_Text_ScorchIntro:
 	.string "They told me my act needed more\n"

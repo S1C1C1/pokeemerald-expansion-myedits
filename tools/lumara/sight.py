@@ -2,14 +2,15 @@
 the player leaves the map, so wherever that could happen the trainer simply does not see as far."""
 import json
 import os
-from build_maps import ROOT, load_layout, write_map
+from build_maps import GROUPS, ROOT, load_layout, write_map
 
 STEP = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}
 
 
 def trim():
     folder, done = os.path.join(ROOT, "data/maps"), []
-    for name in json.load(open(os.path.join(folder, "map_groups.json")))["gMapGroup_Lumara"]:
+    groups = json.load(open(os.path.join(folder, "map_groups.json")))
+    for name in [n for g in GROUPS for n in groups[g]]:
         m = json.load(open(os.path.join(folder, name, "map.json")))
         people = m.get("object_events") or []
         if not any(o["trainer_type"] == "TRAINER_TYPE_NORMAL" for o in people):

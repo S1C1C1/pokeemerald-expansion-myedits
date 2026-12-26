@@ -26,7 +26,7 @@ import seas  # noqa: E402
 
 PRIMARY = "gTileset_General"
 SECONDARY = "gTileset_Petalburg"
-GROUP = "gMapGroup_Lumara"
+GROUPS = ("gMapGroup_Lumara", "gMapGroup_Lumara2")       # a warp cannot name map 127 of a group or any after it, so new maps go into the second one
 REGION = "REGION_HOENN"  # map.json region field (only used by mapjson's version filter)
 
 # name: (source layout, x, y, w, h, [door offsets])
@@ -48,6 +48,8 @@ STAMPS = {
     "tan_house": ("LAYOUT_RUSTBORO_CITY", 7, 34, 5, 5, [(2, 4)]),
     "tan_shop": ("LAYOUT_RUSTBORO_CITY", 24, 30, 7, 5, [(3, 4)]),
     "tower": ("LAYOUT_RUSTBORO_CITY", 3, 43, 7, 9, [(2, 8)]),
+    "devon": ("LAYOUT_RUSTBORO_CITY", 7, 7, 10, 9, [(4, 8), (5, 8)]),
+    "long_hall": ("LAYOUT_RUSTBORO_CITY", 9, 25, 9, 6, [(4, 5)]),
     "fountain": ("LAYOUT_RUSTBORO_CITY", 27, 38, 3, 3, []),
     "lamp": ("LAYOUT_RUSTBORO_CITY", 19, 15, 1, 2, []),
     "rustboro_center": ("LAYOUT_RUSTBORO_CITY", 15, 35, 4, 4, [(1, 3)]),
@@ -207,14 +209,14 @@ def coralport_city():
     m.fill(26, 8, 22, 12, PAVE)                 # the market square and the port
     m.door_ids = {k: m.stamp(*where) for k, where in dict(
         pc=("pokemon_center", 6, 3), mart=("mart", 12, 3), gym=("gym", 18, 2), house1=("red_house", 5, 12), house2=("slateport_house", 13, 12),
-        house3=("harbor", 39, 10), house4=("slateport_house", 28, 4), house5=("slateport_house", 35, 4)).items()}
+        house3=("harbor", 39, 10), house4=("slateport_house", 28, 4), house5=("slateport_house", 35, 4), rater=("slateport_house", 18, 12)).items()}
     m.stamp("sign", 25, 7)
     m.stamp("sign", 3, 10)
     for x, y, who in ((27, 10, "vendor"), (33, 10, "vendor2"), (27, 15, "npc1"), (33, 15, "npc2")):
         m.stamp("market_stall", x, y)
         m.spots[who] = (x + 1, y + 1)
     m.spots.update(npc3=(32, 14), npc4=(42, 8))
-    m.flowers((3, 3, 2, 2), (16, 13, 1, 1), (18, 12, 3, 2), (25, 4, 2, 3), (33, 4, 1, 3), (40, 4, 7, 3))
+    m.flowers((3, 3, 2, 2), (16, 13, 1, 1), (25, 4, 2, 3), (33, 4, 1, 3), (40, 4, 7, 3))
     seas.landing("CORALPORT_CITY", m)
     return m
 
@@ -264,11 +266,13 @@ def write_map(name, map_json, script_stub=""):
     # map group
     path = os.path.join(ROOT, "data/maps/map_groups.json")
     groups = json.load(open(path))
-    if GROUP not in groups["group_order"]:
-        groups["group_order"].append(GROUP)
-        groups[GROUP] = []
-    if name not in groups[GROUP]:
-        groups[GROUP].append(name)
+    for group in GROUPS:
+        if group not in groups["group_order"]:
+            groups["group_order"].append(group)
+            groups[group] = []
+    if not any(name in groups[group] for group in GROUPS):
+        groups[GROUPS[-1]].append(name)
+        assert len(groups[GROUPS[-1]]) < 127
     with open(path, "w") as f:
         json.dump(groups, f, indent=2, ensure_ascii=False)
         f.write("\n")
