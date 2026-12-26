@@ -17,11 +17,15 @@ LILYCOVE_ROOF = [[0x2E8] + [0x2E9] * 7 + [0x2EA], [0x2F8] + [0x2F9] * 7 + [0x2FA
 BUILDINGS = {
     "dept_store": ("LAYOUT_LILYCOVE_CITY", (23, 0, 9, 7), LILYCOVE_ROOF, {}, [(4, 8)]),
     "game_corner": ("LAYOUT_MAUVILLE_CITY", (5, 10, 7, 4), [], {10: 6}, [(3, 3)]),
+    "museum": ("LAYOUT_SLATEPORT_CITY", (28, 22, 6, 6), [], {8: 12, 6: 6}, [(2, 4), (3, 4)]),
+    "round_bush": ("LAYOUT_SLATEPORT_CITY", (27, 25, 1, 1), [], {}, []),
 }
-# island tileset -> buildings, metatile whose picture replaces the grass behind them, tiles a tileset animation writes to
-ANNEX = {"gTileset_Rustboro_Lumen": (("dept_store", "game_corner"), 0x2BB, [range(128, 160), range(448, 452)])}
+# island tileset -> buildings, metatile whose picture replaces the ground behind them (None: plain grass), tiles a tileset animation writes to
+ANNEX = {"gTileset_Rustboro_Lumen": (("dept_store", "game_corner"), 0x2BB, [range(128, 160), range(448, 452)]),
+         "gTileset_Rustboro_Stone": (("museum", "round_bush"), None, [range(128, 160), range(448, 452)])}
 NUM_TILES = 496         # the last ones are kept free for opening doors
-DOORS = [("Rustboro_Lumen", "METATILE_Rustboro_Door_Tan", "NORMAL", "RustboroTan"), ("Rustboro_Lumen", "METATILE_Rustboro_Door_Gray", "NORMAL", "RustboroGray"),
+DOORS = [(symbol, *door) for symbol in ("Rustboro_Lumen", "Rustboro_Stone") for door in (
+    ("METATILE_Rustboro_Door_Tan", "NORMAL", "RustboroTan"), ("METATILE_Rustboro_Door_Gray", "NORMAL", "RustboroGray"))] + [
          ("Rustboro_Lumen", ("dept_store", 4, 8), "SLIDING", "LilycoveDeptStore")]
 WORDS = {}              # building -> rows of map words
 
@@ -46,9 +50,9 @@ def build():
         taken = {(e & 0x3FF) - 512 for m in metatiles for e in m} | {t for r in animated for t in r} | {0}
         free = [t for t in range(NUM_TILES) if t not in taken]
         sheet, known, numbers = base.tiles_img.copy(), {}, {}
-        behind = metatiles[ground - 512]
+        behind = metatiles[ground - 512] if ground else GRASS_TILES + GRASS_TILES[::-1] + (0,) * 4
         behind = behind[:4] if any(e & 0x3FF for e in behind[:4]) else behind[4:]
-        paving = max(LayoutRenderer("gTileset_General", vanilla).metatile_image(ground).convert("RGB").getcolors())[1]
+        paving = ground and max(LayoutRenderer("gTileset_General", vanilla).metatile_image(ground).convert("RGB").getcolors())[1]
         shutil.copytree(os.path.join(ROOT, TILESET_DIRS[vanilla], "palettes"), os.path.join(out, "palettes"), dirs_exist_ok=True)
 
         for name in names:
@@ -57,8 +61,7 @@ def build():
             r = LayoutRenderer(l["primary_tileset"], l["secondary_tileset"])
             for a, b in pals.items():
                 rows = open(os.path.join(ROOT, r.secondary.dir, "palettes/%02d.pal" % a), newline="").read()
-                assert GRASS_COLOUR in rows
-                open(os.path.join(out, "palettes/%02d.pal" % b), "w", newline="").write(rows.replace(GRASS_COLOUR, "%d %d %d" % paving))
+                open(os.path.join(out, "palettes/%02d.pal" % b), "w", newline="").write(rows.replace(GRASS_COLOUR, "%d %d %d" % paving) if ground else rows)
 
             def tile(e):
                 if e & 0x3FF < 512:
@@ -81,7 +84,7 @@ def build():
                     return m
                 if (name, m) not in numbers:
                     entry = r.metatile_entry(m)
-                    metatiles.append(tuple(behind[i] if i < 4 and e in GRASS_TILES else tile(e) for i, e in enumerate(entry)))
+                    metatiles.append(tuple(behind[i] if i < 4 and (e in GRASS_TILES or not ground) else tile(e) for i, e in enumerate(entry)))
                     attributes.append(r.secondary.attributes[m - 512])
                     numbers[name, m] = 511 + len(metatiles)
                 return numbers[name, m]

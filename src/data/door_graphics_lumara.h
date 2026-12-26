@@ -16,6 +16,22 @@
         .palettes = sDoorAnimPalettes_RustboroGray
     },
     {
+        .metatileNum = METATILE_Rustboro_Door_Tan,
+        .tileset = &gTileset_Rustboro_Stone,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_RustboroTan,
+        .palettes = sDoorAnimPalettes_RustboroTan
+    },
+    {
+        .metatileNum = METATILE_Rustboro_Door_Gray,
+        .tileset = &gTileset_Rustboro_Stone,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_RustboroGray,
+        .palettes = sDoorAnimPalettes_RustboroGray
+    },
+    {
         .metatileNum = 0x379,
         .tileset = &gTileset_Rustboro_Lumen,
         .sound = DOOR_SOUND_SLIDING,

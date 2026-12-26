@@ -133,10 +133,17 @@
     },
     {
       "x": 13,
-      "y": 9,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_STONEHAVEN_MUSEUM_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_STONEHAVEN_MUSEUM_1F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

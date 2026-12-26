@@ -15,7 +15,7 @@ KW = dict(show_name=False, cycling=False)
 
 # town -> [(name of the door in places.py, map it leads to, how many door tiles)]
 DOORS = {"DRIFTWOOD_CITY": [("daycare", "MAP_DRIFTWOOD_CITY_DAY_CARE", 1)], "EMBERFALL_TOWN": [("deleter", "MAP_EMBERFALL_TOWN_MOVE_DELETER", 1)],
-         "SKYREACH_TOWN": [("reminder", "MAP_SKYREACH_TOWN_MOVE_REMINDER", 1)], "STONEHAVEN_TOWN": [("museum", "MAP_STONEHAVEN_MUSEUM_1F", 1)],
+         "SKYREACH_TOWN": [("reminder", "MAP_SKYREACH_TOWN_MOVE_REMINDER", 1)], "STONEHAVEN_TOWN": [("museum", "MAP_STONEHAVEN_MUSEUM_1F", 2)],
          "LUMEN_CITY": [("store", "MAP_LUMEN_DEPARTMENT_STORE_1F", 1), ("corner", "MAP_LUMEN_GAME_CORNER", 1)]}
 SIGNS = {"DRIFTWOOD_CITY": [("daycare_sign", "DRIFTWOOD DAY CARE\\n", "“Your POKéMON grow while you go!”$")],
          "STONEHAVEN_TOWN": [("museum_sign", "STONEHAVEN MUSEUM\\n", "“Older than your grandmother!”$")],
@@ -209,7 +209,7 @@ def museum(Script, fix):
     s.parts = [p.replace("MSGBOX_NPC", "MSGBOX_SIGN") if any("EventScript_%s::" % o[0] in p for o in old) else p for p in s.parts]
     s.write()
     out.append((name, map_json("MAP_STONEHAVEN_MUSEUM_1F", name, layout, "MAPSEC_STONEHAVEN_TOWN", "MUS_LILYCOVE_MUSEUM", "MAP_TYPE_INDOOR", objects=fix(layout, objects),
-                               warps=[warp(9, 13, "MAP_STONEHAVEN_TOWN", 6), warp(10, 13, "MAP_STONEHAVEN_TOWN", 6), warp(16, 1, "MAP_STONEHAVEN_MUSEUM_2F", 0)], bgs=bgs, **KW)))
+                               warps=[warp(9, 13, "MAP_STONEHAVEN_TOWN", 6), warp(10, 13, "MAP_STONEHAVEN_TOWN", 7), warp(16, 1, "MAP_STONEHAVEN_MUSEUM_2F", 0)], bgs=bgs, **KW)))
 
     name, layout = "StonehavenMuseum_2F", "LAYOUT_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F"
     s, E = Script(name), name + "_EventScript_"

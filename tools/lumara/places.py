@@ -271,8 +271,10 @@ def stonehaven_town():
     m.cliffs(13, (20,), 6, 31, 2).cliffs(26, (14,), 6, 31, 2)
     m.paint(PAVE, (20, 10, 2, 3), (20, 15, 2, 7), (10, 22, 25, 2), (14, 24, 2, 2), (14, 28, 2, 12), (14, 34, 16, 2), (12, 11, 20, 2))
     build(m, pc=("pokemon_center", 11, 18), gym=("gym", 18, 5), house=("stone_house", 27, 17), mart=("mart", 16, 18), house2=("stone_house", 26, 29), house3=("stone_house", 28, 6),
-          museum=("long_hall", 9, 4))
-    m.paint(PAVE, (12, 22, 1, 1))
+          museum=("museum", 11, 4))
+    for x, y in ((10, 7), (10, 8), (17, 7), (17, 8)):
+        m.stamp("round_bush", x, y)
+    m.paint(PAVE, (12, 22, 1, 1), (13, 10, 2, 1))
     m.paint(TREE, (32, 30, 4, 4), (10, 30, 2, 4))
     m.boulder((24, 17), (34, 18), (18, 30), (26, 4), (34, 9)).stones((24, 30), (33, 24), (9, 16), (22, 33))
     m.flowers((29, 23, 1, 1), (24, 9, 2, 2), (33, 21, 3, 1), (18, 33, 4, 1))
