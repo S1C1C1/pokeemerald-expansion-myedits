@@ -33,8 +33,9 @@ LumenCity_House2_Text_Gift:
 	.string "Here, from all of us!$"
 
 LumenCity_House2_Text_After:
-	.string "Forty floors, nine hundred lamps,\n"
-	.string "one TADBULB.$"
+	.string "The stairs go up to the fifth\n"
+	.string "floor. After that, it's the lift\l"
+	.string "or a very long rope.$"
 
 LumenCity_House2_Text_Guest1:
 	.string "I live on the thirty-eighth floor.\n"

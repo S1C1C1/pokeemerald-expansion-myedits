@@ -64,6 +64,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HollowRock_EventScript_ItemMaxRevive",
       "flag": "FLAG_ITEM_HOLLOW_ROCK_MAX_REVIVE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+      "x": 4,
+      "y": 19,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "HollowRock_EventScript_Surge",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 25,
+      "y": 32,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "HollowRock_EventScript_Tida",
+      "flag": "0"
     }
   ],
   "warp_events": [

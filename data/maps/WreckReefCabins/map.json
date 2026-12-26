@@ -53,6 +53,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "WreckReefCabins_EventScript_ItemMaxPotion",
       "flag": "FLAG_ITEM_WRECK_REEF_CABINS_MAX_POTION"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 7,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "WreckReefCabins_EventScript_Stowaway",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "WreckReefCabins_EventScript_Madame",
+      "flag": "0"
     }
   ],
   "warp_events": [

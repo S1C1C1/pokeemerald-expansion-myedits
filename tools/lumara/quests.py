@@ -18,9 +18,9 @@ FLAGS = ["FLAG_DUSKMOOR_LAMP_LIT", "FLAG_RECEIVED_LAMP_GIFT",
 RETIRED = dict(iv=24)
 TRAINERS = [    # Team Gloam is gone, so they no longer carry its class
     ("VESPER_3", "VESPER", "Cooltrainer", "Gloam Admin F", "Female", "Magma",
-     [("Crobat", 44), ("Liepard", 44), ("Mightyena", 45), ("Mismagius", 47)], True, RETIRED),
+     [("Crobat", 48), ("Liepard", 48), ("Mightyena", 49), ("Mismagius", 51)], True, RETIRED),
     ("CORVIN_2", "CORVIN", "Cooltrainer", "Gloam Admin M", "Male", "Magma",
-     [("Muk", 42), ("Sableye", 42), ("Houndoom", 44), ("Malamar", 45)], True, RETIRED),
+     [("Muk", 46), ("Sableye", 46), ("Houndoom", 48), ("Malamar", 49)], True, RETIRED),
 ]
 DOWN, LEFT, RIGHT, LOOK = "MOVEMENT_TYPE_FACE_DOWN", "MOVEMENT_TYPE_FACE_LEFT", "MOVEMENT_TYPE_FACE_RIGHT", "MOVEMENT_TYPE_LOOK_AROUND"
 

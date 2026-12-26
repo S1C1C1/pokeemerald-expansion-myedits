@@ -2214,6 +2214,13 @@ static void Cmd_getexp(void)
             if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                 calculatedExp = (calculatedExp * 150) / 100;
 
+#if MERGED_REGIONS
+            // Lumara's many side trainers give less, so that its bosses suit whoever fights them all and whoever walks past.
+            if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
+             && TRAINER_BATTLE_PARAM.opponentA >= LUMARA_SIDE_TRAINERS_START && TRAINER_BATTLE_PARAM.opponentA <= LUMARA_SIDE_TRAINERS_END)
+                calculatedExp = max(1, calculatedExp * LUMARA_SIDE_TRAINERS_EXP / 100);
+#endif
+
             if (GetConfig(B_SPLIT_EXP) < GEN_6)
             {
                 if (viaExpShare) // at least one mon is getting exp via exp share

@@ -889,7 +889,8 @@
 #include "constants/opponents_lumara.h"
 #define TRAINERS_COUNT                      (MAX_TRAINERS_COUNT_EMERALD + TRAINERS_COUNT_FRLG + TRAINERS_COUNT_LUMARA)
 #define SPARE_TRAINER_FLAGS                 144 // unused Kanto flags, see GET_TRAINER_FLAG
-#define MAX_TRAINERS_COUNT                  (MAX_TRAINERS_COUNT_EMERALD + MAX_TRAINERS_COUNT_FRLG + SPARE_TRAINER_FLAGS)
+#define LUMARA_TRAINER_FLAGS                384 // and Lumara's own flags after those
+#define MAX_TRAINERS_COUNT                  (MAX_TRAINERS_COUNT_EMERALD + MAX_TRAINERS_COUNT_FRLG + SPARE_TRAINER_FLAGS + LUMARA_TRAINER_FLAGS)
 #else
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD

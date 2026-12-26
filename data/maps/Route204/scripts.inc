@@ -84,6 +84,41 @@ Route204_Movement_GloamLeave:
 	walk_up
 	step_end
 
+Route204_EventScript_Ashley::
+	trainerbattle_single TRAINER_LUMARA_ASHLEY, Route204_Text_AshleyIntro, Route204_Text_AshleyDefeat
+	msgbox Route204_Text_AshleyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Clinker::
+	trainerbattle_single TRAINER_LUMARA_CLINKER, Route204_Text_ClinkerIntro, Route204_Text_ClinkerDefeat
+	msgbox Route204_Text_ClinkerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Sparky::
+	trainerbattle_single TRAINER_LUMARA_SPARKY, Route204_Text_SparkyIntro, Route204_Text_SparkyDefeat
+	msgbox Route204_Text_SparkyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Rusty::
+	trainerbattle_single TRAINER_LUMARA_RUSTY, Route204_Text_RustyIntro, Route204_Text_RustyDefeat
+	msgbox Route204_Text_RustyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Marlowe::
+	trainerbattle_single TRAINER_LUMARA_MARLOWE, Route204_Text_MarloweIntro, Route204_Text_MarloweDefeat
+	msgbox Route204_Text_MarlowePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Opal::
+	trainerbattle_single TRAINER_LUMARA_OPAL, Route204_Text_OpalIntro, Route204_Text_OpalDefeat
+	msgbox Route204_Text_OpalPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route204_EventScript_Grant::
+	trainerbattle_single TRAINER_LUMARA_GRANT, Route204_Text_GrantIntro, Route204_Text_GrantDefeat
+	msgbox Route204_Text_GrantPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route204_OnTransition:
 	setvar VAR_TEMP_2, 1
 	checktrainerflag TRAINER_LUMARA_GLOAM_GRUNT_1
@@ -183,3 +218,80 @@ Route204_Text_GloamAfter:
 	.string "anyway. Just a hot rock.\p"
 	.string "Enjoy the sunshine while you can.\n"
 	.string "LUMARA won't have it for long!$"
+
+Route204_Text_AshleyIntro:
+	.string "There's ash in my hair, ash in my\n"
+	.string "shoes and ash in my lunch!$"
+
+Route204_Text_AshleyDefeat:
+	.string "Dust to dust…$"
+
+Route204_Text_AshleyPostBattle:
+	.string "Mm. Smoky sandwich.$"
+
+Route204_Text_ClinkerIntro:
+	.string "This whole mountain used to be on\n"
+	.string "fire! I'm sorry I missed it!$"
+
+Route204_Text_ClinkerDefeat:
+	.string "I'm the one who got burned.$"
+
+Route204_Text_ClinkerPostBattle:
+	.string "CINDER CAVE runs right under us.\n"
+	.string "You can feel it in your feet.$"
+
+Route204_Text_SparkyIntro:
+	.string "Touch this rock! It's warm! Touch\n"
+	.string "my POKéMON! It's shocking!$"
+
+Route204_Text_SparkyDefeat:
+	.string "Zapped by my own team!$"
+
+Route204_Text_SparkyPostBattle:
+	.string "My hair didn't use to stand up\n"
+	.string "like this.$"
+
+Route204_Text_RustyIntro:
+	.string "I light campfires with my SLUGMA.\n"
+	.string "I light everything with my SLUGMA.$"
+
+Route204_Text_RustyDefeat:
+	.string "It's gone out!$"
+
+Route204_Text_RustyPostBattle:
+	.string "We don't have a house anymore.\n"
+	.string "It's fine. We like tents. We had\l"
+	.string "tents.$"
+
+Route204_Text_MarloweIntro:
+	.string "Hot air rises! My birds don't even\n"
+	.string "flap!$"
+
+Route204_Text_MarloweDefeat:
+	.string "They didn't even fight!$"
+
+Route204_Text_MarlowePostBattle:
+	.string "SWABLU goes grey up here. I wash\n"
+	.string "it on Sundays.$"
+
+Route204_Text_OpalIntro:
+	.string "Hot sand is the best training\n"
+	.string "floor! Quick feet!$"
+
+Route204_Text_OpalDefeat:
+	.string "Not quick enough!$"
+
+Route204_Text_OpalPostBattle:
+	.string "Hop, hop, hop! See? Now you're\n"
+	.string "training!$"
+
+Route204_Text_GrantIntro:
+	.string "NUMEL never hurries. Neither do I.\n"
+	.string "Take your time losing!$"
+
+Route204_Text_GrantDefeat:
+	.string "You were quicker about it.$"
+
+Route204_Text_GrantPostBattle:
+	.string "It hasn't noticed the battle's\n"
+	.string "over. Shh.$"

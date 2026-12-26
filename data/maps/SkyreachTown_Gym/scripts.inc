@@ -16,6 +16,9 @@ SkyreachTown_Gym_EventScript_TaviaDefeated::
 	setflag FLAG_LUMARA_BADGE08_GET
 	settrainerflag TRAINER_LUMARA_DRACO
 	settrainerflag TRAINER_LUMARA_WYNN
+	settrainerflag TRAINER_LUMARA_WYVERN
+	settrainerflag TRAINER_LUMARA_AERIE
+	settrainerflag TRAINER_LUMARA_DRAKE
 	msgbox SkyreachTown_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto SkyreachTown_Gym_EventScript_GiveTM
 
@@ -53,6 +56,21 @@ SkyreachTown_Gym_EventScript_GymGuideAfter::
 
 SkyreachTown_Gym_EventScript_GymStatue::
 	msgbox SkyreachTown_Gym_Text_GymStatue, MSGBOX_SIGN
+	end
+
+SkyreachTown_Gym_EventScript_Wyvern::
+	trainerbattle_single TRAINER_LUMARA_WYVERN, SkyreachTown_Gym_Text_WyvernIntro, SkyreachTown_Gym_Text_WyvernDefeat
+	msgbox SkyreachTown_Gym_Text_WyvernPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+SkyreachTown_Gym_EventScript_Aerie::
+	trainerbattle_single TRAINER_LUMARA_AERIE, SkyreachTown_Gym_Text_AerieIntro, SkyreachTown_Gym_Text_AerieDefeat
+	msgbox SkyreachTown_Gym_Text_AeriePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+SkyreachTown_Gym_EventScript_Drake::
+	trainerbattle_single TRAINER_LUMARA_DRAKE, SkyreachTown_Gym_Text_DrakeIntro, SkyreachTown_Gym_Text_DrakeDefeat
+	msgbox SkyreachTown_Gym_Text_DrakePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 SkyreachTown_Gym_Text_TaviaIntro:
@@ -119,3 +137,37 @@ SkyreachTown_Gym_Text_GymGuideAfter:
 SkyreachTown_Gym_Text_GymStatue:
 	.string "SKYREACH TOWN POKéMON GYM\n"
 	.string "LEADER: TAVIA$"
+
+SkyreachTown_Gym_Text_WyvernIntro:
+	.string "No tricks, no walls! Just a long\n"
+	.string "hall and dragons!$"
+
+SkyreachTown_Gym_Text_WyvernDefeat:
+	.string "Grounded!$"
+
+SkyreachTown_Gym_Text_WyvernPostBattle:
+	.string "LEADER TAVIA says a straight road\n"
+	.string "is the hardest one.$"
+
+SkyreachTown_Gym_Text_AerieIntro:
+	.string "The wind blows right through this\n"
+	.string "GYM! We like it!$"
+
+SkyreachTown_Gym_Text_AerieDefeat:
+	.string "Blown away!$"
+
+SkyreachTown_Gym_Text_AeriePostBattle:
+	.string "Close the door on your way out.\n"
+	.string "No, leave it open.$"
+
+SkyreachTown_Gym_Text_DrakeIntro:
+	.string "I've been hugging this DRATINI for\n"
+	.string "three days! It worked! We're\l"
+	.string "friends!$"
+
+SkyreachTown_Gym_Text_DrakeDefeat:
+	.string "We're sad friends!$"
+
+SkyreachTown_Gym_Text_DrakePostBattle:
+	.string "Dragons are shy. They just look\n"
+	.string "fierce so nobody asks.$"

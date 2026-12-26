@@ -71,6 +71,16 @@ HollowRockCave_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
 
+HollowRockCave_EventScript_Cavern::
+	trainerbattle_single TRAINER_LUMARA_CAVERN, HollowRockCave_Text_CavernIntro, HollowRockCave_Text_CavernDefeat
+	msgbox HollowRockCave_Text_CavernPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+HollowRockCave_EventScript_Shard::
+	trainerbattle_single TRAINER_LUMARA_SHARD, HollowRockCave_Text_ShardIntro, HollowRockCave_Text_ShardDefeat
+	msgbox HollowRockCave_Text_ShardPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 HollowRockCave_Text_FlintIntro:
 	.string "Three days of digging and all I\n"
 	.string "found was more hole!$"
@@ -121,3 +131,25 @@ HollowRockCave_Text_TideStone:
 	.string "“The great eel was hungry. It\n"
 	.string "swallowed the star, and it was\l"
 	.string "still hungry.”$"
+
+HollowRockCave_Text_CavernIntro:
+	.string "I came for one night. That was\n"
+	.string "before I lost the door!$"
+
+HollowRockCave_Text_CavernDefeat:
+	.string "Show me the door!$"
+
+HollowRockCave_Text_CavernPostBattle:
+	.string "It's behind you! It was behind you\n"
+	.string "the whole time!$"
+
+HollowRockCave_Text_ShardIntro:
+	.string "The miner says there's nothing\n"
+	.string "here. That's what he WANTS us to\l"
+	.string "think!$"
+
+HollowRockCave_Text_ShardDefeat:
+	.string "There's nothing here…$"
+
+HollowRockCave_Text_ShardPostBattle:
+	.string "…Or IS there? No. There isn't.$"

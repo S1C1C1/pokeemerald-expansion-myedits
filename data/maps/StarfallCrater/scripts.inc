@@ -35,6 +35,16 @@ StarfallCrater_EventScript_ItemMaxElixir::
 	finditem ITEM_MAX_ELIXIR
 	end
 
+StarfallCrater_EventScript_Luna::
+	trainerbattle_single TRAINER_LUMARA_LUNA, StarfallCrater_Text_LunaIntro, StarfallCrater_Text_LunaDefeat
+	msgbox StarfallCrater_Text_LunaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+StarfallCrater_EventScript_Orion::
+	trainerbattle_single TRAINER_LUMARA_ORION, StarfallCrater_Text_OrionIntro, StarfallCrater_Text_OrionDefeat
+	msgbox StarfallCrater_Text_OrionPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 StarfallCrater_Text_CometIntro:
 	.string "I collect things that fall from\n"
 	.string "the sky! Have you fallen from the\l"
@@ -56,3 +66,25 @@ StarfallCrater_Text_TideStone:
 	.string "tide. There's writing on it.\p"
 	.string "“A light that is shared is never\n"
 	.string "used up.”$"
+
+StarfallCrater_Text_LunaIntro:
+	.string "Put your hand on the ground. It's\n"
+	.string "still warm.$"
+
+StarfallCrater_Text_LunaDefeat:
+	.string "So are you.$"
+
+StarfallCrater_Text_LunaPostBattle:
+	.string "STELLA says the star was lonely.\n"
+	.string "Can stars be lonely?$"
+
+StarfallCrater_Text_OrionIntro:
+	.string "Metal from the sky! It walked up\n"
+	.string "and joined me!$"
+
+StarfallCrater_Text_OrionDefeat:
+	.string "Back to earth!$"
+
+StarfallCrater_Text_OrionPostBattle:
+	.string "It has four legs and no eyes, and\n"
+	.string "it always knows the way home.$"

@@ -58,6 +58,9 @@ LumaraShrine_EventScript_Vesper::
 	removeobject LOCALID_SHRINE_VESPER
 	removeobject LOCALID_SHRINE_GRUNT_1
 	removeobject LOCALID_SHRINE_GRUNT_2
+	removeobject LOCALID_SHRINE_GUEST_0
+	removeobject LOCALID_SHRINE_GUEST_1
+	removeobject LOCALID_SHRINE_GUEST_2
 	delay 30
 	fadescreen FADE_FROM_BLACK
 	fadedefaultbgm
@@ -66,6 +69,21 @@ LumaraShrine_EventScript_Vesper::
 
 LumaraShrine_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE
+	end
+
+LumaraShrine_EventScript_Gloam_grunt_55::
+	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_55, LumaraShrine_Text_Gloam_grunt_55Intro, LumaraShrine_Text_Gloam_grunt_55Defeat
+	msgbox LumaraShrine_Text_Gloam_grunt_55PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+LumaraShrine_EventScript_Gloam_grunt_56::
+	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_56, LumaraShrine_Text_Gloam_grunt_56Intro, LumaraShrine_Text_Gloam_grunt_56Defeat
+	msgbox LumaraShrine_Text_Gloam_grunt_56PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+LumaraShrine_EventScript_Gloam_grunt_57::
+	trainerbattle_single TRAINER_LUMARA_GLOAM_GRUNT_57, LumaraShrine_Text_Gloam_grunt_57Intro, LumaraShrine_Text_Gloam_grunt_57Defeat
+	msgbox LumaraShrine_Text_Gloam_grunt_57PostBattle, MSGBOX_AUTOCLOSE
 	end
 
 LumaraShrine_Text_Maren:
@@ -126,3 +144,38 @@ LumaraShrine_Text_VesperAfter:
 	.string "This is what we wanted.\p"
 	.string "…Go. Go and see. Maybe you can\n"
 	.string "still stop him.$"
+
+LumaraShrine_Text_Gloam_grunt_55Intro:
+	.string "The torches went out on their own!\n"
+	.string "Isn't that great? …Isn't it?$"
+
+LumaraShrine_Text_Gloam_grunt_55Defeat:
+	.string "I don't like it here.$"
+
+LumaraShrine_Text_Gloam_grunt_55PostBattle:
+	.string "I want to go home. Is it still\n"
+	.string "light at home?$"
+
+LumaraShrine_Text_Gloam_grunt_56Intro:
+	.string "We won't let you wake it! Wait,\n"
+	.string "no! We won't let you STOP us\l"
+	.string "waking it!$"
+
+LumaraShrine_Text_Gloam_grunt_56Defeat:
+	.string "I'm all mixed up!$"
+
+LumaraShrine_Text_Gloam_grunt_56PostBattle:
+	.string "Something down there breathed in,\n"
+	.string "and my lamp went out.$"
+
+LumaraShrine_Text_Gloam_grunt_57Intro:
+	.string "ADMIN VESPER hasn't said a word\n"
+	.string "for an hour. She's just staring at\l"
+	.string "the dark.$"
+
+LumaraShrine_Text_Gloam_grunt_57Defeat:
+	.string "You brought the light back…$"
+
+LumaraShrine_Text_Gloam_grunt_57PostBattle:
+	.string "Go on. Somebody should talk to\n"
+	.string "her.$"

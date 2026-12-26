@@ -18,6 +18,9 @@ LumenCity_Gym_EventScript_OrinDefeated::
 	settrainerflag TRAINER_LUMARA_SOL
 	settrainerflag TRAINER_LUMARA_ECHO
 	settrainerflag TRAINER_LUMARA_MERIT
+	settrainerflag TRAINER_LUMARA_NOVA
+	settrainerflag TRAINER_LUMARA_ZENITH
+	settrainerflag TRAINER_LUMARA_QUILL
 	msgbox LumenCity_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto LumenCity_Gym_EventScript_GiveTM
 
@@ -133,6 +136,21 @@ LumenCity_Gym_EventScript_WarpToEntrance::
 	releaseall
 	end
 
+LumenCity_Gym_EventScript_Nova::
+	trainerbattle_single TRAINER_LUMARA_NOVA, LumenCity_Gym_Text_NovaIntro, LumenCity_Gym_Text_NovaDefeat
+	msgbox LumenCity_Gym_Text_NovaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+LumenCity_Gym_EventScript_Zenith::
+	trainerbattle_single TRAINER_LUMARA_ZENITH, LumenCity_Gym_Text_ZenithIntro, LumenCity_Gym_Text_ZenithDefeat
+	msgbox LumenCity_Gym_Text_ZenithPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+LumenCity_Gym_EventScript_Quill::
+	trainerbattle_single TRAINER_LUMARA_QUILL, LumenCity_Gym_Text_QuillIntro, LumenCity_Gym_Text_QuillDefeat
+	msgbox LumenCity_Gym_Text_QuillPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 LumenCity_Gym_Text_OrinIntro:
 	.string "I've already seen this battle.\n"
 	.string "Twice.\p"
@@ -209,3 +227,36 @@ LumenCity_Gym_Text_GymGuideAfter:
 LumenCity_Gym_Text_GymStatue:
 	.string "LUMEN CITY POKéMON GYM\n"
 	.string "LEADER: ORIN$"
+
+LumenCity_Gym_Text_NovaIntro:
+	.string "LEADER ORIN's back! He told us\n"
+	.string "you'd come at exactly this minute!$"
+
+LumenCity_Gym_Text_NovaDefeat:
+	.string "He told us that, too.$"
+
+LumenCity_Gym_Text_NovaPostBattle:
+	.string "He knew he'd be kidnapped, you\n"
+	.string "know. He packed a lunch.$"
+
+LumenCity_Gym_Text_ZenithIntro:
+	.string "I'll guess your next move! …Is it\n"
+	.string "a move?$"
+
+LumenCity_Gym_Text_ZenithDefeat:
+	.string "It was a move!$"
+
+LumenCity_Gym_Text_ZenithPostBattle:
+	.string "I'm right about half the time.\n"
+	.string "It's a gift.$"
+
+LumenCity_Gym_Text_QuillIntro:
+	.string "These floors will send you round\n"
+	.string "in circles, my friend.$"
+
+LumenCity_Gym_Text_QuillDefeat:
+	.string "Round and round I went!$"
+
+LumenCity_Gym_Text_QuillPostBattle:
+	.string "Think where you'd like to be. Then\n"
+	.string "go the other way.$"

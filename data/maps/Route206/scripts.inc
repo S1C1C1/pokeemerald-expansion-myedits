@@ -102,6 +102,41 @@ Route206_Movement_KaiLeave:
 	walk_up
 	step_end
 
+Route206_EventScript_Stone::
+	trainerbattle_single TRAINER_LUMARA_STONE, Route206_Text_StoneIntro, Route206_Text_StoneDefeat
+	msgbox Route206_Text_StonePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Ledger::
+	trainerbattle_single TRAINER_LUMARA_LEDGER, Route206_Text_LedgerIntro, Route206_Text_LedgerDefeat
+	msgbox Route206_Text_LedgerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Harriet::
+	trainerbattle_single TRAINER_LUMARA_HARRIET, Route206_Text_HarrietIntro, Route206_Text_HarrietDefeat
+	msgbox Route206_Text_HarrietPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Boulden::
+	trainerbattle_single TRAINER_LUMARA_BOULDEN, Route206_Text_BouldenIntro, Route206_Text_BouldenDefeat
+	msgbox Route206_Text_BouldenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Terra::
+	trainerbattle_single TRAINER_LUMARA_TERRA, Route206_Text_TerraIntro, Route206_Text_TerraDefeat
+	msgbox Route206_Text_TerraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Monty::
+	trainerbattle_single TRAINER_LUMARA_MONTY, Route206_Text_MontyIntro, Route206_Text_MontyDefeat
+	msgbox Route206_Text_MontyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route206_EventScript_Claire::
+	trainerbattle_single TRAINER_LUMARA_CLAIRE, Route206_Text_ClaireIntro, Route206_Text_ClaireDefeat
+	msgbox Route206_Text_ClairePostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route206_OnTransition:
 	setflag FLAG_HIDE_KAI_ROUTE_206
 	call_if_eq VAR_LUMARA_STATE, 4, Route206_EventScript_ShowKai
@@ -197,3 +232,81 @@ Route206_Text_KaiPostBattle:
 	.string "a bigger team!\p"
 	.string "I'll see you at the LEAGUE, okay?\n"
 	.string "Promise!$"
+
+Route206_Text_StoneIntro:
+	.string "There's a tunnel through these\n"
+	.string "cliffs. I dug the first inch!$"
+
+Route206_Text_StoneDefeat:
+	.string "An inch away from winning!$"
+
+Route206_Text_StonePostBattle:
+	.string "Someone else dug the rest. But who\n"
+	.string "STARTED it?$"
+
+Route206_Text_LedgerIntro:
+	.string "I'm counting the steps! Four\n"
+	.string "hundred and… you made me lose\l"
+	.string "count!$"
+
+Route206_Text_LedgerDefeat:
+	.string "Four hundred and lost!$"
+
+Route206_Text_LedgerPostBattle:
+	.string "One. Two. Three. It's fine. I have\n"
+	.string "all day.$"
+
+Route206_Text_HarrietIntro:
+	.string "I run these stairs before\n"
+	.string "breakfast!$"
+
+Route206_Text_HarrietDefeat:
+	.string "I need breakfast…$"
+
+Route206_Text_HarrietPostBattle:
+	.string "It's nearly dinner. I live a long\n"
+	.string "way down.$"
+
+Route206_Text_BouldenIntro:
+	.string "I'm holding this cliff up! Don't\n"
+	.string "distract me!$"
+
+Route206_Text_BouldenDefeat:
+	.string "It stayed up!$"
+
+Route206_Text_BouldenPostBattle:
+	.string "Between you and me, I think it\n"
+	.string "does that by itself.$"
+
+Route206_Text_TerraIntro:
+	.string "Rocks fall here now and then. Are\n"
+	.string "you quick on your feet?$"
+
+Route206_Text_TerraDefeat:
+	.string "Quicker than the rocks!$"
+
+Route206_Text_TerraPostBattle:
+	.string "ECHO TUNNEL is the safe way. Loud,\n"
+	.string "but safe.$"
+
+Route206_Text_MontyIntro:
+	.string "I pitched my tent on a slope and\n"
+	.string "slid all the way here!$"
+
+Route206_Text_MontyDefeat:
+	.string "Still sliding!$"
+
+Route206_Text_MontyPostBattle:
+	.string "I'll try again higher up. For the\n"
+	.string "view.$"
+
+Route206_Text_ClaireIntro:
+	.string "The wind up here did my hair. What\n"
+	.string "do you think?$"
+
+Route206_Text_ClaireDefeat:
+	.string "Blown away!$"
+
+Route206_Text_ClairePostBattle:
+	.string "It took the wind three hours.\n"
+	.string "Don't touch it.$"

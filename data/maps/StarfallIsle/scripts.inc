@@ -114,6 +114,16 @@ StarfallIsle_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
+StarfallIsle_EventScript_Nebula::
+	trainerbattle_single TRAINER_LUMARA_NEBULA, StarfallIsle_Text_NebulaIntro, StarfallIsle_Text_NebulaDefeat
+	msgbox StarfallIsle_Text_NebulaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+StarfallIsle_EventScript_Meteor::
+	trainerbattle_single TRAINER_LUMARA_METEOR, StarfallIsle_Text_MeteorIntro, StarfallIsle_Text_MeteorDefeat
+	msgbox StarfallIsle_Text_MeteorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 StarfallIsle_Text_SkyeIntro:
 	.string "At night the water here is full of\n"
 	.string "stars. Real ones, almost!$"
@@ -190,3 +200,26 @@ StarfallIsle_Text_PrizeWon:
 	.string "That's a CHAMPION for you!\p"
 	.string "Here, this is yours. Come back\n"
 	.string "tomorrow, won't you?$"
+
+StarfallIsle_Text_NebulaIntro:
+	.string "Float on your back and look up!\n"
+	.string "Now battle!$"
+
+StarfallIsle_Text_NebulaDefeat:
+	.string "I'm still looking up!$"
+
+StarfallIsle_Text_NebulaPostBattle:
+	.string "The stars don't wobble. That's\n"
+	.string "you. That's the waves.$"
+
+StarfallIsle_Text_MeteorIntro:
+	.string "I heard a star fell here! I dive\n"
+	.string "for the pieces!$"
+
+StarfallIsle_Text_MeteorDefeat:
+	.string "I fell, too!$"
+
+StarfallIsle_Text_MeteorPostBattle:
+	.string "This one's a bottle cap. This\n"
+	.string "one's a shell. This one… is a\l"
+	.string "bottle cap.$"

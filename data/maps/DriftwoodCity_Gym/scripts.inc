@@ -17,6 +17,9 @@ DriftwoodCity_Gym_EventScript_NerissaDefeated::
 	setflag FLAG_LUMARA_BADGE04_GET
 	settrainerflag TRAINER_LUMARA_REEF
 	settrainerflag TRAINER_LUMARA_CORAL
+	settrainerflag TRAINER_LUMARA_RIPTIDE
+	settrainerflag TRAINER_LUMARA_LAGUNA
+	settrainerflag TRAINER_LUMARA_DEWEY
 	msgbox DriftwoodCity_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto DriftwoodCity_Gym_EventScript_GiveTM
 
@@ -63,6 +66,21 @@ DriftwoodCity_Gym_OnLoad:
 	setmetatile 8, 11, METATILE_SootopolisGym_Stairs, FALSE
 	setmetatile 8, 15, METATILE_SootopolisGym_Stairs, FALSE
 	setmetatile 8, 16, METATILE_SootopolisGym_Stairs, FALSE
+	end
+
+DriftwoodCity_Gym_EventScript_Riptide::
+	trainerbattle_single TRAINER_LUMARA_RIPTIDE, DriftwoodCity_Gym_Text_RiptideIntro, DriftwoodCity_Gym_Text_RiptideDefeat
+	msgbox DriftwoodCity_Gym_Text_RiptidePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DriftwoodCity_Gym_EventScript_Laguna::
+	trainerbattle_single TRAINER_LUMARA_LAGUNA, DriftwoodCity_Gym_Text_LagunaIntro, DriftwoodCity_Gym_Text_LagunaDefeat
+	msgbox DriftwoodCity_Gym_Text_LagunaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DriftwoodCity_Gym_EventScript_Dewey::
+	trainerbattle_single TRAINER_LUMARA_DEWEY, DriftwoodCity_Gym_Text_DeweyIntro, DriftwoodCity_Gym_Text_DeweyDefeat
+	msgbox DriftwoodCity_Gym_Text_DeweyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 DriftwoodCity_Gym_Text_NerissaIntro:
@@ -130,3 +148,35 @@ DriftwoodCity_Gym_Text_GymGuideAfter:
 DriftwoodCity_Gym_Text_GymStatue:
 	.string "DRIFTWOOD CITY POKéMON GYM\n"
 	.string "LEADER: NERISSA$"
+
+DriftwoodCity_Gym_Text_RiptideIntro:
+	.string "The floor's slippery, and so am I!$"
+
+DriftwoodCity_Gym_Text_RiptideDefeat:
+	.string "Slipped up!$"
+
+DriftwoodCity_Gym_Text_RiptidePostBattle:
+	.string "LEADER NERISSA never slips. She\n"
+	.string "glides.$"
+
+DriftwoodCity_Gym_Text_LagunaIntro:
+	.string "Listen! LEADER NERISSA's singing.\n"
+	.string "You'll miss it if we battle!$"
+
+DriftwoodCity_Gym_Text_LagunaDefeat:
+	.string "I missed a note.$"
+
+DriftwoodCity_Gym_Text_LagunaPostBattle:
+	.string "It's a new song. I think it's\n"
+	.string "about you.$"
+
+DriftwoodCity_Gym_Text_DeweyIntro:
+	.string "I'm the youngest one in the GYM! I\n"
+	.string "get to hold the towels!$"
+
+DriftwoodCity_Gym_Text_DeweyDefeat:
+	.string "I dropped the towels!$"
+
+DriftwoodCity_Gym_Text_DeweyPostBattle:
+	.string "They're all wet. Everything's wet\n"
+	.string "here.$"

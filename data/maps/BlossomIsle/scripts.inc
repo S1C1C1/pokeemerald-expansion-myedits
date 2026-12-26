@@ -86,6 +86,26 @@ BlossomIsle_EventScript_ItemTmGigaDrain::
 	finditem ITEM_TM_GIGA_DRAIN
 	end
 
+BlossomIsle_EventScript_Daisy::
+	trainerbattle_single TRAINER_LUMARA_DAISY, BlossomIsle_Text_DaisyIntro, BlossomIsle_Text_DaisyDefeat
+	msgbox BlossomIsle_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+BlossomIsle_EventScript_Barley::
+	trainerbattle_single TRAINER_LUMARA_BARLEY, BlossomIsle_Text_BarleyIntro, BlossomIsle_Text_BarleyDefeat
+	msgbox BlossomIsle_Text_BarleyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+BlossomIsle_EventScript_Mariner::
+	trainerbattle_single TRAINER_LUMARA_MARINER, BlossomIsle_Text_MarinerIntro, BlossomIsle_Text_MarinerDefeat
+	msgbox BlossomIsle_Text_MarinerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+BlossomIsle_EventScript_Lily::
+	trainerbattle_single TRAINER_LUMARA_LILY, BlossomIsle_Text_LilyIntro, BlossomIsle_Text_LilyDefeat
+	msgbox BlossomIsle_Text_LilyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 BlossomIsle_Text_PetraIntro:
 	.string "You came all this way by SURF?\n"
 	.string "Then you're not getting past\l"
@@ -147,3 +167,48 @@ BlossomIsle_Text_BriarPostBattle:
 BlossomIsle_Text_BriarAgain:
 	.string "They grew up! All of them! Want to\n"
 	.string "meet them?$"
+
+BlossomIsle_Text_DaisyIntro:
+	.string "THISTLE lets me pick one flower a\n"
+	.string "day. I've been choosing since\l"
+	.string "dawn.$"
+
+BlossomIsle_Text_DaisyDefeat:
+	.string "You picked the right POKéMON.$"
+
+BlossomIsle_Text_DaisyPostBattle:
+	.string "The blue one. No. The yellow one.\n"
+	.string "No…$"
+
+BlossomIsle_Text_BarleyIntro:
+	.string "Fresh air, soft grass and no\n"
+	.string "roads! It's perfect for little\l"
+	.string "ones!$"
+
+BlossomIsle_Text_BarleyDefeat:
+	.string "They want a nap now!$"
+
+BlossomIsle_Text_BarleyPostBattle:
+	.string "They found a sunny patch and\n"
+	.string "stopped. So did I.$"
+
+BlossomIsle_Text_MarinerIntro:
+	.string "You don't get many people out\n"
+	.string "here! Let's make the most of it!$"
+
+BlossomIsle_Text_MarinerDefeat:
+	.string "That was the most of it!$"
+
+BlossomIsle_Text_MarinerPostBattle:
+	.string "The water smells of flowers here.\n"
+	.string "It's nice, until you swallow some.$"
+
+BlossomIsle_Text_LilyIntro:
+	.string "I swim here for the petals! They\n"
+	.string "stick to my cap!$"
+
+BlossomIsle_Text_LilyDefeat:
+	.string "My cap came off!$"
+
+BlossomIsle_Text_LilyPostBattle:
+	.string "I look like a cake. It's worth it.$"

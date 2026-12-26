@@ -83,6 +83,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LumaraShrine_EventScript_ItemMaxRevive",
       "flag": "FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_F",
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "LumaraShrine_EventScript_Gloam_grunt_55",
+      "flag": "FLAG_TEMP_2",
+      "local_id": "LOCALID_SHRINE_GUEST_0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_M",
+      "x": 10,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "LumaraShrine_EventScript_Gloam_grunt_56",
+      "flag": "FLAG_TEMP_2",
+      "local_id": "LOCALID_SHRINE_GUEST_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GLOAM_MEMBER_F",
+      "x": 8,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "LumaraShrine_EventScript_Gloam_grunt_57",
+      "flag": "FLAG_TEMP_2",
+      "local_id": "LOCALID_SHRINE_GUEST_2"
     }
   ],
   "warp_events": [

@@ -70,6 +70,41 @@ Route205_EventScript_ItemSandbank::
 	finditem ITEM_RARE_CANDY
 	end
 
+Route205_EventScript_Marisol::
+	trainerbattle_single TRAINER_LUMARA_MARISOL, Route205_Text_MarisolIntro, Route205_Text_MarisolDefeat
+	msgbox Route205_Text_MarisolPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Caper::
+	trainerbattle_single TRAINER_LUMARA_CAPER, Route205_Text_CaperIntro, Route205_Text_CaperDefeat
+	msgbox Route205_Text_CaperPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Santo::
+	trainerbattle_single TRAINER_LUMARA_SANTO, Route205_Text_SantoIntro, Route205_Text_SantoDefeat
+	msgbox Route205_Text_SantoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Cordelia::
+	trainerbattle_single TRAINER_LUMARA_CORDELIA, Route205_Text_CordeliaIntro, Route205_Text_CordeliaDefeat
+	msgbox Route205_Text_CordeliaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Buoy::
+	trainerbattle_single TRAINER_LUMARA_BUOY, Route205_Text_BuoyIntro, Route205_Text_BuoyDefeat
+	msgbox Route205_Text_BuoyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Waverly::
+	trainerbattle_single TRAINER_LUMARA_WAVERLY, Route205_Text_WaverlyIntro, Route205_Text_WaverlyDefeat
+	msgbox Route205_Text_WaverlyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route205_EventScript_Anchor::
+	trainerbattle_single TRAINER_LUMARA_ANCHOR, Route205_Text_AnchorIntro, Route205_Text_AnchorDefeat
+	msgbox Route205_Text_AnchorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route205_Text_MarinaIntro:
 	.string "Race you to the next island! No? A\n"
 	.string "battle, then!$"
@@ -156,3 +191,80 @@ Route205_Text_Bottle:
 Route205_Text_GotBottle:
 	.string "{PLAYER} picked up the bottle with\n"
 	.string "the letter.$"
+
+Route205_Text_MarisolIntro:
+	.string "The tide washed me here! Or maybe\n"
+	.string "I walked.$"
+
+Route205_Text_MarisolDefeat:
+	.string "Washed away again!$"
+
+Route205_Text_MarisolPostBattle:
+	.string "I dig holes and the sea fills\n"
+	.string "them. We're a good team.$"
+
+Route205_Text_CaperIntro:
+	.string "Last one to the palm tree is a\n"
+	.string "rotten EXEGGCUTE!$"
+
+Route205_Text_CaperDefeat:
+	.string "That's me…$"
+
+Route205_Text_CaperPostBattle:
+	.string "EXEGGCUTE heard that. It's not\n"
+	.string "speaking to me.$"
+
+Route205_Text_SantoIntro:
+	.string "Beach party! One song, one battle,\n"
+	.string "no shoes!$"
+
+Route205_Text_SantoDefeat:
+	.string "The party's over!$"
+
+Route205_Text_SantoPostBattle:
+	.string "DRIFTWOOD CITY lets me play by the\n"
+	.string "canal. As long as I play quietly.$"
+
+Route205_Text_CordeliaIntro:
+	.string "I walk this beach at noon, when\n"
+	.string "nobody else dares.$"
+
+Route205_Text_CordeliaDefeat:
+	.string "You dared!$"
+
+Route205_Text_CordeliaPostBattle:
+	.string "JIGGLYPUFF sang, and the gulls\n"
+	.string "fell asleep. It's lovely.$"
+
+Route205_Text_BuoyIntro:
+	.string "I've sailed around the lagoon a\n"
+	.string "hundred times. It's a small\l"
+	.string "lagoon!$"
+
+Route205_Text_BuoyDefeat:
+	.string "Blown off course!$"
+
+Route205_Text_BuoyPostBattle:
+	.string "Still, a hundred times!$"
+
+Route205_Text_WaverlyIntro:
+	.string "The lagoon's so clear I can see my\n"
+	.string "toes! And your next move!$"
+
+Route205_Text_WaverlyDefeat:
+	.string "I only saw my toes!$"
+
+Route205_Text_WaverlyPostBattle:
+	.string "There's nothing hiding in here but\n"
+	.string "me.$"
+
+Route205_Text_AnchorIntro:
+	.string "I float! I don't sink! Ignore the\n"
+	.string "name!$"
+
+Route205_Text_AnchorDefeat:
+	.string "Glug!$"
+
+Route205_Text_AnchorPostBattle:
+	.string "My parents had plans for me. Boat\n"
+	.string "plans.$"

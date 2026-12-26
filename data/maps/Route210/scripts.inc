@@ -110,6 +110,41 @@ Route210_EventScript_LeagueGuard::
 	msgbox Route210_Text_LeagueGuard, MSGBOX_NPC
 	end
 
+Route210_EventScript_Aurelia::
+	trainerbattle_single TRAINER_LUMARA_AURELIA, Route210_Text_AureliaIntro, Route210_Text_AureliaDefeat
+	msgbox Route210_Text_AureliaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Maximus::
+	trainerbattle_single TRAINER_LUMARA_MAXIMUS, Route210_Text_MaximusIntro, Route210_Text_MaximusDefeat
+	msgbox Route210_Text_MaximusPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Bellona::
+	trainerbattle_single TRAINER_LUMARA_BELLONA, Route210_Text_BellonaIntro, Route210_Text_BellonaDefeat
+	msgbox Route210_Text_BellonaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Conrad::
+	trainerbattle_single TRAINER_LUMARA_CONRAD, Route210_Text_ConradIntro, Route210_Text_ConradDefeat
+	msgbox Route210_Text_ConradPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Seraphina::
+	trainerbattle_single TRAINER_LUMARA_SERAPHINA, Route210_Text_SeraphinaIntro, Route210_Text_SeraphinaDefeat
+	msgbox Route210_Text_SeraphinaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Leopold::
+	trainerbattle_single TRAINER_LUMARA_LEOPOLD, Route210_Text_LeopoldIntro, Route210_Text_LeopoldDefeat
+	msgbox Route210_Text_LeopoldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route210_EventScript_Talia::
+	trainerbattle_single TRAINER_LUMARA_TALIA, Route210_Text_TaliaIntro, Route210_Text_TaliaDefeat
+	msgbox Route210_Text_TaliaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route210_OnTransition:
 	setflag FLAG_VISITED_LUMARA_LEAGUE
 	setflag FLAG_HIDE_KAI_ROUTE_210
@@ -207,3 +242,82 @@ Route210_Text_LeagueGuard:
 	.string "hill south of here.\p"
 	.string "Prof. MAREN went after them. Could\n"
 	.string "you help?$"
+
+Route210_Text_AureliaIntro:
+	.string "Everyone on this road has eight\n"
+	.string "badges. Everyone wants one more\l"
+	.string "thing.$"
+
+Route210_Text_AureliaDefeat:
+	.string "I want a rest.$"
+
+Route210_Text_AureliaPostBattle:
+	.string "The LEAGUE has five doors. They\n"
+	.string "only open one way.$"
+
+Route210_Text_MaximusIntro:
+	.string "I trained for ten years to stand\n"
+	.string "on this road!$"
+
+Route210_Text_MaximusDefeat:
+	.string "Ten more…$"
+
+Route210_Text_MaximusPostBattle:
+	.string "It's a good road. I don't mind\n"
+	.string "staying.$"
+
+Route210_Text_BellonaIntro:
+	.string "No stairs, no wind, no luck! Only\n"
+	.string "skill!$"
+
+Route210_Text_BellonaDefeat:
+	.string "It was skill, all right.$"
+
+Route210_Text_BellonaPostBattle:
+	.string "I'll be waiting for the rematch.\n"
+	.string "Bring snacks.$"
+
+Route210_Text_ConradIntro:
+	.string "Calm hands win battles, child.\n"
+	.string "Look at mine.$"
+
+Route210_Text_ConradDefeat:
+	.string "They're shaking!$"
+
+Route210_Text_ConradPostBattle:
+	.string "It's the wind. It's always the\n"
+	.string "wind.$"
+
+Route210_Text_SeraphinaIntro:
+	.string "My dragon sings before every\n"
+	.string "battle. Listen well!$"
+
+Route210_Text_SeraphinaDefeat:
+	.string "The song's over.$"
+
+Route210_Text_SeraphinaPostBattle:
+	.string "She's still humming. It's your\n"
+	.string "tune now.$"
+
+Route210_Text_LeopoldIntro:
+	.string "I knew CALDER when he was just a\n"
+	.string "boy with a lamp and a big smile.$"
+
+Route210_Text_LeopoldDefeat:
+	.string "He'll enjoy meeting you.$"
+
+Route210_Text_LeopoldPostBattle:
+	.string "He hasn't changed. The lamp got\n"
+	.string "bigger.$"
+
+Route210_Text_TaliaIntro:
+	.string "The last ranger on the last road!\n"
+	.string "Show me what the islands taught\l"
+	.string "you!$"
+
+Route210_Text_TaliaDefeat:
+	.string "They taught you well.$"
+
+Route210_Text_TaliaPostBattle:
+	.string "Think of everyone you met on the\n"
+	.string "way. They're all cheering.$"

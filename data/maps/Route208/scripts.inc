@@ -52,6 +52,41 @@ Route208_EventScript_RouteSign::
 	msgbox Route208_Text_RouteSign, MSGBOX_SIGN
 	end
 
+Route208_EventScript_Lilac::
+	trainerbattle_single TRAINER_LUMARA_LILAC, Route208_Text_LilacIntro, Route208_Text_LilacDefeat
+	msgbox Route208_Text_LilacPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Quentin::
+	trainerbattle_single TRAINER_LUMARA_QUENTIN, Route208_Text_QuentinIntro, Route208_Text_QuentinDefeat
+	msgbox Route208_Text_QuentinPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Rosetta::
+	trainerbattle_single TRAINER_LUMARA_ROSETTA, Route208_Text_RosettaIntro, Route208_Text_RosettaDefeat
+	msgbox Route208_Text_RosettaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Jules::
+	trainerbattle_single TRAINER_LUMARA_JULES, Route208_Text_JulesIntro, Route208_Text_JulesDefeat
+	msgbox Route208_Text_JulesPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Zinnia::
+	trainerbattle_single TRAINER_LUMARA_ZINNIA, Route208_Text_ZinniaIntro, Route208_Text_ZinniaDefeat
+	msgbox Route208_Text_ZinniaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Vaughn::
+	trainerbattle_single TRAINER_LUMARA_VAUGHN, Route208_Text_VaughnIntro, Route208_Text_VaughnDefeat
+	msgbox Route208_Text_VaughnPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route208_EventScript_Hester::
+	trainerbattle_single TRAINER_LUMARA_HESTER, Route208_Text_HesterIntro, Route208_Text_HesterDefeat
+	msgbox Route208_Text_HesterPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route208_Text_EzraIntro:
 	.string "I already know how this ends.\n"
 	.string "Let's do it anyway!$"
@@ -127,3 +162,81 @@ Route208_Text_Local:
 Route208_Text_RouteSign:
 	.string "ROUTE 208\n"
 	.string "{UP_ARROW} LUMEN CITY$"
+
+Route208_Text_LilacIntro:
+	.string "Every hedge has a secret. Mine is\n"
+	.string "that I'm lost in them!$"
+
+Route208_Text_LilacDefeat:
+	.string "Pruned!$"
+
+Route208_Text_LilacPostBattle:
+	.string "I planted this hedge, too. It got\n"
+	.string "away from me.$"
+
+Route208_Text_QuentinIntro:
+	.string "A stroll, a flower and a fair\n"
+	.string "fight.$"
+
+Route208_Text_QuentinDefeat:
+	.string "Two out of three.$"
+
+Route208_Text_QuentinPostBattle:
+	.string "One does feel better for it. Good\n"
+	.string "day!$"
+
+Route208_Text_RosettaIntro:
+	.string "I match my POKéMON to the\n"
+	.string "blossoms!$"
+
+Route208_Text_RosettaDefeat:
+	.string "You clash!$"
+
+Route208_Text_RosettaPostBattle:
+	.string "Next spring we're all wearing\n"
+	.string "yellow.$"
+
+Route208_Text_JulesIntro:
+	.string "I'm cutting class! It's a\n"
+	.string "gardening class!$"
+
+Route208_Text_JulesDefeat:
+	.string "Cut down!$"
+
+Route208_Text_JulesPostBattle:
+	.string "The teacher's behind that hedge.\n"
+	.string "Act natural.$"
+
+Route208_Text_ZinniaIntro:
+	.string "Smile! LUMEN CITY can see you from\n"
+	.string "here!$"
+
+Route208_Text_ZinniaDefeat:
+	.string "I blinked!$"
+
+Route208_Text_ZinniaPostBattle:
+	.string "You can't see one star over the\n"
+	.string "city. Only lamps.$"
+
+Route208_Text_VaughnIntro:
+	.string "They built their nests in a\n"
+	.string "perfect row, just like the hedges!$"
+
+Route208_Text_VaughnDefeat:
+	.string "Scattered!$"
+
+Route208_Text_VaughnPostBattle:
+	.string "Even the birds are tidy here.$"
+
+Route208_Text_HesterIntro:
+	.string "Have you seen people in tall hats?\n"
+	.string "They walked right over the tulips!$"
+
+Route208_Text_HesterDefeat:
+	.string "Well, you mind your step, at\n"
+	.string "least.$"
+
+Route208_Text_HesterPostBattle:
+	.string "They went into the old lamp store.\n"
+	.string "Nobody's bought a lamp there in\l"
+	.string "years.$"

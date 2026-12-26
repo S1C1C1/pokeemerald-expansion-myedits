@@ -64,7 +64,7 @@ HOMES = {
     ],
     "LUMEN_CITY": [
         ("flat", G + "MAN_3", ("BIG_NUGGET", ["LUMEN TOWER, ground floor! The lift is out until TADBULB feels better.", "You came all this way to visit? Here, from all of us!"],
-                               ["Forty floors, nine hundred lamps, one TADBULB."]),
+                               ["The stairs go up to the fifth floor. After that, it's the lift or a very long rope."]),
          [(G + "WOMAN_5", ["I live on the thirty-eighth floor. I've lived down here since Tuesday."]),
           (G + "SCHOOL_KID_M", ["No lift, no school! It's on the twelfth floor."])]),
         ("kitchen", G + "RICH_BOY", ("AMULET_COIN", ["Do you like money? I like money. We should be friends.", "Friends give each other things. I'll go first."],
@@ -219,6 +219,7 @@ def maps(Script, const, sec, music, first_warp, mart=None):
             objects.append(obj(g, x, y, s.npc("Guest%d" % k, lines), f))
         s.write()
         out.append((name, map_json(home_id(const, i), name, layout, sec, music, "MAP_TYPE_INDOOR", objects=objects,
-                                   warps=[warp(x, y, "MAP_" + const, w) for x, y in doors], **kw)))
+                                   warps=[warp(x, y, "MAP_" + const, w) for x, y in doors]
+                                   + ([warp(2, 1, "MAP_LUMEN_TOWER_2F", 0)] if (const, i) == ("LUMEN_CITY", 2) else []), **kw)))
         w += 1
     return out

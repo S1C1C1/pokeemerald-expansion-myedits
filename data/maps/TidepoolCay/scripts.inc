@@ -117,6 +117,21 @@ TidepoolCay_EventScript_ItemBigPearl::
 	finditem ITEM_BIG_PEARL
 	end
 
+TidepoolCay_EventScript_Splash::
+	trainerbattle_single TRAINER_LUMARA_SPLASH, TidepoolCay_Text_SplashIntro, TidepoolCay_Text_SplashDefeat
+	msgbox TidepoolCay_Text_SplashPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+TidepoolCay_EventScript_Current::
+	trainerbattle_single TRAINER_LUMARA_CURRENT, TidepoolCay_Text_CurrentIntro, TidepoolCay_Text_CurrentDefeat
+	msgbox TidepoolCay_Text_CurrentPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+TidepoolCay_EventScript_Drift::
+	trainerbattle_single TRAINER_LUMARA_DRIFT, TidepoolCay_Text_DriftIntro, TidepoolCay_Text_DriftDefeat
+	msgbox TidepoolCay_Text_DriftPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 TidepoolCay_Text_IsletIntro:
 	.string "I found a pool with a whole school\n"
 	.string "of WISHIWASHI in it! Well, one.$"
@@ -200,3 +215,36 @@ TidepoolCay_Text_Collector:
 TidepoolCay_Text_CollectorAfter:
 	.string "I put the piano back. The SHELLDER\n"
 	.string "liked it.$"
+
+TidepoolCay_Text_SplashIntro:
+	.string "Did you know that if you stand in\n"
+	.string "a pool, you're a tide pool\l"
+	.string "POKéMON?$"
+
+TidepoolCay_Text_SplashDefeat:
+	.string "I'm a tide pool loser.$"
+
+TidepoolCay_Text_SplashPostBattle:
+	.string "A STARYU sat on my foot. We're\n"
+	.string "neighbors now.$"
+
+TidepoolCay_Text_CurrentIntro:
+	.string "I'm swimming to WRECK REEF for\n"
+	.string "treasure!$"
+
+TidepoolCay_Text_CurrentDefeat:
+	.string "You're the treasure hunter!$"
+
+TidepoolCay_Text_CurrentPostBattle:
+	.string "I've found an anchor. I can't lift\n"
+	.string "it. I can't leave it, either.$"
+
+TidepoolCay_Text_DriftIntro:
+	.string "I don't swim. I drift.$"
+
+TidepoolCay_Text_DriftDefeat:
+	.string "I drifted off.$"
+
+TidepoolCay_Text_DriftPostBattle:
+	.string "One day I'll end up somewhere\n"
+	.string "nice. Oh! I did!$"

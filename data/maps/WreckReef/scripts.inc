@@ -86,6 +86,16 @@ WreckReef_EventScript_ItemHeartScale::
 	finditem ITEM_HEART_SCALE
 	end
 
+WreckReef_EventScript_Abyss::
+	trainerbattle_single TRAINER_LUMARA_ABYSS, WreckReef_Text_AbyssIntro, WreckReef_Text_AbyssDefeat
+	msgbox WreckReef_Text_AbyssPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+WreckReef_EventScript_Moray::
+	trainerbattle_single TRAINER_LUMARA_MORAY, WreckReef_Text_MorayIntro, WreckReef_Text_MorayDefeat
+	msgbox WreckReef_Text_MorayPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 WreckReef_Text_NereidIntro:
 	.string "Careful! The reef eats ships. It\n"
 	.string "might eat you, too!$"
@@ -153,3 +163,25 @@ WreckReef_Text_TideStone:
 	.string "“So the people lit small fires,\n"
 	.string "and carried them down to the\l"
 	.string "water.”$"
+
+WreckReef_Text_AbyssIntro:
+	.string "It's deep on the far side.\n"
+	.string "Something down there has a light!$"
+
+WreckReef_Text_AbyssDefeat:
+	.string "It was my LANTURN.$"
+
+WreckReef_Text_AbyssPostBattle:
+	.string "It swims ahead of me at night.\n"
+	.string "I've never once been lost.$"
+
+WreckReef_Text_MorayIntro:
+	.string "I dive for spoons! The ship had\n"
+	.string "hundreds of spoons!$"
+
+WreckReef_Text_MorayDefeat:
+	.string "You scooped me up!$"
+
+WreckReef_Text_MorayPostBattle:
+	.string "Two hundred and six spoons. No\n"
+	.string "forks. Isn't that strange?$"

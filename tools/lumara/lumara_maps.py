@@ -203,4 +203,6 @@ def maps(built):
         const = data["id"][4:]
         if const in seas.LANDINGS:
             seas.landing_item(const, name, None, data["object_events"])
+    import wilds
+    wilds.first_maps(out)
     return out

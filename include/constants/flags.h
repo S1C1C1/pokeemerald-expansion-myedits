@@ -2444,13 +2444,17 @@
 #endif // MERGED_REGIONS
 #endif
 
+#include "constants/flags_lumara.h"
+
 // Flag that records whether a trainer has been defeated.
 #if MERGED_REGIONS
 #define GET_TRAINER_FLAG(trainerId) ((trainerId) < MAX_TRAINERS_COUNT_EMERALD \
                                      ? (TRAINER_FLAGS_START + (trainerId)) \
                                      : (trainerId) < MAX_TRAINERS_COUNT_EMERALD + MAX_TRAINERS_COUNT_FRLG \
                                      ? (KANTO_TRAINER_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD) \
-                                     : (KANTO_SPARE_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD - MAX_TRAINERS_COUNT_FRLG))
+                                     : (trainerId) < MAX_TRAINERS_COUNT_EMERALD + MAX_TRAINERS_COUNT_FRLG + SPARE_TRAINER_FLAGS \
+                                     ? (KANTO_SPARE_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD - MAX_TRAINERS_COUNT_FRLG) \
+                                     : (LUMARA_FLAGS_START + (trainerId) - MAX_TRAINERS_COUNT_EMERALD - MAX_TRAINERS_COUNT_FRLG - SPARE_TRAINER_FLAGS))
 #else
 #define GET_TRAINER_FLAG(trainerId) (TRAINER_FLAGS_START + (trainerId))
 #endif

@@ -13,8 +13,24 @@ TidepoolGrotto_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
+TidepoolGrotto_EventScript_Marsh::
+	trainerbattle_single TRAINER_LUMARA_MARSH, TidepoolGrotto_Text_MarshIntro, TidepoolGrotto_Text_MarshDefeat
+	msgbox TidepoolGrotto_Text_MarshPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 TidepoolGrotto_Text_TideStone:
 	.string "An old stone, smoothed by the\n"
 	.string "tide. There's writing on it.\p"
 	.string "“Then a star fell, and the sea\n"
 	.string "shone.”$"
+
+TidepoolGrotto_Text_MarshIntro:
+	.string "It's wet, it's dark and it's all\n"
+	.string "mine!$"
+
+TidepoolGrotto_Text_MarshDefeat:
+	.string "It's all yours!$"
+
+TidepoolGrotto_Text_MarshPostBattle:
+	.string "My umbrella's for the ceiling. It\n"
+	.string "drips.$"

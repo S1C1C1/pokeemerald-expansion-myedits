@@ -63,6 +63,16 @@ HollowRock_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE
 	end
 
+HollowRock_EventScript_Surge::
+	trainerbattle_single TRAINER_LUMARA_SURGE, HollowRock_Text_SurgeIntro, HollowRock_Text_SurgeDefeat
+	msgbox HollowRock_Text_SurgePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+HollowRock_EventScript_Tida::
+	trainerbattle_single TRAINER_LUMARA_TIDA, HollowRock_Text_TidaIntro, HollowRock_Text_TidaDefeat
+	msgbox HollowRock_Text_TidaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 HollowRock_Text_SlateIntro:
 	.string "That rock over there is hollow.\n"
 	.string "You can hear it hum when the tide\l"
@@ -105,3 +115,25 @@ HollowRock_Text_MinerAfter:
 	.string "hollow, see?\p"
 	.string "Or maybe it's the other way\n"
 	.string "around.$"
+
+HollowRock_Text_SurgeIntro:
+	.string "The tide pulls hard around here!\n"
+	.string "Hold on to something!$"
+
+HollowRock_Text_SurgeDefeat:
+	.string "I let go!$"
+
+HollowRock_Text_SurgePostBattle:
+	.string "There's a rock behind you. Well,\n"
+	.string "there's rock behind everybody.$"
+
+HollowRock_Text_TidaIntro:
+	.string "Hum along! Hmmmm! The rock starts\n"
+	.string "it, I finish it!$"
+
+HollowRock_Text_TidaDefeat:
+	.string "Off-key!$"
+
+HollowRock_Text_TidaPostBattle:
+	.string "It's a low note. You feel it in\n"
+	.string "your teeth.$"

@@ -19,18 +19,18 @@ CORVIN = ("CORVIN", "Gloam Admin", "Gloam Admin M", "Male", "Magma")
 SELWYN = ("SELWYN", "Gloam Leader", "Gloam Leader", "Male", "Magma")
 STRONG = dict(iv=12)
 TRAINERS = [
-    ("GLOAM_GRUNT_1",) + GRUNT_M + ([("Zubat", 21), ("Poochyena", 22), ("Shuppet", 22)], False, {}),
-    ("GLOAM_GRUNT_2",) + GRUNT_F + ([("Shuppet", 33), ("Golbat", 33), ("Misdreavus", 33)], False, {}),
-    ("VESPER_1",) + VESPER + ([("Golbat", 32), ("Misdreavus", 32), ("Mightyena", 34)], True, STRONG),
-    ("GLOAM_GRUNT_3",) + GRUNT_M + ([("Grimer", 37), ("Duskull", 37), ("Zubat", 37)], False, {}),
-    ("GLOAM_GRUNT_4",) + GRUNT_F + ([("Murkrow", 37), ("Houndour", 37), ("Poochyena", 37)], False, {}),
-    ("CORVIN",) + CORVIN + ([("Grimer", 34), ("Sableye", 34), ("Houndoom", 36)], True, STRONG),
-    ("GLOAM_GRUNT_5",) + GRUNT_F + ([("Golbat", 44), ("Mightyena", 44), ("Sableye", 44)], False, {}),
-    ("GLOAM_GRUNT_6",) + GRUNT_M + ([("Haunter", 44), ("Murkrow", 44), ("Duskull", 44)], False, {}),
-    ("VESPER_2",) + VESPER + ([("Crobat", 40), ("Liepard", 40), ("Mismagius", 42)], True, STRONG),
-    ("SELWYN",) + SELWYN + ([("Crobat", 40), ("Murkrow", 40), ("Dusclops", 41), ("Absol", 41), ("Chandelure", 42)], True, STRONG),
+    ("GLOAM_GRUNT_1",) + GRUNT_M + ([("Zubat", 24), ("Poochyena", 25), ("Shuppet", 25)], False, {}),
+    ("GLOAM_GRUNT_2",) + GRUNT_F + ([("Shuppet", 37), ("Golbat", 37), ("Misdreavus", 37)], False, {}),
+    ("VESPER_1",) + VESPER + ([("Golbat", 36), ("Misdreavus", 36), ("Mightyena", 38)], True, STRONG),
+    ("GLOAM_GRUNT_3",) + GRUNT_M + ([("Grimer", 42), ("Duskull", 42), ("Zubat", 42)], False, {}),
+    ("GLOAM_GRUNT_4",) + GRUNT_F + ([("Murkrow", 42), ("Houndour", 42), ("Poochyena", 42)], False, {}),
+    ("CORVIN",) + CORVIN + ([("Grimer", 39), ("Sableye", 39), ("Houndoom", 41)], True, STRONG),
+    ("GLOAM_GRUNT_5",) + GRUNT_F + ([("Golbat", 49), ("Mightyena", 49), ("Sableye", 49)], False, {}),
+    ("GLOAM_GRUNT_6",) + GRUNT_M + ([("Haunter", 49), ("Murkrow", 49), ("Duskull", 49)], False, {}),
+    ("VESPER_2",) + VESPER + ([("Crobat", 45), ("Liepard", 45), ("Mismagius", 47)], True, STRONG),
+    ("SELWYN",) + SELWYN + ([("Crobat", 45), ("Murkrow", 45), ("Dusclops", 46), ("Absol", 46), ("Chandelure", 47)], True, STRONG),
 ]
-LUMBRAL_LEVEL = 46
+LUMBRAL_LEVEL = 50
 LEADER_GFX, M_GFX, F_GFX = "OBJ_EVENT_GFX_GLOAM_LEADER", "OBJ_EVENT_GFX_GLOAM_MEMBER_M", "OBJ_EVENT_GFX_GLOAM_MEMBER_F"
 CORVIN_GFX, VESPER_GFX = "OBJ_EVENT_GFX_GLOAM_ADMIN_M", "OBJ_EVENT_GFX_GLOAM_ADMIN_F"
 
@@ -100,7 +100,7 @@ def route(n, name, s, sp, objects, coords, transition):
         s.parts.append("%s_Movement_GloamLeave:\n%s\tstep_end\n" % (name, "\twalk_up\n" * 4))
         return []
     if n == 208:
-        return [sp["gloam"] + ("MAP_GLOAM_HIDEOUT",)]
+        return [sp["gloam"] + ("MAP_GLOAM_HIDEOUT_B1F",)]
     if n == 210:
         x, y = sp["league"]
         s.code("EventScript_HideGloam", "setflag FLAG_TEMP_2", "return")
@@ -132,6 +132,7 @@ def town(n, name, s, doors, objects):
 
 
 def maps(Script, fix_elevation):
+    import wilds
     from build_maps import map_json, obj, trigger, warp
     D, U, L, R = ("MOVEMENT_TYPE_FACE_" + d for d in ("DOWN", "UP", "LEFT", "RIGHT"))
     kw = dict(show_name=False, cycling=False, weather="WEATHER_NONE")
@@ -183,7 +184,7 @@ def maps(Script, fix_elevation):
             dict(foe(M_GFX, 8, 9, g1, D, 3), local_id="LOCALID_GLOAM_HIDEOUT_1"),
             dict(foe(F_GFX, 18, 8, g2, D, 3), local_id="LOCALID_GLOAM_HIDEOUT_2"),
             obj("OBJ_EVENT_GFX_ITEM_BALL", 3, 11, E + "ItemRareCandy", flag="FLAG_ITEM_GLOAM_HIDEOUT_RARE_CANDY")]),
-        warps=[warp(12, 15, "MAP_ROUTE208", 0)], **kw)))
+        warps=[warp(12, 15, "MAP_GLOAM_HIDEOUT_B2F", 1)], **kw)))
 
     # ---- the shrine
     name, layout = "LumaraShrine", "LAYOUT_CAVE_OF_ORIGIN_ENTRANCE"
@@ -214,17 +215,19 @@ def maps(Script, fix_elevation):
            "msgbox %s, MSGBOX_DEFAULT" % a, "trainerbattle_no_intro TRAINER_LUMARA_VESPER_2, %s" % b,
            "msgbox %s, MSGBOX_DEFAULT" % c, "closemessage", "fadescreen FADE_TO_BLACK", "setflag FLAG_TEMP_2", "setvar VAR_TEMP_2, 0",
            "removeobject LOCALID_SHRINE_VESPER", "removeobject LOCALID_SHRINE_GRUNT_1", "removeobject LOCALID_SHRINE_GRUNT_2",
+           *["removeobject LOCALID_SHRINE_GUEST_%d" % i for i in range(len(wilds.CAST["LUMARA_SHRINE"]))],
            "delay 30", "fadescreen FADE_FROM_BLACK", "fadedefaultbgm", "releaseall", "end")
     s.code("EventScript_ItemMaxRevive", "finditem ITEM_MAX_REVIVE", "end")
-    s.write()
-    out.append((name, map_json(
-        "MAP_LUMARA_SHRINE", name, layout, "MAPSEC_ROUTE_210", "MUS_CAVE_OF_ORIGIN", "MAP_TYPE_UNDERGROUND",
-        objects=fix_elevation(layout, [
+    people = fix_elevation(layout, [
             obj("OBJ_EVENT_GFX_SCIENTIST_1", 7, 18, E + "Maren", R, local_id="LOCALID_SHRINE_MAREN", flag="FLAG_TEMP_3"),
             dict(foe(F_GFX, 7, 15, g1, R, 4), local_id="LOCALID_SHRINE_GRUNT_1"),
             dict(foe(M_GFX, 11, 12, g2, L, 4), local_id="LOCALID_SHRINE_GRUNT_2"),
             obj(VESPER_GFX, 9, 7, E + "Vesper", D, local_id="LOCALID_SHRINE_VESPER", flag="FLAG_TEMP_2"),
-            obj("OBJ_EVENT_GFX_ITEM_BALL", 11, 6, E + "ItemMaxRevive", flag="FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE")]),
+            obj("OBJ_EVENT_GFX_ITEM_BALL", 11, 6, E + "ItemMaxRevive", flag="FLAG_ITEM_LUMARA_SHRINE_MAX_REVIVE")])
+    wilds.folk(s, "LUMARA_SHRINE", layout, people, [(9, 19)], [(x, y) for x in range(6, 13) for y in range(4, 9)], seed=2, lid="LOCALID_SHRINE_GUEST_%d")
+    s.write()
+    out.append((name, map_json(
+        "MAP_LUMARA_SHRINE", name, layout, "MAPSEC_ROUTE_210", "MUS_CAVE_OF_ORIGIN", "MAP_TYPE_UNDERGROUND", objects=people,
         warps=[warp(9, 20, "MAP_ROUTE210", 1), warp(9, 5, "MAP_LUMARA_SHRINE_CHAMBER", 0)],
         coords=[trigger(x, 8, "VAR_TEMP_2", 1, E + "Vesper") for x in range(7, 12)], **kw)))
 

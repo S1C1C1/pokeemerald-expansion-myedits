@@ -9,6 +9,10 @@
 #define KANTO_FLAGS_START       0x960 // == DAILY_FLAGS_END + 1 (checked in src/event_data.c)
 #define KANTO_FLAGS_COUNT       0x900 // FireRed FLAGS_COUNT
 #define KANTO_FLAGS_END         (KANTO_FLAGS_START + KANTO_FLAGS_COUNT - 1)
+// Lumara's own flags sit behind Kanto's, but in SaveBlock3 (see GetFlagPointer): first trainers, then the rest.
+#define LUMARA_FLAGS_START      (KANTO_FLAGS_END + 1)
+#define LUMARA_FLAGS_COUNT      0x200
+#define LUMARA_OTHER_FLAGS      (LUMARA_FLAGS_START + 0x180)
 #define KANTO_FLAG(frlgFlag)    ((frlgFlag)+KANTO_FLAGS_START)
 
 // Kanto trainer flags mirror FireRed's trainer flag block (FireRed TRAINER_FLAGS_START = 0x500)

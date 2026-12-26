@@ -255,6 +255,57 @@ Route207_EventScript_CorvinPost::
 	release
 	end
 
+Route207_EventScript_WoodsIn::
+	lockall
+	playse SE_EXIT
+	warp MAP_GLOOMWOOD_EDGE, 6, 40
+	waitstate
+	releaseall
+	end
+
+Route207_EventScript_WoodsOut::
+	lockall
+	playse SE_EXIT
+	warp MAP_GLOOMWOOD_HEART, 38, 3
+	waitstate
+	releaseall
+	end
+
+Route207_EventScript_Midge::
+	trainerbattle_single TRAINER_LUMARA_MIDGE, Route207_Text_MidgeIntro, Route207_Text_MidgeDefeat
+	msgbox Route207_Text_MidgePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Tatter::
+	trainerbattle_single TRAINER_LUMARA_TATTER, Route207_Text_TatterIntro, Route207_Text_TatterDefeat
+	msgbox Route207_Text_TatterPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Fenwick::
+	trainerbattle_single TRAINER_LUMARA_FENWICK, Route207_Text_FenwickIntro, Route207_Text_FenwickDefeat
+	msgbox Route207_Text_FenwickPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Lucy::
+	trainerbattle_single TRAINER_LUMARA_LUCY, Route207_Text_LucyIntro, Route207_Text_LucyDefeat
+	msgbox Route207_Text_LucyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Barrow::
+	trainerbattle_single TRAINER_LUMARA_BARROW, Route207_Text_BarrowIntro, Route207_Text_BarrowDefeat
+	msgbox Route207_Text_BarrowPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Sable::
+	trainerbattle_single TRAINER_LUMARA_SABLE, Route207_Text_SableIntro, Route207_Text_SableDefeat
+	msgbox Route207_Text_SablePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route207_EventScript_Murk::
+	trainerbattle_single TRAINER_LUMARA_MURK, Route207_Text_MurkIntro, Route207_Text_MurkDefeat
+	msgbox Route207_Text_MurkPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route207_OnTransition:
 	setvar VAR_TEMP_2, 1
 	checktrainerflag TRAINER_LUMARA_VESPER_1
@@ -488,3 +539,81 @@ Route207_Text_CorvinRematchDefeat:
 Route207_Text_CorvinPost:
 	.string "CORVIN: The signal is always open.\n"
 	.string "Come back whenever you like.$"
+
+Route207_Text_MidgeIntro:
+	.string "My bug net caught a ghost! It went\n"
+	.string "straight through!$"
+
+Route207_Text_MidgeDefeat:
+	.string "The ghost got me!$"
+
+Route207_Text_MidgePostBattle:
+	.string "It keeps coming back into the net.\n"
+	.string "I think it likes it.$"
+
+Route207_Text_TatterIntro:
+	.string "You look warm. May I stand near\n"
+	.string "you? Hee hee!$"
+
+Route207_Text_TatterDefeat:
+	.string "Ice cold!$"
+
+Route207_Text_TatterPostBattle:
+	.string "I'm only teasing. Mostly.$"
+
+Route207_Text_FenwickIntro:
+	.string "Whoever goes into GLOOMWOOD at\n"
+	.string "night comes out in the morning!\l"
+	.string "Spooky!$"
+
+Route207_Text_FenwickDefeat:
+	.string "It IS spooky!$"
+
+Route207_Text_FenwickPostBattle:
+	.string "It takes about that long to get\n"
+	.string "through.$"
+
+Route207_Text_LucyIntro:
+	.string "I'm not scared! You're scared!$"
+
+Route207_Text_LucyDefeat:
+	.string "Fine, I'm scared!$"
+
+Route207_Text_LucyPostBattle:
+	.string "Will you walk behind me? Not too\n"
+	.string "close. Not too far!$"
+
+Route207_Text_BarrowIntro:
+	.string "An old road runs under these\n"
+	.string "trees. It has lanterns and\l"
+	.string "everything!$"
+
+Route207_Text_BarrowDefeat:
+	.string "Who turned out the lights?$"
+
+Route207_Text_BarrowPostBattle:
+	.string "The lanterns used to burn all\n"
+	.string "night. Now there's nobody to ask.$"
+
+Route207_Text_SableIntro:
+	.string "I see a dark wood in your future.\n"
+	.string "It's right there.$"
+
+Route207_Text_SableDefeat:
+	.string "I didn't see THAT.$"
+
+Route207_Text_SablePostBattle:
+	.string "You'll meet someone in a tall hat.\n"
+	.string "That's not a vision. I just saw\l"
+	.string "them go in.$"
+
+Route207_Text_MurkIntro:
+	.string "MURKROW picks up anything shiny.\n"
+	.string "Mind your buttons!$"
+
+Route207_Text_MurkDefeat:
+	.string "It dropped everything!$"
+
+Route207_Text_MurkPostBattle:
+	.string "Is this your button? No? Then\n"
+	.string "whose is it?$"

@@ -131,6 +131,57 @@ Route203_EventScript_Skitty::
 	release
 	end
 
+Route203_EventScript_WoodsIn::
+	lockall
+	playse SE_EXIT
+	warp MAP_WHISPERWOOD_SOUTH, 6, 50
+	waitstate
+	releaseall
+	end
+
+Route203_EventScript_WoodsOut::
+	lockall
+	playse SE_EXIT
+	warp MAP_WHISPERWOOD_NORTH, 36, 3
+	waitstate
+	releaseall
+	end
+
+Route203_EventScript_Twiggy::
+	trainerbattle_single TRAINER_LUMARA_TWIGGY, Route203_Text_TwiggyIntro, Route203_Text_TwiggyDefeat
+	msgbox Route203_Text_TwiggyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Maple::
+	trainerbattle_single TRAINER_LUMARA_MAPLE, Route203_Text_MapleIntro, Route203_Text_MapleDefeat
+	msgbox Route203_Text_MaplePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Bud::
+	trainerbattle_single TRAINER_LUMARA_BUD, Route203_Text_BudIntro, Route203_Text_BudDefeat
+	msgbox Route203_Text_BudPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Ivy::
+	trainerbattle_single TRAINER_LUMARA_IVY, Route203_Text_IvyIntro, Route203_Text_IvyDefeat
+	msgbox Route203_Text_IvyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Logan::
+	trainerbattle_single TRAINER_LUMARA_LOGAN, Route203_Text_LoganIntro, Route203_Text_LoganDefeat
+	msgbox Route203_Text_LoganPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Fawn::
+	trainerbattle_single TRAINER_LUMARA_FAWN, Route203_Text_FawnIntro, Route203_Text_FawnDefeat
+	msgbox Route203_Text_FawnPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route203_EventScript_Russet::
+	trainerbattle_single TRAINER_LUMARA_RUSSET, Route203_Text_RussetIntro, Route203_Text_RussetDefeat
+	msgbox Route203_Text_RussetPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route203_OnTransition:
 	setflag FLAG_HIDE_KAI_ROUTE_203
 	call_if_eq VAR_LUMARA_STATE, 3, Route203_EventScript_ShowKai
@@ -241,3 +292,79 @@ Route203_Text_SkittyFound:
 Route203_Text_SkittyLeaves:
 	.string "SKITTY's ears went up. It ran off\n"
 	.string "toward the town!$"
+
+Route203_Text_TwiggyIntro:
+	.string "I built a bug hotel! Five stars!\n"
+	.string "Fight the guests!$"
+
+Route203_Text_TwiggyDefeat:
+	.string "They checked out!$"
+
+Route203_Text_TwiggyPostBattle:
+	.string "SHELMET got the room with the\n"
+	.string "view.$"
+
+Route203_Text_MapleIntro:
+	.string "Did you see WHISPERWOOD? The trees\n"
+	.string "in there talk behind your back!$"
+
+Route203_Text_MapleDefeat:
+	.string "What did they say about you?$"
+
+Route203_Text_MaplePostBattle:
+	.string "They said “shhh”. That's all they\n"
+	.string "ever say.$"
+
+Route203_Text_BudIntro:
+	.string "Two LOTAD! One for each hand!$"
+
+Route203_Text_BudDefeat:
+	.string "Now my hands are empty!$"
+
+Route203_Text_BudPostBattle:
+	.string "They take turns sitting on my\n"
+	.string "head.$"
+
+Route203_Text_IvyIntro:
+	.string "Follow your nose! It led you to\n"
+	.string "me!$"
+
+Route203_Text_IvyDefeat:
+	.string "Something smells like defeat.$"
+
+Route203_Text_IvyPostBattle:
+	.string "The best flowers grow where nobody\n"
+	.string "stepped.$"
+
+Route203_Text_LoganIntro:
+	.string "I've got firewood, matches and a\n"
+	.string "grudge!$"
+
+Route203_Text_LoganDefeat:
+	.string "Just firewood, then.$"
+
+Route203_Text_LoganPostBattle:
+	.string "I'm not allowed matches. I just\n"
+	.string "said it to sound tough.$"
+
+Route203_Text_FawnIntro:
+	.string "Which one's the cute one? Trick\n"
+	.string "question! They both are!$"
+
+Route203_Text_FawnDefeat:
+	.string "They're cute even when they faint!$"
+
+Route203_Text_FawnPostBattle:
+	.string "SKITTY chased its tail all the way\n"
+	.string "out of the woods.$"
+
+Route203_Text_RussetIntro:
+	.string "My MINCCINO swept the whole path\n"
+	.string "this morning!$"
+
+Route203_Text_RussetDefeat:
+	.string "And you swept us!$"
+
+Route203_Text_RussetPostBattle:
+	.string "It won't stop. My house has never\n"
+	.string "been cleaner.$"

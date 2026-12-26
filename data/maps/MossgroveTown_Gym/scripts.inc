@@ -16,6 +16,9 @@ MossgroveTown_Gym_EventScript_FenDefeated::
 	setflag FLAG_LUMARA_BADGE02_GET
 	settrainerflag TRAINER_LUMARA_WREN
 	settrainerflag TRAINER_LUMARA_MILO
+	settrainerflag TRAINER_LUMARA_FROND
+	settrainerflag TRAINER_LUMARA_THICKET
+	settrainerflag TRAINER_LUMARA_PETAL
 	msgbox MossgroveTown_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto MossgroveTown_Gym_EventScript_GiveTM
 
@@ -53,6 +56,21 @@ MossgroveTown_Gym_EventScript_GymGuideAfter::
 
 MossgroveTown_Gym_EventScript_GymStatue::
 	msgbox MossgroveTown_Gym_Text_GymStatue, MSGBOX_SIGN
+	end
+
+MossgroveTown_Gym_EventScript_Frond::
+	trainerbattle_single TRAINER_LUMARA_FROND, MossgroveTown_Gym_Text_FrondIntro, MossgroveTown_Gym_Text_FrondDefeat
+	msgbox MossgroveTown_Gym_Text_FrondPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MossgroveTown_Gym_EventScript_Thicket::
+	trainerbattle_single TRAINER_LUMARA_THICKET, MossgroveTown_Gym_Text_ThicketIntro, MossgroveTown_Gym_Text_ThicketDefeat
+	msgbox MossgroveTown_Gym_Text_ThicketPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MossgroveTown_Gym_EventScript_Petal::
+	trainerbattle_single TRAINER_LUMARA_PETAL, MossgroveTown_Gym_Text_PetalIntro, MossgroveTown_Gym_Text_PetalDefeat
+	msgbox MossgroveTown_Gym_Text_PetalPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossgroveTown_Gym_Text_FenIntro:
@@ -118,3 +136,36 @@ MossgroveTown_Gym_Text_GymGuideAfter:
 MossgroveTown_Gym_Text_GymStatue:
 	.string "MOSSGROVE TOWN POKéMON GYM\n"
 	.string "LEADER: FEN$"
+
+MossgroveTown_Gym_Text_FrondIntro:
+	.string "Mind the branches! And mind my\n"
+	.string "SUNKERN!$"
+
+MossgroveTown_Gym_Text_FrondDefeat:
+	.string "Snapped!$"
+
+MossgroveTown_Gym_Text_FrondPostBattle:
+	.string "We water the GYM twice a day.\n"
+	.string "Bring boots.$"
+
+MossgroveTown_Gym_Text_ThicketIntro:
+	.string "LEADER FEN's upstairs in the\n"
+	.string "leaves. You're down here with me!$"
+
+MossgroveTown_Gym_Text_ThicketDefeat:
+	.string "Up you go!$"
+
+MossgroveTown_Gym_Text_ThicketPostBattle:
+	.string "She can hear you coming. The\n"
+	.string "branches tell her.$"
+
+MossgroveTown_Gym_Text_PetalIntro:
+	.string "I grew up in this GYM! In that\n"
+	.string "flowerpot!$"
+
+MossgroveTown_Gym_Text_PetalDefeat:
+	.string "Uprooted!$"
+
+MossgroveTown_Gym_Text_PetalPostBattle:
+	.string "I don't fit in it anymore. I've\n"
+	.string "tried.$"

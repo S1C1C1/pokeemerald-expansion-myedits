@@ -1260,6 +1260,26 @@
     "SkyreachTown_House3",
     "CoralportCity_House3",
     "CoralportCity_House4",
-    "CoralportCity_House5"
+    "CoralportCity_House5",
+    "Whisperwood_South",
+    "Whisperwood_North",
+    "CinderCave_1F",
+    "CinderCave_B1F",
+    "CinderCave_B2F",
+    "EchoTunnel_1F",
+    "EchoTunnel_B1F",
+    "EchoTunnel_2F",
+    "Gloomwood_Edge",
+    "Gloomwood_Depths",
+    "Gloomwood_Heart",
+    "GloamHideout_B1F",
+    "GloamHideout_B2F",
+    "FrostveinCave_1F",
+    "FrostveinCave_B1F",
+    "FrostveinCave_B2F",
+    "LumenTower_2F",
+    "LumenTower_3F",
+    "LumenTower_4F",
+    "LumenTower_5F"
   ]
 }

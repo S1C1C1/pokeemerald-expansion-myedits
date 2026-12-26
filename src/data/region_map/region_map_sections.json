@@ -1830,6 +1830,46 @@
       "y": 6,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_WHISPERWOOD",
+      "name": "WHISPERWOOD",
+      "x": 8,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CINDER_CAVE",
+      "name": "CINDER CAVE",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ECHO_TUNNEL",
+      "name": "ECHO TUNNEL",
+      "x": 13,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_GLOOMWOOD",
+      "name": "GLOOMWOOD",
+      "x": 16,
+      "y": 9,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_FROSTVEIN_CAVE",
+      "name": "FROSTVEIN CAVE",
+      "x": 20,
+      "y": 3,
+      "width": 1,
+      "height": 1
     }
   ]
 }

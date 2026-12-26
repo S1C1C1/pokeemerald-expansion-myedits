@@ -4,7 +4,8 @@
 
 #if MERGED_REGIONS
 STATIC_ASSERT(KANTO_FLAGS_START == DAILY_FLAGS_END + 1, KantoFlagsMustFollowHoennFlags);
-STATIC_ASSERT(KANTO_FLAGS_END < SPECIAL_FLAGS_START, KantoFlagsOverlapSpecialFlags);
+STATIC_ASSERT(LUMARA_FLAGS_START + LUMARA_FLAGS_COUNT <= SPECIAL_FLAGS_START, LumaraFlagsOverlapSpecialFlags);
+STATIC_ASSERT(LUMARA_FLAGS_START % 8 == 0, LumaraFlagsMustStartOnAByte);
 #endif
 
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
@@ -213,6 +214,10 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+#if MERGED_REGIONS
+    else if (id >= LUMARA_FLAGS_START && id < LUMARA_FLAGS_START + LUMARA_FLAGS_COUNT)
+        return &gSaveBlock3Ptr->lumaraFlags[(id - LUMARA_FLAGS_START) / 8];
+#endif
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

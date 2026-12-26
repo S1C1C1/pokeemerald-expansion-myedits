@@ -52,6 +52,41 @@ Route209_EventScript_RouteSign::
 	msgbox Route209_Text_RouteSign, MSGBOX_SIGN
 	end
 
+Route209_EventScript_Blizz::
+	trainerbattle_single TRAINER_LUMARA_BLIZZ, Route209_Text_BlizzIntro, Route209_Text_BlizzDefeat
+	msgbox Route209_Text_BlizzPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Edeline::
+	trainerbattle_single TRAINER_LUMARA_EDELINE, Route209_Text_EdelineIntro, Route209_Text_EdelineDefeat
+	msgbox Route209_Text_EdelinePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Bjorn::
+	trainerbattle_single TRAINER_LUMARA_BJORN, Route209_Text_BjornIntro, Route209_Text_BjornDefeat
+	msgbox Route209_Text_BjornPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Cardigan::
+	trainerbattle_single TRAINER_LUMARA_CARDIGAN, Route209_Text_CardiganIntro, Route209_Text_CardiganDefeat
+	msgbox Route209_Text_CardiganPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Falcon::
+	trainerbattle_single TRAINER_LUMARA_FALCON, Route209_Text_FalconIntro, Route209_Text_FalconDefeat
+	msgbox Route209_Text_FalconPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Tundra::
+	trainerbattle_single TRAINER_LUMARA_TUNDRA, Route209_Text_TundraIntro, Route209_Text_TundraDefeat
+	msgbox Route209_Text_TundraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route209_EventScript_Igor::
+	trainerbattle_single TRAINER_LUMARA_IGOR, Route209_Text_IgorIntro, Route209_Text_IgorDefeat
+	msgbox Route209_Text_IgorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route209_Text_SkylarIntro:
 	.string "Up here, the wind is on my side!$"
 
@@ -124,3 +159,77 @@ Route209_Text_Local:
 Route209_Text_RouteSign:
 	.string "ROUTE 209\n"
 	.string "{UP_ARROW} SKYREACH TOWN$"
+
+Route209_Text_BlizzIntro:
+	.string "Snowball fight! …I forgot to bring\n"
+	.string "snow! It's right there!$"
+
+Route209_Text_BlizzDefeat:
+	.string "Cold feet!$"
+
+Route209_Text_BlizzPostBattle:
+	.string "I made a snow TRAINER. It beat me,\n"
+	.string "too.$"
+
+Route209_Text_EdelineIntro:
+	.string "The air's thin up here. So's my\n"
+	.string "patience! Battle!$"
+
+Route209_Text_EdelineDefeat:
+	.string "Out of air!$"
+
+Route209_Text_EdelinePostBattle:
+	.string "Breathe slowly. Look at the sea.\n"
+	.string "Better?$"
+
+Route209_Text_BjornIntro:
+	.string "I've climbed this mountain in\n"
+	.string "every weather! Today's is “more”!$"
+
+Route209_Text_BjornDefeat:
+	.string "Snowed under!$"
+
+Route209_Text_BjornPostBattle:
+	.string "Yesterday's was “sideways”.$"
+
+Route209_Text_CardiganIntro:
+	.string "I knit sweaters for POKéMON! This\n"
+	.string "one's a size CETODDLE!$"
+
+Route209_Text_CardiganDefeat:
+	.string "You've dropped my stitches!$"
+
+Route209_Text_CardiganPostBattle:
+	.string "It doesn't need one. It just likes\n"
+	.string "the pocket.$"
+
+Route209_Text_FalconIntro:
+	.string "Nothing flies higher than us!$"
+
+Route209_Text_FalconDefeat:
+	.string "Nothing falls farther, either.$"
+
+Route209_Text_FalconPostBattle:
+	.string "SKARMORY hums in the cold. It's\n"
+	.string "the feathers.$"
+
+Route209_Text_TundraIntro:
+	.string "I'm racing the snow to the top!$"
+
+Route209_Text_TundraDefeat:
+	.string "The snow won!$"
+
+Route209_Text_TundraPostBattle:
+	.string "It always does. I'll catch it on\n"
+	.string "the way down.$"
+
+Route209_Text_IgorIntro:
+	.string "I bathe in the snow! It makes me\n"
+	.string "strong! And blue!$"
+
+Route209_Text_IgorDefeat:
+	.string "B-b-beaten!$"
+
+Route209_Text_IgorPostBattle:
+	.string "I can't f-feel my t-toes. That's\n"
+	.string "how you know it's w-working.$"

@@ -16,6 +16,9 @@ DuskmoorTown_Gym_EventScript_MorwenDefeated::
 	setflag FLAG_LUMARA_BADGE06_GET
 	settrainerflag TRAINER_LUMARA_LUNE
 	settrainerflag TRAINER_LUMARA_VESPER
+	settrainerflag TRAINER_LUMARA_SHADE
+	settrainerflag TRAINER_LUMARA_PHANTOM
+	settrainerflag TRAINER_LUMARA_DUSK
 	msgbox DuskmoorTown_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto DuskmoorTown_Gym_EventScript_GiveTM
 
@@ -53,6 +56,21 @@ DuskmoorTown_Gym_EventScript_GymGuideAfter::
 
 DuskmoorTown_Gym_EventScript_GymStatue::
 	msgbox DuskmoorTown_Gym_Text_GymStatue, MSGBOX_SIGN
+	end
+
+DuskmoorTown_Gym_EventScript_Shade::
+	trainerbattle_single TRAINER_LUMARA_SHADE, DuskmoorTown_Gym_Text_ShadeIntro, DuskmoorTown_Gym_Text_ShadeDefeat
+	msgbox DuskmoorTown_Gym_Text_ShadePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DuskmoorTown_Gym_EventScript_Phantom::
+	trainerbattle_single TRAINER_LUMARA_PHANTOM, DuskmoorTown_Gym_Text_PhantomIntro, DuskmoorTown_Gym_Text_PhantomDefeat
+	msgbox DuskmoorTown_Gym_Text_PhantomPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+DuskmoorTown_Gym_EventScript_Dusk::
+	trainerbattle_single TRAINER_LUMARA_DUSK, DuskmoorTown_Gym_Text_DuskIntro, DuskmoorTown_Gym_Text_DuskDefeat
+	msgbox DuskmoorTown_Gym_Text_DuskPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 DuskmoorTown_Gym_Text_MorwenIntro:
@@ -117,3 +135,35 @@ DuskmoorTown_Gym_Text_GymGuideAfter:
 DuskmoorTown_Gym_Text_GymStatue:
 	.string "DUSKMOOR TOWN POKéMON GYM\n"
 	.string "LEADER: MORWEN$"
+
+DuskmoorTown_Gym_Text_ShadeIntro:
+	.string "Come closer. Closer! I can't see\n"
+	.string "you!$"
+
+DuskmoorTown_Gym_Text_ShadeDefeat:
+	.string "There you are.$"
+
+DuskmoorTown_Gym_Text_ShadePostBattle:
+	.string "LEADER MORWEN keeps it dark so\n"
+	.string "that everyone feels brave.$"
+
+DuskmoorTown_Gym_Text_PhantomIntro:
+	.string "You didn't see me! I'm a shadow!$"
+
+DuskmoorTown_Gym_Text_PhantomDefeat:
+	.string "You saw me the whole time?$"
+
+DuskmoorTown_Gym_Text_PhantomPostBattle:
+	.string "I practiced behind a curtain. My\n"
+	.string "feet stuck out.$"
+
+DuskmoorTown_Gym_Text_DuskIntro:
+	.string "In the dark, everybody's the same\n"
+	.string "size.$"
+
+DuskmoorTown_Gym_Text_DuskDefeat:
+	.string "You're bigger.$"
+
+DuskmoorTown_Gym_Text_DuskPostBattle:
+	.string "LEADER MORWEN will be pleased. She\n"
+	.string "likes a bright visitor.$"

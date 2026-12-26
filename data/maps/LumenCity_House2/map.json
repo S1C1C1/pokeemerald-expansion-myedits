@@ -69,6 +69,13 @@
       "elevation": 0,
       "dest_map": "MAP_LUMEN_CITY",
       "dest_warp_id": "4"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_LUMEN_TOWER_2F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

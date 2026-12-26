@@ -13,7 +13,6 @@ Lumara_EventScript_Ferry::
 	copyvar VAR_0x8006, VAR_RESULT
 	goto_if_eq VAR_0x8006, MULTI_B_PRESSED, Lumara_EventScript_CancelFerry
 	msgbox Lumara_Text_AllAboard, MSGBOX_DEFAULT
-	closemessage
 	goto Lumara_EventScript_Travel
 
 Lumara_EventScript_LampNews::
@@ -156,13 +155,34 @@ Lumara_EventScript_Travel::
 	releaseall
 	end
 
+Lumara_EventScript_TownOrLanding::
+	message Lumara_Text_TownOrLanding
+	waitmessage
+	dynmultipush Lumara_Text_ToTown, 0
+	dynmultipush Lumara_Text_ToLanding, 1
+	dynmultistack 0, 0, TRUE, 2, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	return
+
+Lumara_Text_TownOrLanding:
+	.string "Straight to town, or the landing\n"
+	.string "at the start of the route?$"
+
+Lumara_Text_ToTown:
+	.string "TOWN$"
+
+Lumara_Text_ToLanding:
+	.string "LANDING$"
+
 Lumara_EventScript_Go_SEABRIGHT::
+	closemessage
 	warp MAP_SEABRIGHT_TOWN, 12, 16
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_CORALPORT::
+	closemessage
 	warp MAP_CORALPORT_CITY, 13, 18
 	waitstate
 	releaseall
@@ -170,12 +190,16 @@ Lumara_EventScript_Go_CORALPORT::
 
 Lumara_EventScript_Go_MOSSGROVE_TOWN::
 	goto_if_unset FLAG_VISITED_MOSSGROVE_TOWN, Lumara_EventScript_Dock_MOSSGROVE_TOWN
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_MOSSGROVE_TOWN
+	closemessage
 	warp MAP_MOSSGROVE_TOWN, 22, 13
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_MOSSGROVE_TOWN::
+	closemessage
 	warp MAP_ROUTE203, 14, 57
 	waitstate
 	releaseall
@@ -183,12 +207,16 @@ Lumara_EventScript_Dock_MOSSGROVE_TOWN::
 
 Lumara_EventScript_Go_EMBERFALL_TOWN::
 	goto_if_unset FLAG_VISITED_EMBERFALL_TOWN, Lumara_EventScript_Dock_EMBERFALL_TOWN
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_EMBERFALL_TOWN
+	closemessage
 	warp MAP_EMBERFALL_TOWN, 7, 13
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_EMBERFALL_TOWN::
+	closemessage
 	warp MAP_ROUTE204, 14, 53
 	waitstate
 	releaseall
@@ -196,12 +224,16 @@ Lumara_EventScript_Dock_EMBERFALL_TOWN::
 
 Lumara_EventScript_Go_DRIFTWOOD_CITY::
 	goto_if_unset FLAG_VISITED_DRIFTWOOD_CITY, Lumara_EventScript_Dock_DRIFTWOOD_CITY
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_DRIFTWOOD_CITY
+	closemessage
 	warp MAP_DRIFTWOOD_CITY, 38, 16
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_DRIFTWOOD_CITY::
+	closemessage
 	warp MAP_ROUTE205, 14, 51
 	waitstate
 	releaseall
@@ -209,12 +241,16 @@ Lumara_EventScript_Dock_DRIFTWOOD_CITY::
 
 Lumara_EventScript_Go_STONEHAVEN_TOWN::
 	goto_if_unset FLAG_VISITED_STONEHAVEN_TOWN, Lumara_EventScript_Dock_STONEHAVEN_TOWN
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_STONEHAVEN_TOWN
+	closemessage
 	warp MAP_STONEHAVEN_TOWN, 7, 32
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_STONEHAVEN_TOWN::
+	closemessage
 	warp MAP_ROUTE206, 14, 59
 	waitstate
 	releaseall
@@ -222,12 +258,16 @@ Lumara_EventScript_Dock_STONEHAVEN_TOWN::
 
 Lumara_EventScript_Go_DUSKMOOR_TOWN::
 	goto_if_unset FLAG_VISITED_DUSKMOOR_TOWN, Lumara_EventScript_Dock_DUSKMOOR_TOWN
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_DUSKMOOR_TOWN
+	closemessage
 	warp MAP_DUSKMOOR_TOWN, 22, 13
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_DUSKMOOR_TOWN::
+	closemessage
 	warp MAP_ROUTE207, 14, 57
 	waitstate
 	releaseall
@@ -235,12 +275,16 @@ Lumara_EventScript_Dock_DUSKMOOR_TOWN::
 
 Lumara_EventScript_Go_LUMEN_CITY::
 	goto_if_unset FLAG_VISITED_LUMEN_CITY, Lumara_EventScript_Dock_LUMEN_CITY
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_LUMEN_CITY
+	closemessage
 	warp MAP_LUMEN_CITY, 7, 17
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_LUMEN_CITY::
+	closemessage
 	warp MAP_ROUTE208, 14, 53
 	waitstate
 	releaseall
@@ -248,18 +292,23 @@ Lumara_EventScript_Dock_LUMEN_CITY::
 
 Lumara_EventScript_Go_SKYREACH_TOWN::
 	goto_if_unset FLAG_VISITED_SKYREACH_TOWN, Lumara_EventScript_Dock_SKYREACH_TOWN
+	call Lumara_EventScript_TownOrLanding
+	goto_if_eq VAR_RESULT, 1, Lumara_EventScript_Dock_SKYREACH_TOWN
+	closemessage
 	warp MAP_SKYREACH_TOWN, 32, 32
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Dock_SKYREACH_TOWN::
+	closemessage
 	warp MAP_ROUTE209, 14, 65
 	waitstate
 	releaseall
 	end
 
 Lumara_EventScript_Go_SUMMIT::
+	closemessage
 	warp MAP_ROUTE210, 14, 55
 	waitstate
 	releaseall
@@ -399,3 +448,209 @@ CoralportMarket_Text_Npc3:
 CoralportMarket_Text_Npc4:
 	.string "The market used to be one man with\n"
 	.string "one berry. Look at it now.$"
+
+Route201Folk_EventScript_Pip::
+	trainerbattle_single TRAINER_LUMARA_PIP, Route201Folk_Text_PipIntro, Route201Folk_Text_PipDefeat
+	msgbox Route201Folk_Text_PipPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route201Folk_EventScript_Dotty::
+	trainerbattle_single TRAINER_LUMARA_DOTTY, Route201Folk_Text_DottyIntro, Route201Folk_Text_DottyDefeat
+	msgbox Route201Folk_Text_DottyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route201Folk_EventScript_Jasper::
+	trainerbattle_single TRAINER_LUMARA_JASPER, Route201Folk_Text_JasperIntro, Route201Folk_Text_JasperDefeat
+	msgbox Route201Folk_Text_JasperPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route201Folk_EventScript_Posy::
+	trainerbattle_single TRAINER_LUMARA_POSY, Route201Folk_Text_PosyIntro, Route201Folk_Text_PosyDefeat
+	msgbox Route201Folk_Text_PosyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route201Folk_EventScript_Rudy::
+	trainerbattle_single TRAINER_LUMARA_RUDY, Route201Folk_Text_RudyIntro, Route201Folk_Text_RudyDefeat
+	msgbox Route201Folk_Text_RudyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route201Folk_Text_PipIntro:
+	.string "I got my first POKéMON yesterday!\n"
+	.string "Let's see what it does!$"
+
+Route201Folk_Text_PipDefeat:
+	.string "It does losing!$"
+
+Route201Folk_Text_PipPostBattle:
+	.string "I'm still proud of it. Look at\n"
+	.string "that tail!$"
+
+Route201Folk_Text_DottyIntro:
+	.string "My garden followed me here! It\n"
+	.string "wants to battle!$"
+
+Route201Folk_Text_DottyDefeat:
+	.string "Oh, they wilted!$"
+
+Route201Folk_Text_DottyPostBattle:
+	.string "SUNKERN naps all day. I'm a little\n"
+	.string "jealous.$"
+
+Route201Folk_Text_JasperIntro:
+	.string "Bugs are the best! I'll prove it\n"
+	.string "in one battle!$"
+
+Route201Folk_Text_JasperDefeat:
+	.string "One battle wasn't enough!$"
+
+Route201Folk_Text_JasperPostBattle:
+	.string "This pond is full of bug songs in\n"
+	.string "the evening.$"
+
+Route201Folk_Text_PosyIntro:
+	.string "My sandwiches fell in the pond,\n"
+	.string "and LOTAD wears them as a hat now!$"
+
+Route201Folk_Text_PosyDefeat:
+	.string "Hat's off to you!$"
+
+Route201Folk_Text_PosyPostBattle:
+	.string "The bread kept its shape. Well,\n"
+	.string "for a while.$"
+
+Route201Folk_Text_RudyIntro:
+	.string "I live in a tent now! Day one!\n"
+	.string "Come at me!$"
+
+Route201Folk_Text_RudyDefeat:
+	.string "Day one is going badly.$"
+
+Route201Folk_Text_RudyPostBattle:
+	.string "Mom can see my tent from the\n"
+	.string "kitchen window.$"
+
+Route202Folk_EventScript_Chip::
+	trainerbattle_single TRAINER_LUMARA_CHIP, Route202Folk_Text_ChipIntro, Route202Folk_Text_ChipDefeat
+	msgbox Route202Folk_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route202Folk_EventScript_Sunny::
+	trainerbattle_single TRAINER_LUMARA_SUNNY, Route202Folk_Text_SunnyIntro, Route202Folk_Text_SunnyDefeat
+	msgbox Route202Folk_Text_SunnyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route202Folk_EventScript_Calla::
+	trainerbattle_single TRAINER_LUMARA_CALLA, Route202Folk_Text_CallaIntro, Route202Folk_Text_CallaDefeat
+	msgbox Route202Folk_Text_CallaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route202Folk_EventScript_Barnaby::
+	trainerbattle_single TRAINER_LUMARA_BARNABY, Route202Folk_Text_BarnabyIntro, Route202Folk_Text_BarnabyDefeat
+	msgbox Route202Folk_Text_BarnabyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route202Folk_EventScript_Marlin::
+	trainerbattle_single TRAINER_LUMARA_MARLIN, Route202Folk_Text_MarlinIntro, Route202Folk_Text_MarlinDefeat
+	msgbox Route202Folk_Text_MarlinPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route202Folk_Text_ChipIntro:
+	.string "A SHELLDER bit my finger, so I\n"
+	.string "caught it!$"
+
+Route202Folk_Text_ChipDefeat:
+	.string "Now it's biting me again!$"
+
+Route202Folk_Text_ChipPostBattle:
+	.string "It lets go if you say please.$"
+
+Route202Folk_Text_SunnyIntro:
+	.string "The sea tickles! Bet your POKéMON\n"
+	.string "are ticklish, too!$"
+
+Route202Folk_Text_SunnyDefeat:
+	.string "Hee hee! We lost!$"
+
+Route202Folk_Text_SunnyPostBattle:
+	.string "I'm going to swim to the horizon\n"
+	.string "one day. After my nap.$"
+
+Route202Folk_Text_CallaIntro:
+	.string "Keep out of my shade, please.$"
+
+Route202Folk_Text_CallaDefeat:
+	.string "Oh, now the sun's in my eyes.$"
+
+Route202Folk_Text_CallaPostBattle:
+	.string "A parasol, a breeze and a beach.\n"
+	.string "What more is there?$"
+
+Route202Folk_Text_BarnabyIntro:
+	.string "I've waited here since sunrise for\n"
+	.string "a big one. Are you a big one?$"
+
+Route202Folk_Text_BarnabyDefeat:
+	.string "You're a big one, all right!$"
+
+Route202Folk_Text_BarnabyPostBattle:
+	.string "WISHIWASHI gets a lot bigger when\n"
+	.string "I'm not looking.$"
+
+Route202Folk_Text_MarlinIntro:
+	.string "I swim this beach end to end, ten\n"
+	.string "times a day!$"
+
+Route202Folk_Text_MarlinDefeat:
+	.string "Make that nine!$"
+
+Route202Folk_Text_MarlinPostBattle:
+	.string "CORALPORT's harbor is just past\n"
+	.string "the trees.$"
+
+CoralportCity_GymFolk_EventScript_Volta::
+	trainerbattle_single TRAINER_LUMARA_VOLTA, CoralportCity_GymFolk_Text_VoltaIntro, CoralportCity_GymFolk_Text_VoltaDefeat
+	msgbox CoralportCity_GymFolk_Text_VoltaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CoralportCity_GymFolk_EventScript_Ampere::
+	trainerbattle_single TRAINER_LUMARA_AMPERE, CoralportCity_GymFolk_Text_AmpereIntro, CoralportCity_GymFolk_Text_AmpereDefeat
+	msgbox CoralportCity_GymFolk_Text_AmperePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CoralportCity_GymFolk_EventScript_Riff::
+	trainerbattle_single TRAINER_LUMARA_RIFF, CoralportCity_GymFolk_Text_RiffIntro, CoralportCity_GymFolk_Text_RiffDefeat
+	msgbox CoralportCity_GymFolk_Text_RiffPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CoralportCity_GymFolk_Text_VoltaIntro:
+	.string "One little shock, and you'll dance\n"
+	.string "all the way out!$"
+
+CoralportCity_GymFolk_Text_VoltaDefeat:
+	.string "I'm the one dancing!$"
+
+CoralportCity_GymFolk_Text_VoltaPostBattle:
+	.string "LEADER MARLO says I'm a bright\n"
+	.string "spark!$"
+
+CoralportCity_GymFolk_Text_AmpereIntro:
+	.string "A GYM trainer's job is to wear you\n"
+	.string "down!$"
+
+CoralportCity_GymFolk_Text_AmpereDefeat:
+	.string "Worn out!$"
+
+CoralportCity_GymFolk_Text_AmperePostBattle:
+	.string "My battery's flat. Tell LEADER\n"
+	.string "MARLO I tried!$"
+
+CoralportCity_GymFolk_Text_RiffIntro:
+	.string "You have to get past the band\n"
+	.string "first!$"
+
+CoralportCity_GymFolk_Text_RiffDefeat:
+	.string "We're off the stage!$"
+
+CoralportCity_GymFolk_Text_RiffPostBattle:
+	.string "LEADER MARLO's on lead guitar. We\n"
+	.string "just carry the cables.$"

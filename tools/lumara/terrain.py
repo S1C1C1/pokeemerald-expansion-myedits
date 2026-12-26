@@ -70,6 +70,12 @@ def land_class():
             self.roads |= self.cells(*rects)
             return self.paint(PAVE, *rects)
 
+        def mouth(self, name, x, y):
+            """The way into a cave, in the bottom row of a rock face."""
+            self.fixed[x, y] = 0x0A7
+            self.spots[name] = (x, y)
+            return self
+
         def boulder(self, *places):
             """Single rocks, two by two."""
             for x, y in places:

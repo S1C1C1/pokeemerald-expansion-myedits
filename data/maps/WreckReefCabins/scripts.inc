@@ -28,6 +28,16 @@ WreckReefCabins_EventScript_ItemMaxPotion::
 	finditem ITEM_MAX_POTION
 	end
 
+WreckReefCabins_EventScript_Stowaway::
+	trainerbattle_single TRAINER_LUMARA_STOWAWAY, WreckReefCabins_Text_StowawayIntro, WreckReefCabins_Text_StowawayDefeat
+	msgbox WreckReefCabins_Text_StowawayPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+WreckReefCabins_EventScript_Madame::
+	trainerbattle_single TRAINER_LUMARA_MADAME, WreckReefCabins_Text_MadameIntro, WreckReefCabins_Text_MadameDefeat
+	msgbox WreckReefCabins_Text_MadamePostBattle, MSGBOX_AUTOCLOSE
+	end
+
 WreckReefCabins_Text_HauntIntro:
 	.string "The passengers all got off. So who\n"
 	.string "keeps knocking?$"
@@ -42,3 +52,25 @@ WreckReefCabins_Text_HauntPostBattle:
 WreckReefCabins_Text_HauntAgain:
 	.string "Knock, knock. It's a rematch. Will\n"
 	.string "you let it in?$"
+
+WreckReefCabins_Text_StowawayIntro:
+	.string "I hid on this ship to see the\n"
+	.string "world! It hasn't moved in years!$"
+
+WreckReefCabins_Text_StowawayDefeat:
+	.string "I've been found!$"
+
+WreckReefCabins_Text_StowawayPostBattle:
+	.string "Nobody told me it was a wreck. The\n"
+	.string "beds are comfy.$"
+
+WreckReefCabins_Text_MadameIntro:
+	.string "Cabin twelve. I booked it for one\n"
+	.string "night, some time ago.$"
+
+WreckReefCabins_Text_MadameDefeat:
+	.string "Do ring for the steward.$"
+
+WreckReefCabins_Text_MadamePostBattle:
+	.string "The steward's a SINISTEA. The\n"
+	.string "service is excellent.$"

@@ -288,6 +288,9 @@ struct SaveBlock3
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
     struct BagExtra bagExtra;
+#if MERGED_REGIONS
+    u8 lumaraFlags[LUMARA_FLAGS_COUNT / 8]; // new members go at the end: older saves read them as 0
+#endif
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

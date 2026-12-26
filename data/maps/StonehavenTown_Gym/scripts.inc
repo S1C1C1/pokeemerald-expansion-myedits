@@ -16,6 +16,9 @@ StonehavenTown_Gym_EventScript_GarrowDefeated::
 	setflag FLAG_LUMARA_BADGE05_GET
 	settrainerflag TRAINER_LUMARA_ROCCO
 	settrainerflag TRAINER_LUMARA_SHALE
+	settrainerflag TRAINER_LUMARA_GRANITE
+	settrainerflag TRAINER_LUMARA_ROXIE
+	settrainerflag TRAINER_LUMARA_COBB
 	msgbox StonehavenTown_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto StonehavenTown_Gym_EventScript_GiveTM
 
@@ -53,6 +56,21 @@ StonehavenTown_Gym_EventScript_GymGuideAfter::
 
 StonehavenTown_Gym_EventScript_GymStatue::
 	msgbox StonehavenTown_Gym_Text_GymStatue, MSGBOX_SIGN
+	end
+
+StonehavenTown_Gym_EventScript_Granite::
+	trainerbattle_single TRAINER_LUMARA_GRANITE, StonehavenTown_Gym_Text_GraniteIntro, StonehavenTown_Gym_Text_GraniteDefeat
+	msgbox StonehavenTown_Gym_Text_GranitePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+StonehavenTown_Gym_EventScript_Roxie::
+	trainerbattle_single TRAINER_LUMARA_ROXIE, StonehavenTown_Gym_Text_RoxieIntro, StonehavenTown_Gym_Text_RoxieDefeat
+	msgbox StonehavenTown_Gym_Text_RoxiePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+StonehavenTown_Gym_EventScript_Cobb::
+	trainerbattle_single TRAINER_LUMARA_COBB, StonehavenTown_Gym_Text_CobbIntro, StonehavenTown_Gym_Text_CobbDefeat
+	msgbox StonehavenTown_Gym_Text_CobbPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 StonehavenTown_Gym_Text_GarrowIntro:
@@ -120,3 +138,35 @@ StonehavenTown_Gym_Text_GymGuideAfter:
 StonehavenTown_Gym_Text_GymStatue:
 	.string "STONEHAVEN TOWN POKéMON GYM\n"
 	.string "LEADER: GARROW$"
+
+StonehavenTown_Gym_Text_GraniteIntro:
+	.string "Rule one: don't move. Rule two:\n"
+	.string "see rule one!$"
+
+StonehavenTown_Gym_Text_GraniteDefeat:
+	.string "I moved!$"
+
+StonehavenTown_Gym_Text_GranitePostBattle:
+	.string "LEADER GARROW stood still for a\n"
+	.string "week once. A bird moved in.$"
+
+StonehavenTown_Gym_Text_RoxieIntro:
+	.string "You don't climb a mountain by\n"
+	.string "looking at it!$"
+
+StonehavenTown_Gym_Text_RoxieDefeat:
+	.string "You climbed right over me!$"
+
+StonehavenTown_Gym_Text_RoxiePostBattle:
+	.string "One step at a time. That's the\n"
+	.string "whole secret.$"
+
+StonehavenTown_Gym_Text_CobbIntro:
+	.string "Some of these rocks are trees!\n"
+	.string "Some of these trees are rocks!$"
+
+StonehavenTown_Gym_Text_CobbDefeat:
+	.string "I'm between a rock and you!$"
+
+StonehavenTown_Gym_Text_CobbPostBattle:
+	.string "Water the ones that wiggle.$"

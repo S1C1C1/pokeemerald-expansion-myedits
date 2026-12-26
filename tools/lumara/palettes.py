@@ -24,6 +24,7 @@ LOOKS = {
     "Lumen": dict(grass="bdeec5 94deac 6ac58b 41a46a", trees="ffdeee ffa4cd d56294 834a52"),
     "Sky": dict(grass="ffffff dee6f6 bdcde6 94acd5", trees="e6f6ff 8bbdb4 416a7b 20394a",
                 rock="eef6ff bdcde6 94a4c5 737b9c 525a7b 39395a", sand="e6e6de cdcdc5 b4b4b4 9494a4"),
+    "Cinder": dict(grass=" ".join(GRASS), cave="ff6a5a ffc594 dea47b bd7b5a 9c5a41 7b3929 5a2020 390818"),
     "Gold": dict(grass="e6de94 c5c573 a4a452 838339", trees="ffde73 e6a441 a45a20 522910"),
 }
 SEEN = {}          # symbol -> (vanilla tileset, look)
@@ -49,6 +50,8 @@ def recolour(palettes, look, primary):
                 for i, old, new in zip(places, vanilla, look[part].split()):
                     assert palettes[n][i] == rgb(old), (part, i)
                     out[n][i] = rgb(new)
+    elif "cave" in look:
+        out[6][:8] = [rgb(c) for c in look["cave"].split()]
     return out
 
 

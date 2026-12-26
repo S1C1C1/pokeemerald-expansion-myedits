@@ -16,6 +16,9 @@ EmberfallTown_Gym_EventScript_BrannDefeated::
 	setflag FLAG_LUMARA_BADGE03_GET
 	settrainerflag TRAINER_LUMARA_CINDER
 	settrainerflag TRAINER_LUMARA_COLE
+	settrainerflag TRAINER_LUMARA_FORGE
+	settrainerflag TRAINER_LUMARA_STOKER
+	settrainerflag TRAINER_LUMARA_FLARE
 	msgbox EmberfallTown_Gym_Text_ExplainBadge, MSGBOX_DEFAULT
 	goto EmberfallTown_Gym_EventScript_GiveTM
 
@@ -53,6 +56,21 @@ EmberfallTown_Gym_EventScript_GymGuideAfter::
 
 EmberfallTown_Gym_EventScript_GymStatue::
 	msgbox EmberfallTown_Gym_Text_GymStatue, MSGBOX_SIGN
+	end
+
+EmberfallTown_Gym_EventScript_Forge::
+	trainerbattle_single TRAINER_LUMARA_FORGE, EmberfallTown_Gym_Text_ForgeIntro, EmberfallTown_Gym_Text_ForgeDefeat
+	msgbox EmberfallTown_Gym_Text_ForgePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+EmberfallTown_Gym_EventScript_Stoker::
+	trainerbattle_single TRAINER_LUMARA_STOKER, EmberfallTown_Gym_Text_StokerIntro, EmberfallTown_Gym_Text_StokerDefeat
+	msgbox EmberfallTown_Gym_Text_StokerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+EmberfallTown_Gym_EventScript_Flare::
+	trainerbattle_single TRAINER_LUMARA_FLARE, EmberfallTown_Gym_Text_FlareIntro, EmberfallTown_Gym_Text_FlareDefeat
+	msgbox EmberfallTown_Gym_Text_FlarePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 EmberfallTown_Gym_Text_BrannIntro:
@@ -123,3 +141,34 @@ EmberfallTown_Gym_Text_GymGuideAfter:
 EmberfallTown_Gym_Text_GymStatue:
 	.string "EMBERFALL TOWN POKéMON GYM\n"
 	.string "LEADER: BRANN$"
+
+EmberfallTown_Gym_Text_ForgeIntro:
+	.string "LEADER BRANN heats the floor. I\n"
+	.string "heat up the challengers!$"
+
+EmberfallTown_Gym_Text_ForgeDefeat:
+	.string "Cooled down!$"
+
+EmberfallTown_Gym_Text_ForgePostBattle:
+	.string "You smell like smoke. That's how\n"
+	.string "we say welcome.$"
+
+EmberfallTown_Gym_Text_StokerIntro:
+	.string "I shovel the coal around here!$"
+
+EmberfallTown_Gym_Text_StokerDefeat:
+	.string "Shoveled aside!$"
+
+EmberfallTown_Gym_Text_StokerPostBattle:
+	.string "Six buckets a day. LEADER BRANN\n"
+	.string "likes it toasty.$"
+
+EmberfallTown_Gym_Text_FlareIntro:
+	.string "Twelve tails! Count them!$"
+
+EmberfallTown_Gym_Text_FlareDefeat:
+	.string "They're all drooping!$"
+
+EmberfallTown_Gym_Text_FlarePostBattle:
+	.string "They shed. In a GYM full of fire.\n"
+	.string "It's a problem.$"
