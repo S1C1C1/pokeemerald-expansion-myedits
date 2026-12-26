@@ -280,7 +280,8 @@ def layouts():
     for route, maps in PAINTED.items():
         for m in maps:
             pair = {203: (tileset("gTileset_General", "Moss"), tileset("gTileset_Petalburg", "Moss")), 207: (tileset("gTileset_General", "Dusk"), tileset("gTileset_Mauville", "Dusk")),
-                    204: ("gTileset_General", tileset("gTileset_Cave", "Cinder"))}.get(route, ("gTileset_General", "gTileset_Cave"))
+                    204: ("gTileset_General", tileset("gTileset_Cave", "Cinder")),
+                    206: ("gTileset_General", tileset("gTileset_Cave", "Echo")), 209: ("gTileset_General", tileset("gTileset_Cave", "Frost"))}.get(route, ("gTileset_General", "gTileset_Cave"))
             out.append((m, "LAYOUT_" + const_of(m.name)) + pair + (getattr(m, "border", None),))
     return out
 

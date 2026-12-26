@@ -14,7 +14,7 @@ NINE = {    # top, middle and bottom rows of a patch on grass
 }
 PORT = (0x208, 0x209, 0x20A, 0x210, 0x211, 0x212, 0x218, 0x219, 0x21A)     # Slateport's quays
 CREAM = (0x2E0, 0x2E1, 0x2E2, 0x2E8, 0x2BB, 0x2EA, 0x2F0, 0x2F1, 0x2F2)    # Rustboro's squares
-ROAD = (0x2F8, 0x2F9, 0x2FA, 0x300, 0x309, 0x302, 0x308, 0x309, 0x30A)     # a street on CREAM
+ROAD = (0x2F8, 0x2F9, 0x2FA, 0x300, 0x301, 0x302, 0x308, 0x309, 0x30A)     # a street on CREAM
 WOODS, PALMS = (0x00E, 0x0C6, 0x016), (0x239, 0x243, 0x23A)
 
 
@@ -96,8 +96,8 @@ def land_class():
         # ---- tiles
         def blocks(self, tiler):
             real = self.grid
-            self.grid = [[{PAVE: GRASS, PALE: GRASS, SOIL: GRASS, SHOAL: SAND, THIN: SAND if self.thin is PALMS else GRASS}.get(c, c)
-                          for c in row] for row in real]
+            self.grid = [[{PAVE: GRASS, PALE: GRASS, SOIL: GRASS, SHOAL: SAND, THIN: SAND if self.palm(real, x, y) else GRASS}.get(c, c)
+                          for x, c in enumerate(row)] for y, row in enumerate(real)]
             extra = {}
             for y in range(self.height):
                 for x in range(self.width):
@@ -111,17 +111,32 @@ def land_class():
                         extra[x, y] = self.patch(real, x, y) | FLOOR
                     elif c == THIN:
                         up, down = self.at(real, x, y - 1) == THIN, self.at(real, x, y + 1) == THIN
-                        extra[x, y] = self.thin[1 if up and down else 2 if up else 0] | SOLID
+                        lone = PALMS if self.palm(real, x, y) else WOODS
+                        extra[x, y] = lone[1 if up and down else 2 if up else 0] | SOLID
                     elif c == SHOAL:
                         extra[x, y] = self.pool(real, x, y) | FLOOR
             for x, y in self.sea(real):
-                near = {self.at(real, x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
-                if SAND not in near or near - {SAND, SHOAL, WATER}:
+                # sand to the south has its rim on the beach itself; palms stand in sand
+                near = {SAND if self.at(real, i, j) == THIN else self.at(real, i, j) for i, j in ((x, y - 1), (x - 1, y), (x + 1, y), (x - 1, y - 1), (x + 1, y - 1))
+                        if (i, max(j, 0)) not in self.rock and (self.at(real, i, j) != THIN or self.at(self.grid, i, j) == SAND)}
+                if SAND not in near:
                     extra[x, y] = 0x1170
             self.fixed = {**extra, **self.fixed}
             out = super().blocks(tiler)
             self.grid = real
             return out
+
+        def palm(self, g, x, y):
+            """Palms stand in sand; on grass they would bring a square of it along."""
+            if self.thin is not PALMS:
+                return False
+            while y and g[y - 1][x] == THIN:
+                y -= 1
+            beside = []
+            while y < self.height and g[y][x] == THIN:
+                beside += [self.at(g, x - 1, y), self.at(g, x + 1, y)]
+                y += 1
+            return beside.count(GRASS) < len(beside) / 2
 
         def sea(self, g):
             """Water that reaches the edge of the map; the rest is ponds."""
@@ -180,7 +195,7 @@ def land_class():
                 nine = ROAD if nine is CREAM else nine
             else:
                 out = lambda dx, dy: self.at(g, x + dx, y + dy) != c and (x + dx, y + dy) not in self.fixed
-            row = 0 if out(0, -1) else 2 if out(0, 1) else 1
+            row = 0 if out(0, -1) else 2 if out(0, 1) and not (nine is PORT and self.at(g, x, y + 1) == WATER) else 1
             col = 0 if out(-1, 0) else 2 if out(1, 0) else 1
             return nine[row * 3 + col]
 

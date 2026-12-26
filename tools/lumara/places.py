@@ -105,7 +105,7 @@ def route_206():
     m.paint(PAVE, (14, 52, 2, 8), (6, 52, 10, 2), (6, 44, 2, 6), (6, 44, 16, 2), (20, 43, 2, 1), (20, 36, 2, 6), (8, 36, 14, 2), (8, 27, 2, 3),
             (8, 28, 12, 2), (18, 27, 2, 1), (18, 20, 2, 6), (6, 20, 14, 2), (6, 12, 2, 6), (6, 12, 10, 2), (14, 11, 2, 1), (14, 0, 2, 10))
     m.ledge(4, 42, 4)
-    m.boulder((23, 45), (22, 21), (4, 55), (10, 14), (5, 47))
+    m.boulder((23, 45), (22, 21), (4, 55), (10, 14))
     m.beach()
     m.stones((25, 48), (4, 23), (24, 12), (22, 28), (9, 56))
     m.mouth("wild_in", 8, 35)
@@ -249,7 +249,7 @@ def driftwood_city():
     for x, y, w, h in ((3, 10, 14, 2), (25, 13, 9, 7), (3, 27, 9, 5), (33, 3, 5, 4)):
         m.paint(GRASS, (x, y, w, h))
     m.paint(PAVE, (27, 15, 5, 3))
-    m.paint(GRASS, (8, 20, 11, 6))
+    m.paint(GRASS, (8, 20, 10, 6))
     m.stamp("pen", 8, 21)
     build(m, pc=("dewford_center", 4, 5), gym=("dewford_gym", 26, 5), house=("dewford_house", 4, 13), mart=("mart", 11, 5),
           house2=("dewford_house", 12, 13), house3=("dewford_house", 4, 22), house4=("dewford_house", 26, 22), house5=("dewford_house", 33, 23), daycare=("daycare", 14, 22))

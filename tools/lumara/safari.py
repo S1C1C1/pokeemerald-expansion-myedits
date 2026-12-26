@@ -72,7 +72,7 @@ def isle():
     from places import land_class
     from terrain import CREAM, PAVE
     m = land_class()("SafariIsle", 30, 26, GRASS, pave=CREAM)
-    m.paint(TREE, (0, 0, 30, 4), (0, 0, 4, 18), (26, 0, 4, 18)).paint(SAND, (0, 18, 30, 2)).paint(WATER, (0, 20, 30, 6), (0, 16, 2, 10), (28, 16, 2, 10))
+    m.paint(TREE, (0, 0, 30, 4), (0, 0, 4, 16), (26, 0, 4, 16)).paint(SAND, (0, 18, 30, 2)).paint(WATER, (0, 20, 30, 6), (0, 16, 2, 10), (28, 16, 2, 10))
     m.paint(PAVE, (12, 10, 7, 5), (14, 15, 2, 3))
     m.paint(SAND, (14, 17, 2, 2))
     m.spots["gate"] = m.stamp("tan_shop", 12, 5)

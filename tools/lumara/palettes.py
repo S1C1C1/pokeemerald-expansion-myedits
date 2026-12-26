@@ -15,7 +15,8 @@ SLOTS = {"trees": (2, (1, 2, 3, 4), TREES), "rock": (3, (9, 10, 11, 12, 13, 14),
 LOOKS = {
     "Moss": dict(grass="acde83 73bd62 4aa452 298341", trees="acee62 62b441 297331 204a18"),
     "Ember": dict(grass="bdac9c a4948b 8b7b73 6a5a5a", trees="ffcd62 e67b31 a44129 5a2920",
-                  rock="c58b7b a46a5a 83524a 6a4139 523131 312029", sand="debd9c c5a483 ac8b6a 8b6a52"),
+                  rock="c58b7b a46a5a 83524a 6a4139 523131 312029", sand="debd9c c5a483 ac8b6a 8b6a52",
+                  extra={(8, 11): "debd9c c5a483 ac8b6a", (10, 9): "c5a483 c5a483 c5a483 c5a483 ac8b6a 8b6a52"}),       # the ground around the hot spring
     "Drift": dict(grass="c5ee8b 94d562 73bd4a 52a441", trees="c5ff73 7bd552 319439 294a08", sand="fff6cd f6e6ac e6cd8b cdac6a"),
     "Stone": dict(grass="c5d5ac 9cbd8b 7ba473 5a8b62", trees="cde68b 8bb45a 4a7b39 394a18",
                   rock="eeeee6 cdcdcd acacb4 8b8b9c 62626a 41414a", sand="e6dec5 d5c5a4 bdac8b a49473"),
@@ -24,8 +25,11 @@ LOOKS = {
     "Lumen": dict(grass="bdeec5 94deac 6ac58b 41a46a", trees="ffdeee ffa4cd d56294 834a52"),
     "Sky": dict(grass="ffffff dee6f6 bdcde6 94acd5", trees="e6f6ff 8bbdb4 416a7b 20394a",
                 rock="eef6ff bdcde6 94a4c5 737b9c 525a7b 39395a", sand="e6e6de cdcdc5 b4b4b4 9494a4"),
-    "Cinder": dict(grass=" ".join(GRASS), cave="ff6a5a ffc594 dea47b bd7b5a 9c5a41 7b3929 5a2020 390818"),
-    "Gold": dict(grass="e6de94 c5c573 a4a452 838339", trees="ffde73 e6a441 a45a20 522910"),
+    "Cinder": dict(grass=" ".join(GRASS), cave="ff6a5a ffc594 dea47b bd7b5a 9c5a41 7b3929 5a2020 390818", extra={(7, 4): "bd7b5a 9c5a41 7b3929 5a2020"}),
+    "Gold": dict(grass="e6de94 c5c573 a4a452 838339", trees="ffde73 e6a441 a45a20 522910", extra={(9, 12): "e6de94 c5c573 a4a452 838339"}),
+    # palette 7 holds the crystals and the light at a cave's way out, on the floor of the Cave of Origin
+    "Echo": dict(grass=" ".join(GRASS), extra={(7, 4): "cdac7b ac8b6a 946a5a 734a39"}),
+    "Frost": dict(grass=" ".join(GRASS), extra={(7, 2): "eef6ff d5eeff 8bc5ff 6ab4ff 3994f6 0073de"}),
 }
 SEEN = {}          # symbol -> (vanilla tileset, look)
 
@@ -50,8 +54,12 @@ def recolour(palettes, look, primary):
                 for i, old, new in zip(places, vanilla, look[part].split()):
                     assert palettes[n][i] == rgb(old), (part, i)
                     out[n][i] = rgb(new)
-    elif "cave" in look:
-        out[6][:8] = [rgb(c) for c in look["cave"].split()]
+    else:
+        if "cave" in look:
+            out[6][:8] = [rgb(c) for c in look["cave"].split()]
+        for (n, first), colours in look.get("extra", {}).items():
+            for i, c in enumerate(colours.split(), first):
+                out[n][i] = rgb(c)
     return out
 
 

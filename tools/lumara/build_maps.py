@@ -140,6 +140,64 @@ class OutdoorMap:
                     if mid is None:
                         raise ValueError("%s: no tile for %s at %d,%d" % (self.name, self.grid[y][x], x, y))
                     out.append(tiler.block_word(mid))
+        for (x, y), mid in {**self.shores(), **self.ponds()}.items():
+            if (x, y) not in self.fixed:
+                out[y * self.width + x] = tiler.block_word(mid)
+        return out
+
+    def cell(self, x, y):
+        return self.grid[min(max(y, 0), self.height - 1)][min(max(x, 0), self.width - 1)]
+
+    def around(self, x, y, test):
+        """Which sides (north, south, west, east) and corners (nw, ne, sw, se) pass the test?"""
+        look = lambda *steps: tuple(int(test(self.cell(x + a, y + b))) for a, b in steps)
+        return look((0, -1), (0, 1), (-1, 0), (1, 0)), look((-1, -1), (1, -1), (-1, 1), (1, 1))
+
+    def shores(self):
+        """The rim of a beach lies in the water. Hoenn has no example for every bend, and the tiler then guesses."""
+        out = {}
+        for y in range(self.height):
+            for x in range(self.width):
+                (n, south, w, e), (nw, ne, _, _) = self.around(x, y, lambda c: c == SAND)
+                if self.grid[y][x] == SAND and self.cell(x, y - 1) == WATER:        # only this side of the rim lies on the beach
+                    left, right = self.cell(x - 1, y - 1) == SAND, self.cell(x + 1, y - 1) == SAND
+                    out[x, y] = 0x11C if left == right else 0x13E if left else 0x13D
+                if self.grid[y][x] == SAND and n and self.cell(x, y + 1) == WATER and GRASS in (self.cell(x - 1, y), self.cell(x + 1, y)) and w != e:
+                    out[x, y] = 0x120 if e else 0x122       # no round corner above the rim
+                if self.grid[y][x] != WATER or w and e or n and south:
+                    continue
+                if n:
+                    out[x, y] = 0x146 if w else 0x145 if e else 0x12C
+                elif w or e:
+                    turn = self.cell(x - 1 if w else x + 1, y - 1) == WATER
+                    out[x, y] = (0x11D if turn else 0x125) if w else 0x11B if turn else 0x123
+                elif nw != ne:
+                    out[x, y] = 0x12D if nw else 0x12B
+        return out
+
+    def ponds(self):
+        """Ponds with land jutting into them get the plain shaded bank all round; the other one has no such corners."""
+        out, seen = {}, set()
+        dry = lambda c: c not in (WATER, SAND)
+        for start in ((x, y) for y in range(self.height) for x in range(self.width) if self.grid[y][x] == WATER):
+            if start in seen:
+                continue
+            body, todo = {start}, [start]
+            while todo:
+                x, y = todo.pop()
+                for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if p not in body and 0 <= p[0] < self.width and 0 <= p[1] < self.height and self.grid[p[1]][p[0]] == WATER:
+                        body.add(p)
+                        todo.append(p)
+            seen |= body
+            if any(x in (0, self.width - 1) or y in (0, self.height - 1) for x, y in body):
+                continue
+            bank = {p: self.around(*p, dry) for p in body}
+            if not any(not any(sides) and any(corners) or sum(sides) == 1 and any(
+                    corners[i] and not sides[i // 2] and not sides[2 + i % 2] for i in range(4)) for sides, corners in bank.values()):
+                continue
+            for p, ((n, s, w, e), corners) in bank.items():
+                out[p] = (0x188 if w else 0x18A if e else 0x189) if n else 0x190 if w else 0x192 if e else 0x198 if corners[0] else 0x19A if corners[1] else 0x170
         return out
 
 
@@ -197,6 +255,7 @@ def route_202():
     m.fill(11, 8, 39, 2, SAND)                  # east to Coralport City
     m.fill(16, 12, 34, 2, SAND)                 # beach
     m.fill(16, 14, 34, 6, WATER)
+    m.fixed[16, 14] = 0x190 | 1 << 12          # the bank below the beach, without a corner of its own
     m.fill(48, 0, 2, 8, TREE)
     m.fill(18, 3, 9, 4, TALL).fill(34, 3, 10, 4, TALL).fill(20, 10, 9, 2, TALL)
     m.fill(28, 2, 4, 5, TREE).fill(3, 4, 6, 4, TALL)
