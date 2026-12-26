@@ -1,7 +1,7 @@
 {
   "id": "MAP_EMBERFALL_TOWN_MOVE_DELETER",
   "name": "EmberfallTown_MoveDeleter",
-  "layout": "LAYOUT_HOUSE2",
+  "layout": "LAYOUT_SOOTOPOLIS_CITY_HOUSE1",
   "music": "MUS_FALLARBOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_EMBERFALL_TOWN",
@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 4,
+      "x": 2,
       "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 8,
-      "y": 6,
+      "x": 6,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -45,14 +45,14 @@
   "warp_events": [
     {
       "x": 3,
-      "y": 7,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_EMBERFALL_TOWN",
       "dest_warp_id": "5"
     },
     {
       "x": 4,
-      "y": 7,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_EMBERFALL_TOWN",
       "dest_warp_id": "5"

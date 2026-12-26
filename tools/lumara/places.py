@@ -249,17 +249,19 @@ def driftwood_city():
     for x, y, w, h in ((3, 10, 14, 2), (25, 13, 9, 7), (3, 27, 9, 5), (33, 3, 5, 4)):
         m.paint(GRASS, (x, y, w, h))
     m.paint(PAVE, (27, 15, 5, 3))
+    m.paint(GRASS, (8, 20, 11, 6))
+    m.stamp("pen", 8, 21)
     build(m, pc=("dewford_center", 4, 5), gym=("dewford_gym", 26, 5), house=("dewford_house", 4, 13), mart=("mart", 11, 5),
-          house2=("dewford_house", 12, 13), house3=("dewford_house", 4, 22), house4=("dewford_house", 26, 22), house5=("dewford_house", 33, 23), daycare=("dewford_house", 13, 22))
+          house2=("dewford_house", 12, 13), house3=("dewford_house", 4, 22), house4=("dewford_house", 26, 22), house5=("dewford_house", 33, 23), daycare=("daycare", 14, 22))
     m.paint(GRASS, (11, 5, 4, 5))
     for y in (11, 19, 28):
         for x in (20, 21, 22):
             m.stamp("pier", x, y)
             m.fill(x, y, 1, 2, WATER)
-    m.paint(THIN, (18, 4, 1, 3), (24, 4, 1, 3), (18, 14, 1, 3), (24, 23, 1, 3), (31, 26, 1, 3), (11, 21, 1, 3), (9, 6, 1, 3), (36, 4, 1, 3), (37, 9, 1, 3), (18, 24, 1, 3),
+    m.paint(THIN, (18, 4, 1, 3), (24, 4, 1, 3), (18, 14, 1, 3), (24, 23, 1, 3), (31, 26, 1, 3), (9, 6, 1, 3), (36, 4, 1, 3), (37, 9, 1, 3), (18, 24, 1, 3),
             (38, 20, 1, 3), (10, 14, 1, 3))
     m.flowers((3, 10, 14, 1), (25, 13, 9, 1), (25, 19, 9, 1), (4, 28, 7, 1), (4, 30, 7, 1), (34, 4, 2, 2))
-    return finish(m, (13, 20), (33, 9), (38, 16), (39, 15), [(8, 19), (24, 17, RIGHT), (29, 16, DOWN), (36, 19, RIGHT), (9, 26, DOWN)], vendor=(16, 19), daycare_sign=(12, 25))
+    return finish(m, (13, 20), (33, 9), (38, 16), (39, 15), [(8, 19), (24, 17, RIGHT), (29, 16, DOWN), (36, 19, RIGHT), (9, 26, DOWN)], vendor=(16, 19), daycare_sign=(13, 26), pen=[(10, 23), (9, 22)])
 
 
 def stonehaven_town():
@@ -297,7 +299,7 @@ def lumen_city():
     m.road((6, 14, 52, 2), (14, 14, 2, 30), (14, 27, 44, 2), (33, 14, 2, 15), (45, 14, 2, 15))
     build(m, pc=("rustboro_center", 9, 9), gym=("rustboro_gym", 36, 8), house=("rustboro_house", 8, 20), mart=("rustboro_mart", 16, 9),
           house2=("tower", 23, 5), house3=("rustboro_house", 38, 20), house4=("tan_house", 18, 32), house5=("tan_shop", 27, 33), house6=("rustboro_house", 38, 32),
-          store=("devon", 48, 5), corner=("long_hall", 49, 19))
+          store=("dept_store", 48, 5), corner=("game_corner", 50, 21))
     m.stamp("fountain", 23, 20)
     m.paint(TREE, (8, 32, 4, 4), (36, 36, 2, 2), (48, 32, 2, 4), (56, 32, 2, 4))
     m.stamp("fountain", 51, 32)

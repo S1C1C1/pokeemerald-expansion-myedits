@@ -27,7 +27,7 @@ POSITIONS = {
     "MAPSEC_BLOSSOM_ISLE": (8, 9), "MAPSEC_HOLLOW_ROCK": (13, 6), "MAPSEC_TIDEPOOL_CAY": (11, 14),
     "MAPSEC_WRECK_REEF": (16, 12), "MAPSEC_STARFALL_ISLE": (20, 6), "MAPSEC_SAFARI_ISLE": (26, 2),
 }
-OUTER = ("MAPSEC_BLOSSOM_ISLE", "MAPSEC_HOLLOW_ROCK", "MAPSEC_TIDEPOOL_CAY", "MAPSEC_WRECK_REEF", "MAPSEC_STARFALL_ISLE", "MAPSEC_SAFARI_ISLE")   # no road, no town
+OUTER = ("MAPSEC_BLOSSOM_ISLE", "MAPSEC_HOLLOW_ROCK", "MAPSEC_TIDEPOOL_CAY", "MAPSEC_WRECK_REEF", "MAPSEC_STARFALL_ISLE")   # no road, no town
 GREEN = ((24, 132, 8), (57, 173, 8), (82, 206, 8), (115, 231, 33))
 # centre (in cells), radii (in cells), colours from shore to peak
 ISLES = [
@@ -39,6 +39,7 @@ ISLES = [
     ((16.5, 9.0), (2.0, 2.2), ((49, 66, 74), (57, 99, 82), (82, 123, 99), (107, 140, 123))),
     ((21.5, 12.0), (2.4, 2.0), GREEN),
     ((20.5, 3.0), (2.4, 2.2), ((57, 132, 74), (107, 165, 107), (181, 206, 189), (247, 247, 255))),
+    ((25.9, 2.5), (1.75, 1.75), ((148, 107, 41), (206, 173, 74), (239, 214, 107), (247, 239, 140))),
     ((25.5, 7.0), (1.7, 2.1), ((99, 82, 57), (189, 165, 115), (82, 206, 8), (247, 239, 140))),
 ]
 FERRY = [(4.6, 11.4), (8.5, 11.4), (8.5, 8.6), (8.5, 5), (3.5, 5), (3.5, 5), (11.5, 5), (11.5, 13.6), (13.5, 13.6), (13.5, 6),
@@ -89,7 +90,7 @@ def draw():
             for x in range(x0, x1):
                 px[cx + x, cy + y] = (231, 214, 148) if y in (1, 5) or x in (x0, x1 - 1) else GREEN[2]
     for sec, (cx, cy) in POSITIONS.items():
-        if sec in OUTER:
+        if sec in OUTER or sec == "MAPSEC_SAFARI_ISLE":
             continue
         left, top = (cx + OFF_X) * 8, (cy + OFF_Y) * 8
         for j in range(8):

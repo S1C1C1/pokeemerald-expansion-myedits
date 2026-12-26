@@ -58,6 +58,24 @@ DriftwoodCity_EventScript_SignDaycareSign::
 	msgbox DriftwoodCity_Text_SignDaycareSign, MSGBOX_SIGN
 	end
 
+DriftwoodCity_EventScript_Skitty::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox DriftwoodCity_Text_Skitty, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+DriftwoodCity_EventScript_Lotad::
+	lock
+	faceplayer
+	playmoncry SPECIES_LOTAD, CRY_MODE_NORMAL
+	msgbox DriftwoodCity_Text_Lotad, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
 DriftwoodCity_Text_Local1:
 	.string "This city is built from driftwood.\n"
 	.string "Mind the splinters!$"
@@ -98,3 +116,11 @@ DriftwoodCity_Text_Vendor1Greeting:
 DriftwoodCity_Text_SignDaycareSign:
 	.string "DRIFTWOOD DAY CARE\n"
 	.string "“Your POKéMON grow while you go!”$"
+
+DriftwoodCity_Text_Skitty:
+	.string "SKITTY chases its own tail. The\n"
+	.string "tail is winning.$"
+
+DriftwoodCity_Text_Lotad:
+	.string "LOTAD is waiting for someone. It\n"
+	.string "looks very patient.$"

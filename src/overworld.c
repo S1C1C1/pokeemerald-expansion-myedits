@@ -2126,7 +2126,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 }
 
 #if MERGED_REGIONS
-#define LUMARA_MAPS_VERSION 3
+#define LUMARA_MAPS_VERSION 4
 
 static void StartHoennJourney(void);
 static void StartLumaraJourney(void);

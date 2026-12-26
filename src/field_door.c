@@ -351,6 +351,9 @@ static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2,
 
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
+#if MERGED_REGIONS
+#include "data/door_graphics_lumara.h"
+#endif
 #if !IS_FRLG
     {
         .metatileNum = METATILE_General_Door,

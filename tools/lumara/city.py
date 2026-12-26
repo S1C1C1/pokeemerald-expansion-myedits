@@ -16,7 +16,7 @@ KW = dict(show_name=False, cycling=False)
 # town -> [(name of the door in places.py, map it leads to, how many door tiles)]
 DOORS = {"DRIFTWOOD_CITY": [("daycare", "MAP_DRIFTWOOD_CITY_DAY_CARE", 1)], "EMBERFALL_TOWN": [("deleter", "MAP_EMBERFALL_TOWN_MOVE_DELETER", 1)],
          "SKYREACH_TOWN": [("reminder", "MAP_SKYREACH_TOWN_MOVE_REMINDER", 1)], "STONEHAVEN_TOWN": [("museum", "MAP_STONEHAVEN_MUSEUM_1F", 1)],
-         "LUMEN_CITY": [("store", "MAP_LUMEN_DEPARTMENT_STORE_1F", 2), ("corner", "MAP_LUMEN_GAME_CORNER", 1)]}
+         "LUMEN_CITY": [("store", "MAP_LUMEN_DEPARTMENT_STORE_1F", 1), ("corner", "MAP_LUMEN_GAME_CORNER", 1)]}
 SIGNS = {"DRIFTWOOD_CITY": [("daycare_sign", "DRIFTWOOD DAY CARE\\n", "“Your POKéMON grow while you go!”$")],
          "STONEHAVEN_TOWN": [("museum_sign", "STONEHAVEN MUSEUM\\n", "“Older than your grandmother!”$")],
          "LUMEN_CITY": [("store_sign", "LUMEN DEPARTMENT STORE\\n", "“Five floors, and not one bored!”$"), ("corner_sign", "LUMEN GAME CORNER\\n", "“The lights never go out!”$")]}
@@ -36,7 +36,7 @@ FLAGS = ["FLAG_RECEIVED_LUMEN_COIN_CASE", "FLAG_STONEHAVEN_FIRST_DIG"]
 # floor -> layout, warps (x, y, floor, warp there), counters (x, y, label, goods), people (look, x, y, facing, lines)
 F1, F2, F3, F4, F5, ROOF = "1F 2F 3F 4F 5F ROOFTOP".split()
 STORE = {
-    F1: ("1F", [(8, 7, None, 9), (9, 7, None, 10), (16, 1, F2, 0)], [(10, 2, "Balls", "POKE_BALL GREAT_BALL ULTRA_BALL NEST_BALL REPEAT_BALL TIMER_BALL NET_BALL DIVE_BALL DUSK_BALL QUICK_BALL HEAL_BALL LUXURY_BALL")],
+    F1: ("1F", [(8, 7, None, 9), (9, 7, None, 9), (16, 1, F2, 0)], [(10, 2, "Balls", "POKE_BALL GREAT_BALL ULTRA_BALL NEST_BALL REPEAT_BALL TIMER_BALL NET_BALL DIVE_BALL DUSK_BALL QUICK_BALL HEAL_BALL LUXURY_BALL")],
          [("BEAUTY", 8, 2, DOWN, ["Welcome to the LUMEN DEPARTMENT STORE!", "1F: BALLS of every kind. 2F: medicine and battle items. 3F: TMs.",
                                   "4F: things to hold. 5F: everything that makes POKéMON grow. And the roof is for sitting down."]),
           ("LITTLE_GIRL", 4, 4, WANDER, ["I got lost on purpose. It's nicer in here!"]), ("POKEFAN_F", 14, 5, LEFT, ["Five floors, and he waits by the door with the bags. That's love."]),
@@ -71,14 +71,20 @@ def people(s, rows):
     return [obj(G + g, x, y, s.npc("Guest%d" % i, lines), f, **(dict(rx=2, ry=1) if f == WANDER else {})) for i, (g, x, y, f, lines) in enumerate(rows, 1)]
 
 
-def outside(const, s, m, bgs, warps):
+PEN = [("SKITTY", ["SKITTY chases its own tail. The tail is winning."]), ("LOTAD", ["LOTAD is waiting for someone. It looks very patient."])]     # at the day care
+
+
+def outside(const, s, m, bgs, warps, objects):
     """Adds a town's new doors and signs, after everything it had before."""
-    from build_maps import sign, warp
+    from build_maps import obj, sign, warp
+    from quests import pet
     for key, dest, n in DOORS.get(const, []):
         x, y = m.doors_by[key]
         warps += [warp(x + i, y, dest, i) for i in range(n)]
     for spot, *lines in SIGNS.get(const, []):
         bgs.append(sign(*m.spots[spot], s.sign("Sign" + camel(spot), *lines)))
+    for (species, lines), spot in zip(PEN, m.spots.get("pen", [])):
+        objects.append(obj("OBJ_EVENT_GFX_SPECIES(%s)" % species, *spot, pet(s, s.name, species, lines), WANDER, rx=1, ry=1))
 
 
 # --------------------------------------------------------------------------- shared by the lab and the prize counter
@@ -177,7 +183,7 @@ def corner(Script, fix):
     src = json.load(open(ROOT + "/data/maps/MauvilleCity_GameCorner/map.json"))["bg_events"]
     s.write()
     return [(name, map_json("MAP_LUMEN_GAME_CORNER", name, layout, "MAPSEC_LUMEN_CITY", "MUS_GAME_CORNER", "MAP_TYPE_INDOOR", objects=fix(layout, objects),
-                            warps=[warp(11, 10, "MAP_LUMEN_CITY", 11), warp(12, 10, "MAP_LUMEN_CITY", 11)], bgs=src, **KW))]
+                            warps=[warp(11, 10, "MAP_LUMEN_CITY", 10), warp(12, 10, "MAP_LUMEN_CITY", 10)], bgs=src, **KW))]
 
 
 # --------------------------------------------------------------------------- museum
@@ -280,12 +286,12 @@ def services(Script, fix):
     house("CoralportCity_NameRater", "MAP_CORALPORT_CITY_NAME_RATER", "CORALPORT_CITY", 8, "LAYOUT_HOUSE_WITH_BED", ((3, 7), (4, 7)),
           [("EXPERT_M", 7, 5, "SlateportCity_NameRatersHouse_EventScript_NameRater", LEFT)],
           [("GIRL_1", 2, 5, UP, ["He renamed our boat four times. It's called BOAT again."])])
-    house("EmberfallTown_MoveDeleter", "MAP_EMBERFALL_TOWN_MOVE_DELETER", "EMBERFALL_TOWN", 5, "LAYOUT_HOUSE2", ((3, 7), (4, 7)),
-          [("EXPERT_M", 4, 4, "LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter", DOWN)],
-          [("WOMAN_2", 8, 6, LEFT, ["Uncle makes POKéMON forget their moves. Then he forgets which ones."])])
-    house("SkyreachTown_MoveReminder", "MAP_SKYREACH_TOWN_MOVE_REMINDER", "SKYREACH_TOWN", 6, "LAYOUT_HOUSE2", ((3, 7), (4, 7)),
-          [("FAT_MAN", 4, 4, "FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner", DOWN)],
-          [("POKEFAN_F", 8, 6, LEFT, ["He remembers every move there is, but not where he put his glasses.", "He takes HEART SCALES. The fifth floor of LUMEN CITY's department store sells them."])])
+    house("EmberfallTown_MoveDeleter", "MAP_EMBERFALL_TOWN_MOVE_DELETER", "EMBERFALL_TOWN", 5, "LAYOUT_SOOTOPOLIS_CITY_HOUSE1", ((3, 6), (4, 6)),
+          [("EXPERT_M", 2, 4, "LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter", DOWN)],
+          [("WOMAN_2", 6, 5, LEFT, ["Uncle makes POKéMON forget their moves. Then he forgets which ones."])])
+    house("SkyreachTown_MoveReminder", "MAP_SKYREACH_TOWN_MOVE_REMINDER", "SKYREACH_TOWN", 6, "LAYOUT_ROUTE114_LANETTES_HOUSE", ((5, 7), (6, 7)),
+          [("FAT_MAN", 5, 4, "FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner", DOWN)],
+          [("POKEFAN_F", 8, 5, LEFT, ["He remembers every move there is, but not where he put his glasses.", "He takes HEART SCALES. The fifth floor of LUMEN CITY's department store sells them."])])
     return out
 
 

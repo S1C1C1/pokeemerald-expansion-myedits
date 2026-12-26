@@ -126,14 +126,14 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_LUMEN_CITY",
-      "dest_warp_id": "11"
+      "dest_warp_id": "10"
     },
     {
       "x": 12,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_LUMEN_CITY",
-      "dest_warp_id": "11"
+      "dest_warp_id": "10"
     }
   ],
   "coord_events": [],

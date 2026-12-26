@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from autotile import AutoTiler, WATER, SAND, GRASS, TALL, TREE  # noqa: E402
 from mapdata import ROOT, LayoutRenderer, load_layout  # noqa: E402
+import annex  # noqa: E402
 import seas  # noqa: E402
 
 PRIMARY = "gTileset_General"
@@ -48,7 +49,7 @@ STAMPS = {
     "tan_house": ("LAYOUT_RUSTBORO_CITY", 7, 34, 5, 5, [(2, 4)]),
     "tan_shop": ("LAYOUT_RUSTBORO_CITY", 24, 30, 7, 5, [(3, 4)]),
     "tower": ("LAYOUT_RUSTBORO_CITY", 3, 43, 7, 9, [(2, 8)]),
-    "devon": ("LAYOUT_RUSTBORO_CITY", 7, 7, 10, 9, [(4, 8), (5, 8)]),
+    "daycare": ("LAYOUT_ROUTE117", 50, 2, 4, 4, [(1, 3)]),
     "long_hall": ("LAYOUT_RUSTBORO_CITY", 9, 25, 9, 6, [(4, 5)]),
     "fountain": ("LAYOUT_RUSTBORO_CITY", 27, 38, 3, 3, []),
     "lamp": ("LAYOUT_RUSTBORO_CITY", 19, 15, 1, 2, []),
@@ -67,6 +68,9 @@ STAMPS = {
     "flowers": ("LAYOUT_LITTLEROOT_TOWN", 1, 9, 1, 1, []),
 }
 
+for _name, (_, _box, _roof, _, _doors) in annex.BUILDINGS.items():       # not in the vanilla tileset: annex.py brings them in
+    STAMPS[_name] = (None, 0, 0, _box[2], _box[3] + len(_roof), _doors)
+
 _layout_cache = {}
 
 
@@ -76,14 +80,21 @@ MOUND = [[0x068, 0x069, 0x069, 0x069, 0x06A], [0x070, 0x071, 0x071, 0x071, 0x072
 STAMPS["cave_mound"] = (None, 0, 0, 5, 3, [(2, 2)])
 # Grass you can't walk on, around the tile where the lighthouse object stands
 BASE = [[0x3001 | SOLID] * 3, [0x3001 | SOLID, 0x3001, 0x3001 | SOLID]]
+# A pen of picket fence with a gate, around walkable grass
+PEN = [[0x148, 0x149, 0x149, 0x149, 0x14A], [0x140, 1, 1, 1, 0x142], [0x140, 1, 1, 1, 0x142], [0x140, 1, 1, 1, 0x142], [0x148, 0x149, 1, 0x149, 0x14A]]
+STAMPS["pen"] = (None, 0, 0, 5, 5, [])
 STAMPS["lighthouse_base"] = (None, 0, 0, 3, 2, [])
 
 
 def stamp_words(name):
     if name == "cave_mound":
         return [[t | (0 if t == 0x0A7 else SOLID) for t in row] for row in MOUND]
+    if name == "pen":
+        return [[t | (0x3000 if t == 1 else SOLID) for t in row] for row in PEN]
     if name == "lighthouse_base":
         return BASE
+    if name in annex.BUILDINGS:
+        return annex.words(name)
     src, sx, sy, w, h, _ = STAMPS[name]
     if src not in _layout_cache:
         _layout_cache[src] = load_layout(src)
@@ -360,6 +371,7 @@ def coralport_gym_blocks():
 
 def build(preview_dir=None):
     import lumara_maps
+    annex.build()
     tiler = AutoTiler()
     water = tiler.block_word(tiler.fill[(WATER, None)].most_common(1)[0][0])
     tree = tiler.block_word(tiler.fill[(TREE, (0, 0))].most_common(1)[0][0])

@@ -10,6 +10,7 @@ import struct
 
 from PIL import Image
 
+import annex
 import palettes
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -47,6 +48,8 @@ class Tileset:
         vanilla, _, look = symbol[len("gTileset_"):].partition("_")
         recoloured = look in palettes.LOOKS
         self.dir = TILESET_DIRS["gTileset_" + vanilla if recoloured else symbol]
+        if symbol in annex.ANNEX:
+            self.dir = annex.directory(symbol)
         img = Image.open(os.path.join(ROOT, self.dir, "tiles.png"))
         self.tiles_img = img
         self.tiles_per_row = img.size[0] // 8

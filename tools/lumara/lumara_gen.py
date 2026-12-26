@@ -457,7 +457,7 @@ def island_events(d, built):
     assert len(more) == len(doors) - 3 - len(city.DOORS.get(const, [])), town
     town_warps = [warp(*doors["pc"], "MAP_%s_POKEMON_CENTER_1F" % const, 0), warp(*doors["gym"], "MAP_%s_GYM" % const, 0),
                   warp(*doors["house"], "MAP_%s_HOUSE" % const, 0)] + [warp(*door, dest, 0) for dest, door in more]
-    city.outside(const, s, m, bgs, town_warps)
+    city.outside(const, s, m, bgs, town_warps, objects)
     s.write()
     out.append((town, map_json(
         "MAP_" + const, town, "LAYOUT_" + const, sec, d["town_music"],
